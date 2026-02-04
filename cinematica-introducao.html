@@ -1,0 +1,1205 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Introdução à Cinemática - Guia Completo</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Guia completo sobre Cinemática: conceitos fundamentais, movimento uniforme, movimento uniformemente variado e queda livre.">
+<style>
+    :root {
+        --primary-dark: #0b3d2e;
+        --primary-medium: #0f2f23;
+        --primary-light: #1a4d3e;
+        --accent-green: #0b3d2e;
+        --accent-blue: #1e6b8a;
+        --accent-orange: #d35400;
+        --accent-purple: #6c3483;
+        --box-bg: #ffffff;
+        --text-dark: #333333;
+        --text-medium: #555555;
+        --text-light: #666666;
+        --text-on-dark: #eaffea;
+        --border-radius: 12px;
+        --box-shadow-soft: 0 5px 15px rgba(0, 0, 0, 0.08);
+        --box-shadow-medium: 0 8px 25px rgba(0, 0, 0, 0.12);
+        --box-shadow-strong: 0 12px 30px rgba(0, 0, 0, 0.15);
+        --border-shadow: 0 0 0 1px rgba(11, 61, 46, 0.1), 0 0 20px rgba(11, 61, 46, 0.08);
+    }
+    
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+    
+    body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary-medium) 100%);
+        color: var(--text-on-dark);
+        line-height: 1.6;
+        padding: 0;
+        min-height: 100vh;
+    }
+    
+    .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 20px;
+    }
+    
+    header {
+        text-align: center;
+        padding: 40px 20px;
+        background: rgba(11, 61, 46, 0.9);
+        border-radius: var(--border-radius);
+        margin-bottom: 30px;
+        box-shadow: var(--box-shadow-strong);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        position: relative;
+        overflow: hidden;
+    }
+    
+    header::before {
+        content: '';
+        position: absolute;
+        top: -50%;
+        left: -50%;
+        width: 200%;
+        height: 200%;
+        background: radial-gradient(circle, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+        background-size: 30px 30px;
+        opacity: 0.3;
+        z-index: 0;
+    }
+    
+    h1 {
+        color: #ffffff;
+        font-size: 2.8rem;
+        margin-bottom: 15px;
+        text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+        position: relative;
+        z-index: 1;
+    }
+    
+    .subtitle {
+        color: #d0e0d0;
+        font-size: 1.2rem;
+        max-width: 800px;
+        margin: 0 auto;
+        position: relative;
+        z-index: 1;
+    }
+    
+    .tutor-note {
+        background: var(--box-bg);
+        border-left: 5px solid var(--accent-green);
+        padding: 25px;
+        margin: 30px 0;
+        border-radius: 0 var(--border-radius) var(--border-radius) 0;
+        color: var(--text-dark);
+        box-shadow: var(--border-shadow), var(--box-shadow-soft);
+        position: relative;
+        overflow: hidden;
+    }
+    
+    .tutor-note::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 4px;
+        background: linear-gradient(90deg, var(--accent-green), var(--accent-blue));
+    }
+    
+    .tutor-note h3 {
+        color: var(--accent-green);
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 15px;
+        font-size: 1.5rem;
+    }
+    
+    .box {
+        background: var(--box-bg);
+        padding: 30px;
+        border-radius: var(--border-radius);
+        margin-bottom: 35px;
+        box-shadow: var(--border-shadow), var(--box-shadow-medium);
+        border: 1px solid rgba(11, 61, 46, 0.12);
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        color: var(--text-dark);
+        position: relative;
+    }
+    
+    .box::after {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 4px;
+        background: linear-gradient(90deg, var(--accent-green), var(--accent-blue));
+        border-radius: var(--border-radius) var(--border-radius) 0 0;
+    }
+    
+    .box:hover {
+        transform: translateY(-8px);
+        box-shadow: var(--border-shadow), var(--box-shadow-strong);
+    }
+    
+    h2 {
+        color: var(--accent-green);
+        font-size: 1.9rem;
+        margin-bottom: 20px;
+        padding-bottom: 12px;
+        border-bottom: 2px solid rgba(11, 61, 46, 0.2);
+        position: relative;
+    }
+    
+    h2::after {
+        content: '';
+        position: absolute;
+        bottom: -2px;
+        left: 0;
+        width: 80px;
+        height: 2px;
+        background: var(--accent-blue);
+    }
+    
+    h3 {
+        color: var(--accent-green);
+        font-size: 1.5rem;
+        margin: 25px 0 15px 0;
+        padding-left: 10px;
+        border-left: 3px solid var(--accent-orange);
+    }
+    
+    p {
+        margin-bottom: 15px;
+        color: var(--text-medium);
+    }
+    
+    ul, ol {
+        margin-left: 25px;
+        margin-bottom: 20px;
+        color: var(--text-medium);
+    }
+    
+    li {
+        margin-bottom: 10px;
+        padding-left: 5px;
+        position: relative;
+    }
+    
+    li::before {
+        content: '•';
+        color: var(--accent-blue);
+        font-weight: bold;
+        display: inline-block;
+        width: 1em;
+        margin-left: -1em;
+        position: absolute;
+        left: 0;
+    }
+    
+    .emphasis-blue {
+        color: var(--accent-blue);
+        font-weight: 600;
+        background-color: rgba(30, 107, 138, 0.08);
+        padding: 2px 6px;
+        border-radius: 3px;
+    }
+    
+    .emphasis-orange {
+        color: var(--accent-orange);
+        font-weight: 600;
+        background-color: rgba(211, 84, 0, 0.08);
+        padding: 2px 6px;
+        border-radius: 3px;
+    }
+    
+    .emphasis-purple {
+        color: var(--accent-purple);
+        font-weight: 600;
+        background-color: rgba(108, 52, 131, 0.08);
+        padding: 2px 6px;
+        border-radius: 3px;
+    }
+    
+    strong {
+        color: var(--accent-blue);
+        font-weight: 700;
+    }
+    
+    .highlight {
+        background-color: rgba(11, 61, 46, 0.08);
+        padding: 20px;
+        border-radius: 10px;
+        margin: 25px 0;
+        border-left: 4px solid var(--accent-blue);
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+        color: var(--text-dark);
+    }
+    
+    table {
+        width: 100%;
+        border-collapse: separate;
+        border-spacing: 0;
+        margin: 25px 0;
+        border-radius: 10px;
+        overflow: hidden;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        color: var(--text-dark);
+        border: 1px solid rgba(11, 61, 46, 0.1);
+    }
+    
+    th {
+        background: linear-gradient(to bottom, var(--accent-green), #0a3528);
+        color: white;
+        font-weight: 600;
+        padding: 18px 15px;
+        text-align: left;
+        border-bottom: 2px solid rgba(255, 255, 255, 0.2);
+    }
+    
+    td {
+        padding: 15px;
+        border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+        color: var(--text-medium);
+        transition: background-color 0.2s;
+    }
+    
+    tr:nth-child(even) {
+        background-color: rgba(11, 61, 46, 0.03);
+    }
+    
+    tr:hover {
+        background-color: rgba(11, 61, 46, 0.08);
+    }
+    
+    tr:last-child td {
+        border-bottom: none;
+    }
+    
+    .example-box {
+        background: var(--box-bg);
+        padding: 20px;
+        border-radius: 10px;
+        margin: 25px 0;
+        border-left: 4px solid var(--accent-orange);
+        border: 1px solid rgba(211, 84, 0, 0.15);
+        box-shadow: 0 4px 12px rgba(211, 84, 0, 0.05);
+        color: var(--text-dark);
+        position: relative;
+        overflow: hidden;
+    }
+    
+    .example-box::before {
+        content: '📌';
+        position: absolute;
+        top: 10px;
+        right: 10px;
+        font-size: 1.5rem;
+        opacity: 0.2;
+    }
+    
+    .definition-box {
+        background: var(--box-bg);
+        padding: 22px;
+        border-radius: 10px;
+        margin: 25px 0;
+        border: 1px solid rgba(108, 52, 131, 0.15);
+        box-shadow: 0 4px 12px rgba(108, 52, 131, 0.05);
+        color: var(--text-dark);
+        border-left: 4px solid var(--accent-purple);
+        position: relative;
+    }
+    
+    .definition-box::before {
+        content: '📖';
+        position: absolute;
+        top: 10px;
+        right: 10px;
+        font-size: 1.5rem;
+        opacity: 0.2;
+    }
+    
+    .fundamental-units {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        gap: 25px;
+        margin-top: 25px;
+    }
+    
+    .unit-card {
+        background: var(--box-bg);
+        padding: 22px;
+        border-radius: 10px;
+        border-top: 4px solid var(--accent-green);
+        border: 1px solid rgba(11, 61, 46, 0.12);
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        color: var(--text-dark);
+        transition: transform 0.3s, box-shadow 0.3s;
+        position: relative;
+        overflow: hidden;
+    }
+    
+    .unit-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+    }
+    
+    .unit-card::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 4px;
+        background: linear-gradient(90deg, var(--accent-green), var(--accent-blue));
+    }
+    
+    .unit-name {
+        font-weight: bold;
+        color: var(--accent-green);
+        font-size: 1.3rem;
+        display: block;
+        margin-bottom: 12px;
+    }
+    
+    .unit-symbol {
+        background: linear-gradient(to right, rgba(11, 61, 46, 0.1), rgba(30, 107, 138, 0.1));
+        color: var(--accent-blue);
+        padding: 6px 12px;
+        border-radius: 4px;
+        font-weight: bold;
+        display: inline-block;
+        margin-right: 10px;
+        border: 1px solid rgba(30, 107, 138, 0.2);
+        font-size: 1.1rem;
+    }
+    
+    .challenge-box {
+        background: var(--box-bg);
+        border: 2px dashed var(--accent-orange);
+        padding: 25px;
+        border-radius: 10px;
+        margin: 30px 0;
+        box-shadow: 0 5px 15px rgba(211, 84, 0, 0.05);
+        color: var(--text-dark);
+        position: relative;
+        overflow: hidden;
+    }
+    
+    .challenge-box::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(45deg, transparent 95%, rgba(211, 84, 0, 0.05) 95%),
+                    linear-gradient(-45deg, transparent 95%, rgba(211, 84, 0, 0.05) 95%);
+        background-size: 20px 20px;
+        z-index: 0;
+    }
+    
+    .challenge-title {
+        color: var(--accent-orange);
+        font-weight: bold;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 15px;
+        font-size: 1.4rem;
+        position: relative;
+        z-index: 1;
+    }
+    
+    .key-term {
+        color: var(--accent-purple);
+        font-weight: 700;
+        border-bottom: 1px dashed var(--accent-purple);
+        cursor: help;
+        position: relative;
+    }
+    
+    .key-term:hover::after {
+        content: 'Termo-chave: Definição importante no contexto da cinemática';
+        position: absolute;
+        bottom: 100%;
+        left: 50%;
+        transform: translateX(-50%);
+        background: var(--accent-purple);
+        color: white;
+        padding: 5px 10px;
+        border-radius: 4px;
+        font-size: 0.8rem;
+        white-space: nowrap;
+        z-index: 100;
+        margin-bottom: 5px;
+    }
+    
+    .scientific-term {
+        color: var(--accent-blue);
+        font-style: italic;
+        font-weight: 600;
+    }
+    
+    .formula-box {
+        background: rgba(11, 61, 46, 0.08);
+        padding: 20px;
+        border-radius: 8px;
+        margin: 15px 0;
+        font-family: 'Courier New', monospace;
+        font-size: 1.2rem;
+        text-align: center;
+        border-left: 4px solid var(--accent-orange);
+    }
+    
+    .graph-container {
+        background: var(--box-bg);
+        padding: 20px;
+        border-radius: 10px;
+        margin: 25px 0;
+        border: 1px solid rgba(30, 107, 138, 0.15);
+        box-shadow: 0 4px 12px rgba(30, 107, 138, 0.05);
+        text-align: center;
+    }
+    
+    .graph-placeholder {
+        width: 100%;
+        height: 200px;
+        background: linear-gradient(135deg, rgba(11, 61, 46, 0.05) 25%, transparent 25%, transparent 50%, rgba(11, 61, 46, 0.05) 50%, rgba(11, 61, 46, 0.05) 75%, transparent 75%);
+        background-size: 40px 40px;
+        border: 2px dashed var(--accent-blue);
+        border-radius: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--accent-blue);
+        font-weight: bold;
+        margin: 15px 0;
+    }
+    
+    .interactive-tool {
+        background: var(--box-bg);
+        padding: 25px;
+        border-radius: 10px;
+        margin: 25px 0;
+        border: 2px solid var(--accent-green);
+        box-shadow: 0 4px 12px rgba(11, 61, 46, 0.1);
+    }
+    
+    .input-group {
+        display: flex;
+        gap: 15px;
+        margin-bottom: 15px;
+        flex-wrap: wrap;
+    }
+    
+    .input-field {
+        flex: 1;
+        min-width: 200px;
+    }
+    
+    .input-field label {
+        display: block;
+        margin-bottom: 5px;
+        color: var(--accent-green);
+        font-weight: 600;
+    }
+    
+    .input-field input {
+        width: 100%;
+        padding: 10px;
+        border: 2px solid var(--accent-blue);
+        border-radius: 6px;
+        font-size: 1rem;
+    }
+    
+    .calculate-btn {
+        background: linear-gradient(to right, var(--accent-green), var(--accent-blue));
+        color: white;
+        border: none;
+        padding: 12px 24px;
+        border-radius: 6px;
+        font-size: 1rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s;
+        margin-top: 10px;
+    }
+    
+    .calculate-btn:hover {
+        background: linear-gradient(to right, var(--accent-blue), var(--accent-green));
+        transform: translateY(-2px);
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    }
+    
+    .result-box {
+        background: rgba(11, 61, 46, 0.08);
+        padding: 15px;
+        border-radius: 6px;
+        margin-top: 15px;
+        border-left: 4px solid var(--accent-orange);
+        font-size: 1.2rem;
+        font-weight: bold;
+        color: var(--accent-green);
+        text-align: center;
+        display: none;
+    }
+    
+    .comparison-table {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 20px;
+        margin-top: 25px;
+    }
+    
+    .comparison-card {
+        background: var(--box-bg);
+        padding: 20px;
+        border-radius: 10px;
+        border-top: 4px solid var(--accent-green);
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+    }
+    
+    /* NOVOS ESTILOS PARA GRÁFICOS */
+    .graph-section {
+        background: var(--box-bg);
+        padding: 30px;
+        border-radius: var(--border-radius);
+        margin: 35px 0;
+        box-shadow: var(--border-shadow), var(--box-shadow-medium);
+        border: 1px solid rgba(11, 61, 46, 0.12);
+    }
+    
+    .graph-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(500px, 1fr));
+        gap: 25px;
+        margin-top: 20px;
+    }
+    
+    .graph-item {
+        background: #f8f9fa;
+        padding: 20px;
+        border-radius: 10px;
+        border: 1px solid rgba(30, 107, 138, 0.2);
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+    }
+    
+    .graph-title {
+        color: var(--accent-blue);
+        font-size: 1.3rem;
+        margin-bottom: 15px;
+        text-align: center;
+        padding-bottom: 10px;
+        border-bottom: 1px solid rgba(30, 107, 138, 0.2);
+    }
+    
+    .graph-canvas-container {
+        width: 100%;
+        height: 250px;
+        margin: 15px 0;
+        position: relative;
+    }
+    
+    canvas {
+        width: 100% !important;
+        height: 100% !important;
+        border-radius: 8px;
+        background: white;
+        border: 1px solid rgba(30, 107, 138, 0.1);
+    }
+    
+    .graph-info {
+        background: rgba(11, 61, 46, 0.05);
+        padding: 15px;
+        border-radius: 8px;
+        margin-top: 15px;
+        font-size: 0.9rem;
+        color: var(--text-medium);
+    }
+    
+    .graph-controls {
+        display: flex;
+        gap: 10px;
+        margin-top: 15px;
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+    
+    .graph-btn {
+        background: var(--accent-blue);
+        color: white;
+        border: none;
+        padding: 8px 16px;
+        border-radius: 4px;
+        cursor: pointer;
+        font-size: 0.9rem;
+        transition: background 0.3s;
+    }
+    
+    .graph-btn:hover {
+        background: var(--accent-green);
+    }
+    
+    .graph-description {
+        margin-top: 10px;
+        color: var(--text-medium);
+        font-size: 0.95rem;
+        line-height: 1.5;
+    }
+    
+    footer {
+        text-align: center;
+        padding: 40px;
+        margin-top: 60px;
+        color: var(--text-on-dark);
+        border-top: 1px solid rgba(255, 255, 255, 0.15);
+        font-size: 0.9rem;
+        background: rgba(11, 61, 46, 0.7);
+        border-radius: var(--border-radius);
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    }
+    
+    @media (max-width: 768px) {
+        .container {
+            padding: 15px;
+        }
+        
+        h1 {
+            font-size: 2.2rem;
+        }
+        
+        .fundamental-units, .comparison-table {
+            grid-template-columns: 1fr;
+        }
+        
+        .graph-grid {
+            grid-template-columns: 1fr;
+        }
+        
+        table {
+            display: block;
+            overflow-x: auto;
+        }
+        
+        .box {
+            padding: 20px;
+        }
+        
+        .input-group {
+            flex-direction: column;
+        }
+        
+        .input-field {
+            min-width: 100%;
+        }
+        
+        .graph-canvas-container {
+            height: 200px;
+        }
+    }
+</style>
+</head>
+<body>
+<div class="container">
+    <header>
+        <h1>🏃 Introdução à Cinemática</h1>
+        <p class="subtitle">O estudo do movimento sem considerar suas causas - Uma jornada através da física do movimento</p>
+    </header>
+    
+    <section class="tutor-note">
+        <h3>👨‍🔬 Uma Palavra do Seu Tutor em Física</h3>
+        <p>Olá, futuro físico! Sou o Prof. Me. João Lopes. Hoje vamos explorar juntos a fascinante área da <span class="key-term">Cinemática</span> - a ciência que descreve como os objetos se movem. Esta é a base para entender desde o movimento de uma bola até as órbitas dos planetas. Vamos começar nossa jornada!</p>
+    </section>
+    
+    <section class="box">
+        <h2>1. O que é Cinemática?</h2>
+        
+        <div class="definition-box">
+            <p><span class="emphasis-blue">Cinemática</span> é o ramo da física que estuda o movimento dos corpos sem considerar as causas desse movimento (forças). Ela se preocupa apenas com <span class="scientific-term">como</span> os objetos se movem, não com <span class="scientific-term">por que</span> se movem.</p>
+        </div>
+        
+        <h3>Por que estudar Cinemática?</h3>
+        <ul>
+            <li><span class="emphasis-blue">Base para a dinâmica:</span> Antes de entender por que as coisas se movem, precisamos saber descrever como elas se movem</li>
+            <li><span class="emphasis-blue">Aplicações práticas:</span> Engenharia, esportes, animação computacional, tráfego aéreo e muito mais</li>
+            <li><span class="emphasis-blue">Desenvolvimento do pensamento científico:</span> Aprende-se a observar, medir e descrever fenômenos naturais</li>
+            <li><span class="emphasis-blue">Preparação para física avançada:</span> Relatividade e mecânica quântica também lidam com movimento</li>
+        </ul>
+        
+        <div class="example-box">
+            <h3>📌 Exemplo Prático:</h3>
+            <p><span class="emphasis-orange">Situação:</span> Você está observando um carro de Fórmula 1 em uma corrida.</p>
+            <p><span class="emphasis-blue">Perguntas da Cinemática:</span></p>
+            <ul>
+                <li>Qual é a posição do carro em cada instante?</li>
+                <li>Qual é sua velocidade média durante uma volta?</li>
+                <li>Quanto tempo leva para completar uma volta?</li>
+                <li>Como sua velocidade varia ao longo da pista?</li>
+            </ul>
+            <p><span class="emphasis-blue">O que NÃO é cinemática:</span> "Por que o carro acelera nas retas?" (isso é dinâmica - estudo das forças)</p>
+        </div>
+    </section>
+    
+    <section class="box">
+        <h2>2. Conceitos Fundamentais da Cinemática</h2>
+        
+        <div class="fundamental-units">
+            <div class="unit-card">
+                <span class="unit-name">Posição (s)</span>
+                <p>Localização de um objeto em relação a um ponto de referência (origem).</p>
+                <p><span class="emphasis-orange">Unidade:</span> metro (m)</p>
+                <p><span class="emphasis-blue">Exemplo:</span> O carro está a 50 m do início da pista.</p>
+            </div>
+            
+            <div class="unit-card">
+                <span class="unit-name">Deslocamento (Δs)</span>
+                <p>Variação da posição (posição final - posição inicial). É uma grandeza vetorial.</p>
+                <p><span class="emphasis-orange">Unidade:</span> metro (m)</p>
+                <p><span class="emphasis-blue">Exemplo:</span> O carro se deslocou 100 m para o leste.</p>
+            </div>
+            
+            <div class="unit-card">
+                <span class="unit-name">Distância Percorrida (d)</span>
+                <p>Comprimento total da trajetória percorrida. É uma grandeza escalar.</p>
+                <p><span class="emphasis-orange">Unidade:</span> metro (m)</p>
+                <p><span class="emphasis-blue">Exemplo:</span> O carro percorreu 5.300 m na corrida.</p>
+            </div>
+            
+            <div class="unit-card">
+                <span class="unit-name">Velocidade (v)</span>
+                <p>Razão entre o deslocamento e o intervalo de tempo. Mede quão rápido a posição muda.</p>
+                <p><span class="emphasis-orange">Unidade:</span> m/s</p>
+                <p><span class="emphasis-blue">Exemplo:</span> O carro tem velocidade de 80 km/h (≈ 22,2 m/s).</p>
+            </div>
+            
+            <div class="unit-card">
+                <span class="unit-name">Aceleração (a)</span>
+                <p>Razão entre a variação da velocidade e o intervalo de tempo. Mede quão rápido a velocidade muda.</p>
+                <p><span class="emphasis-orange">Unidade:</span> m/s²</p>
+                <p><span class="emphasis-blue">Exemplo:</span> O carro acelera a 3 m/s² na largada.</p>
+            </div>
+            
+            <div class="unit-card">
+                <span class="unit-name">Tempo (t)</span>
+                <p>Duração do movimento. É a variável independente na cinemática.</p>
+                <p><span class="emphasis-orange">Unidade:</span> segundo (s)</p>
+                <p><span class="emphasis-blue">Exemplo:</span> A corrida durou 1 hora e 30 minutos.</p>
+            </div>
+        </div>
+        
+        <div class="highlight">
+            <p><span class="emphasis-blue">Diferença crucial:</span> Deslocamento vs. Distância Percorrida</p>
+            <p>Imagine que você anda 100 m para o leste e depois 100 m para o oeste, voltando ao ponto inicial:</p>
+            <ul>
+                <li><span class="emphasis-orange">Distância percorrida:</span> 200 m (todo o caminho percorrido)</li>
+                <li><span class="emphasis-orange">Deslocamento:</span> 0 m (posição final = posição inicial)</li>
+            </ul>
+            <p>O deslocamento considera apenas o ponto inicial e final, ignorando o caminho!</p>
+        </div>
+    </section>
+    
+    <!-- NOVA SEÇÃO: GRÁFICOS DE CINEMÁTICA -->
+    <section class="graph-section">
+        <h2>3. Gráficos de Cinemática: Velocidade vs. Tempo</h2>
+        <p>Os gráficos são ferramentas essenciais para visualizar e entender o movimento. Abaixo apresentamos diferentes tipos de gráficos velocidade versus tempo que representam diversos movimentos cinemáticos.</p>
+        
+        <div class="graph-grid">
+            <!-- Gráfico A -->
+            <div class="graph-item">
+                <div class="graph-title">Gráfico A: Movimento Uniforme</div>
+                <div class="graph-canvas-container">
+                    <canvas id="chartA"></canvas>
+                </div>
+                <div class="graph-info">
+                    <p><strong>Eixo X:</strong> Tempo (s) | <strong>Eixo Y:</strong> Velocidade (m/s)</p>
+                    <p>Movimento com velocidade constante - linha horizontal</p>
+                </div>
+                <div class="graph-controls">
+                    <button class="graph-btn" onclick="updateChart('A', 'increase')">Aumentar Velocidade</button>
+                    <button class="graph-btn" onclick="updateChart('A', 'decrease')">Diminuir Velocidade</button>
+                    <button class="graph-btn" onclick="resetChart('A')">Resetar</button>
+                </div>
+                <div class="graph-description">
+                    Este gráfico representa um <strong>movimento uniforme</strong>, onde a velocidade permanece constante ao longo do tempo. A inclinação da linha é zero, indicando aceleração nula.
+                </div>
+            </div>
+            
+            <!-- Gráfico B -->
+            <div class="graph-item">
+                <div class="graph-title">Gráfico B: Movimento Uniformemente Acelerado</div>
+                <div class="graph-canvas-container">
+                    <canvas id="chartB"></canvas>
+                </div>
+                <div class="graph-info">
+                    <p><strong>Eixo X:</strong> Tempo (s) | <strong>Eixo Y:</strong> Velocidade (m/s)</p>
+                    <p>Aceleração positiva constante - linha ascendente</p>
+                </div>
+                <div class="graph-controls">
+                    <button class="graph-btn" onclick="updateChart('B', 'increase')">Aumentar Aceleração</button>
+                    <button class="graph-btn" onclick="updateChart('B', 'decrease')">Diminuir Aceleração</button>
+                    <button class="graph-btn" onclick="resetChart('B')">Resetar</button>
+                </div>
+                <div class="graph-description">
+                    Este gráfico representa um <strong>movimento uniformemente acelerado</strong>, onde a velocidade aumenta linearmente com o tempo. A inclinação da linha representa a aceleração constante.
+                </div>
+            </div>
+            
+            <!-- Gráfico C -->
+            <div class="graph-item">
+                <div class="graph-title">Gráfico C: Movimento Uniformemente Retardado</div>
+                <div class="graph-canvas-container">
+                    <canvas id="chartC"></canvas>
+                </div>
+                <div class="graph-info">
+                    <p><strong>Eixo X:</strong> Tempo (s) | <strong>Eixo Y:</strong> Velocidade (m/s)</p>
+                    <p>Desaceleração constante - linha descendente</p>
+                </div>
+                <div class="graph-controls">
+                    <button class="graph-btn" onclick="updateChart('C', 'increase')">Aumentar Desaceleração</button>
+                    <button class="graph-btn" onclick="updateChart('C', 'decrease')">Diminuir Desaceleração</button>
+                    <button class="graph-btn" onclick="resetChart('C')">Resetar</button>
+                </div>
+                <div class="graph-description">
+                    Este gráfico representa um <strong>movimento uniformemente retardado</strong>, onde a velocidade diminui linearmente com o tempo. A inclinação negativa indica desaceleração constante.
+                </div>
+            </div>
+            
+            <!-- Gráfico D -->
+            <div class="graph-item">
+                <div class="graph-title">Gráfico D: Movimento com Aceleração Variável</div>
+                <div class="graph-canvas-container">
+                    <canvas id="chartD"></canvas>
+                </div>
+                <div class="graph-info">
+                    <p><strong>Eixo X:</strong> Tempo (s) | <strong>Eixo Y:</strong> Velocidade (m/s)</p>
+                    <p>Aceleração não constante - curva</p>
+                </div>
+                <div class="graph-controls">
+                    <button class="graph-btn" onclick="updateChart('D', 'increase')">Aumentar Variação</button>
+                    <button class="graph-btn" onclick="updateChart('D', 'decrease')">Diminuir Variação</button>
+                    <button class="graph-btn" onclick="resetChart('D')">Resetar</button>
+                </div>
+                <div class="graph-description">
+                    Este gráfico representa um <strong>movimento com aceleração variável</strong>, onde a taxa de mudança da velocidade não é constante. A curva mostra diferentes inclinações em diferentes pontos.
+                </div>
+            </div>
+        </div>
+        
+        <div class="highlight">
+            <h3>Interpretação dos Gráficos Velocidade vs. Tempo</h3>
+            <ul>
+                <li><span class="emphasis-blue">Inclinação da curva:</span> Representa a aceleração instantânea</li>
+                <li><span class="emphasis-blue">Área sob a curva:</span> Representa o deslocamento total</li>
+                <li><span class="emphasis-blue">Linha horizontal:</span> Velocidade constante (aceleração = 0)</li>
+                <li><span class="emphasis-blue">Linha reta inclinada:</span> Aceleração constante</li>
+                <li><span class="emphasis-blue">Curva:</span> Aceleração variável</li>
+            </ul>
+            <p>Use os botões de controle em cada gráfico para explorar como diferentes parâmetros afetam o movimento!</p>
+        </div>
+    </section>
+    <section class="box">
+    <h2>4. Conclusão: A Arte de Interpretar o Movimento</h2>
+    
+    <div class="definition-box">
+        <p><span class="emphasis-blue">A cinemática não é apenas sobre fórmulas e cálculos</span> - é sobre desenvolver uma nova maneira de ver o mundo ao nosso redor. Cada movimento, desde uma folha caindo até um foguete decolando, segue princípios que agora você começou a compreender.</p>
+    </div>
+    
+    <h3>A Importância Crucial dos Gráficos</h3>
+    <p>Ao longo deste guia, você viu como os <span class="emphasis-orange">gráficos são ferramentas essenciais</span> na cinemática. Mas por que são tão importantes?</p>
+    
+    <div class="fundamental-units">
+        <div class="unit-card">
+            <span class="unit-name">Visualização Imediata</span>
+            <p>Um gráfico transforma dados abstratos em uma imagem concreta. Em segundos, você pode identificar se um movimento é uniforme, acelerado ou variável.</p>
+            <p><span class="emphasis-blue">Exemplo:</span> Uma linha reta horizontal no gráfico v×t revela instantaneamente um movimento uniforme.</p>
+        </div>
+        
+        <div class="unit-card">
+            <span class="unit-name">Compreensão de Tendências</span>
+            <p>Gráficos mostram padrões que tabelas de números escondem. A inclinação, a curvatura e a área sob a curva contam histórias completas sobre o movimento.</p>
+            <p><span class="emphasis-blue">Exemplo:</span> A área sob a curva v×t representa diretamente o deslocamento - uma relação visual poderosa.</p>
+        </div>
+        
+        <div class="unit-card">
+            <span class="unit-name">Previsão e Extrapolação</span>
+            <p>Com um gráfico, você pode prever comportamentos futuros. A continuidade da curva sugere como o movimento evoluirá.</p>
+            <p><span class="emphasis-blue">Exemplo:</span> Estendendo uma linha reta no gráfico v×t, podemos estimar velocidades futuras.</p>
+        </div>
+    </div>
+    
+    <div class="highlight">
+        <h3>📈 Interpretar Gráficos: Uma Habilidade para a Vida</h3>
+        <p>A capacidade de <span class="emphasis-purple">ler e interpretar gráficos</span> vai muito além da física:</p>
+        <ul>
+            <li><span class="emphasis-blue">Na medicina:</span> Gráficos de sinais vitais ajudam diagnósticos</li>
+            <li><span class="emphasis-blue">Na economia:</span> Gráficos financeiros orientam investimentos</li>
+            <li><span class="emphasis-blue">Na meteorologia:</span> Gráficos climáticos preveem o tempo</li>
+            <li><span class="emphasis-blue">Na engenharia:</span> Gráficos de desempenho otimizam sistemas</li>
+        </ul>
+        <p>A cinemática é seu primeiro passo no desenvolvimento dessa <strong>alfabetização gráfica</strong> essencial para qualquer profissional do século XXI.</p>
+    </div>
+    
+    <div class="challenge-box">
+        <div class="challenge-title">🎯 Desafio Final: Torne-se um Detetive do Movimento</div>
+        <p>Agora que você compreende os fundamentos da cinemática, pratique observando movimentos no seu dia a dia:</p>
+        <ol>
+            <li>Observe um carro freando no semáforo - que tipo de gráfico v×t ele teria?</li>
+            <li>Assista a uma gota de chuva escorrendo pela janela - é movimento uniforme ou variado?</li>
+            <li>Note o ponteiro dos segundos do relógio - qual sua velocidade angular?</li>
+            <li>Analise seu próprio caminhar até a escola - você acelera, desacelera ou mantém velocidade constante?</li>
+        </ol>
+        <p><span class="emphasis-orange">Lembre-se:</span> A física não vive apenas nos livros - ela está em cada movimento do universo ao seu redor!</p>
+    </div>
+    
+    <div class="tutor-note">
+        <h3>👨‍🔬 Palavras Finais do Seu Tutor</h3>
+        <p>Parabéns por completar esta introdução à cinemática! Você deu o primeiro e mais importante passo no estudo da física. Cada grande físico, de Galileu a Einstein, começou exatamente onde você está agora: observando e descrevendo movimentos.</p>
+        <p>Nos próximos módulos, exploraremos as <strong>causas</strong> do movimento (Dinâmica) e como essas ideias se aplicam em situações complexas. Mas leve consigo esta lição fundamental: <span class="emphasis-blue">saber interpretar gráficos é saber interpretar a linguagem visual da natureza</span>.</p>
+        <p>Continue curioso, continue questionando, e acima de tudo, continue observando o mundo se mover!</p>
+        <p style="text-align: right; margin-top: 20px;"><em>Prof. Me. João Lopes</em></p>
+    </div>
+</section>
+    <footer>
+        <p>© 2023 Introdução à Cinemática - Guia Educacional</p>
+        <p>Desenvolvido para estudantes de física por Prof. Me. João Lopes</p>
+        <p>Este material pode ser utilizado livremente para fins educacionais não comerciais</p>
+    </footer>
+</div>
+
+<!-- Biblioteca Chart.js para gráficos -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+// Dados iniciais baseados no arquivo cine.png
+const chartData = {
+    A: {
+        labels: ['0', '2', '4', '6', '8', '10'],
+        datasets: [{
+            label: 'Velocidade (m/s)',
+            data: [5, 5, 5, 5, 5, 5],
+            borderColor: '#1e6b8a',
+            backgroundColor: 'rgba(30, 107, 138, 0.1)',
+            borderWidth: 3,
+            fill: true,
+            tension: 0
+        }],
+        config: {
+            velocity: 5,
+            type: 'constant'
+        }
+    },
+    B: {
+        labels: ['0', '2', '4', '6', '8', '10'],
+        datasets: [{
+            label: 'Velocidade (m/s)',
+            data: [0, 4, 8, 12, 16, 20],
+            borderColor: '#0b3d2e',
+            backgroundColor: 'rgba(11, 61, 46, 0.1)',
+            borderWidth: 3,
+            fill: true,
+            tension: 0
+        }],
+        config: {
+            acceleration: 2,
+            type: 'accelerated'
+        }
+    },
+    C: {
+        labels: ['0', '2', '4', '6', '8', '10'],
+        datasets: [{
+            label: 'Velocidade (m/s)',
+            data: [20, 16, 12, 8, 4, 0],
+            borderColor: '#d35400',
+            backgroundColor: 'rgba(211, 84, 0, 0.1)',
+            borderWidth: 3,
+            fill: true,
+            tension: 0
+        }],
+        config: {
+            deceleration: 2,
+            type: 'decelerated'
+        }
+    },
+    D: {
+        labels: ['0', '2', '4', '6', '8', '10'],
+        datasets: [{
+            label: 'Velocidade (m/s)',
+            data: [2, 8, 6, 12, 8, 15],
+            borderColor: '#6c3483',
+            backgroundColor: 'rgba(108, 52, 131, 0.1)',
+            borderWidth: 3,
+            fill: true,
+            tension: 0.4
+        }],
+        config: {
+            variation: 1,
+            type: 'variable'
+        }
+    }
+};
+
+// Configuração comum para todos os gráficos
+const chartOptions = {
+    responsive: true,
+    maintainAspectRatio: false,
+    scales: {
+        x: {
+            title: {
+                display: true,
+                text: 'Tempo (s)',
+                color: '#333',
+                font: {
+                    size: 14,
+                    weight: 'bold'
+                }
+            },
+            grid: {
+                color: 'rgba(0, 0, 0, 0.1)'
+            }
+        },
+        y: {
+            title: {
+                display: true,
+                text: 'Velocidade (m/s)',
+                color: '#333',
+                font: {
+                    size: 14,
+                    weight: 'bold'
+                }
+            },
+            min: 0,
+            max: 25,
+            grid: {
+                color: 'rgba(0, 0, 0, 0.1)'
+            }
+        }
+    },
+    plugins: {
+        legend: {
+            display: true,
+            position: 'top',
+            labels: {
+                font: {
+                    size: 12
+                }
+            }
+        },
+        tooltip: {
+            mode: 'index',
+            intersect: false
+        }
+    }
+};
+
+// Inicializar gráficos
+const charts = {};
+
+function initializeCharts() {
+    Object.keys(chartData).forEach(chartId => {
+        const ctx = document.getElementById(`chart${chartId}`).getContext('2d');
+        charts[chartId] = new Chart(ctx, {
+            type: 'line',
+            data: chartData[chartId],
+            options: chartOptions
+        });
+    });
+}
+
+// Atualizar gráficos
+function updateChart(chartId, action) {
+    const chart = charts[chartId];
+    const data = chartData[chartId];
+    const config = data.config;
+    
+    switch(config.type) {
+        case 'constant':
+            if (action === 'increase') config.velocity += 1;
+            else if (action === 'decrease' && config.velocity > 0) config.velocity -= 1;
+            
+            data.datasets[0].data = data.labels.map(() => config.velocity);
+            break;
+            
+        case 'accelerated':
+            if (action === 'increase') config.acceleration += 0.5;
+            else if (action === 'decrease' && config.acceleration > 0.5) config.acceleration -= 0.5;
+            
+            data.datasets[0].data = data.labels.map((label, index) => 
+                config.acceleration * parseInt(label)
+            );
+            break;
+            
+        case 'decelerated':
+            if (action === 'increase') config.deceleration += 0.5;
+            else if (action === 'decrease' && config.deceleration > 0.5) config.deceleration -= 0.5;
+            
+            const initialVelocity = 20;
+            data.datasets[0].data = data.labels.map((label, index) => 
+                Math.max(0, initialVelocity - config.deceleration * parseInt(label))
+            );
+            break;
+            
+        case 'variable':
+            if (action === 'increase') config.variation += 0.2;
+            else if (action === 'decrease' && config.variation > 0.2) config.variation -= 0.2;
+            
+            data.datasets[0].data = data.labels.map((label, index) => {
+                const base = [2, 8, 6, 12, 8, 15][index];
+                return base * config.variation;
+            });
+            break;
+    }
+    
+    chart.update();
+}
+
+// Resetar gráficos
+function resetChart(chartId) {
+    // Dados originais
+    const originalData = {
+        A: [5, 5, 5, 5, 5, 5],
+        B: [0, 4, 8, 12, 16, 20],
+        C: [20, 16, 12, 8, 4, 0],
+        D: [2, 8, 6, 12, 8, 15]
+    };
+    
+    const chart = charts[chartId];
+    const data = chartData[chartId];
+    
+    data.datasets[0].data = [...originalData[chartId]];
+    
+    // Resetar configurações
+    switch(chartId) {
+        case 'A': data.config.velocity = 5; break;
+        case 'B': data.config.acceleration = 2; break;
+        case 'C': data.config.deceleration = 2; break;
+        case 'D': data.config.variation = 1; break;
+    }
+    
+    chart.update();
+}
+
+// Inicializar quando a página carregar
+document.addEventListener('DOMContentLoaded', initializeCharts);
+
+// Adicionar interatividade para os termos-chave
+document.querySelectorAll('.key-term').forEach(term => {
+    term.addEventListener('mouseenter', function() {
+        this.style.backgroundColor = 'rgba(108, 52, 131, 0.1)';
+    });
+    
+    term.addEventListener('mouseleave', function() {
+        this.style.backgroundColor = 'transparent';
+    });
+});
+</script>
+
+</body>
+</html>

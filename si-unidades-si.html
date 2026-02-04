@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Guia Completo: Sistema Internacional de Unidades (SI)</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Guia completo sobre o Sistema Internacional de Unidades (SI) com explicações detalhadas, exemplos práticos e tabelas de referência.">
+<style>
+    :root {
+        --primary-dark: #0b3d2e;
+        --primary-medium: #0f2f23;
+        --primary-light: #1a4d3e;
+        --accent-green: #0b3d2e; /* Verde escuro para títulos */
+        --accent-blue: #1e6b8a; /* Azul para destaque científico */
+        --accent-orange: #d35400; /* Laranja para alertas e exemplos */
+        --accent-purple: #6c3483; /* Roxo para definições importantes */
+        --box-bg: #ffffff; /* Fundo branco para os quadrados */
+        --text-dark: #333333; /* Texto escuro para contraste */
+        --text-medium: #555555;
+        --text-light: #666666;
+        --text-on-dark: #eaffea;
+        --border-radius: 12px;
+        --box-shadow-soft: 0 5px 15px rgba(0, 0, 0, 0.08);
+        --box-shadow-medium: 0 8px 25px rgba(0, 0, 0, 0.12);
+        --box-shadow-strong: 0 12px 30px rgba(0, 0, 0, 0.15);
+        --border-shadow: 0 0 0 1px rgba(11, 61, 46, 0.1), 0 0 20px rgba(11, 61, 46, 0.08);
+    }
+    
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+    
+    body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary-medium) 100%);
+        color: var(--text-on-dark);
+        line-height: 1.6;
+        padding: 0;
+        min-height: 100vh;
+    }
+    
+    .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 20px;
+    }
+    
+    header {
+        text-align: center;
+        padding: 40px 20px;
+        background: rgba(11, 61, 46, 0.9);
+        border-radius: var(--border-radius);
+        margin-bottom: 30px;
+        box-shadow: var(--box-shadow-strong);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        position: relative;
+        overflow: hidden;
+    }
+    
+    header::before {
+        content: '';
+        position: absolute;
+        top: -50%;
+        left: -50%;
+        width: 200%;
+        height: 200%;
+        background: radial-gradient(circle, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+        background-size: 30px 30px;
+        opacity: 0.3;
+        z-index: 0;
+    }
+    
+    h1 {
+        color: #ffffff;
+        font-size: 2.8rem;
+        margin-bottom: 15px;
+        text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+        position: relative;
+        z-index: 1;
+    }
+    
+    .subtitle {
+        color: #d0e0d0;
+        font-size: 1.2rem;
+        max-width: 800px;
+        margin: 0 auto;
+        position: relative;
+        z-index: 1;
+    }
+    
+    .tutor-note {
+        background: var(--box-bg);
+        border-left: 5px solid var(--accent-green);
+        padding: 25px;
+        margin: 30px 0;
+        border-radius: 0 var(--border-radius) var(--border-radius) 0;
+        color: var(--text-dark);
+        box-shadow: var(--border-shadow), var(--box-shadow-soft);
+        position: relative;
+        overflow: hidden;
+    }
+    
+    .tutor-note::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 4px;
+        background: linear-gradient(90deg, var(--accent-green), var(--accent-blue));
+    }
+    
+    .tutor-note h3 {
+        color: var(--accent-green);
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 15px;
+        font-size: 1.5rem;
+    }
+    
+    .box {
+        background: var(--box-bg);
+        padding: 30px;
+        border-radius: var(--border-radius);
+        margin-bottom: 35px;
+        box-shadow: var(--border-shadow), var(--box-shadow-medium);
+        border: 1px solid rgba(11, 61, 46, 0.12);
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        color: var(--text-dark);
+        position: relative;
+    }
+    
+    .box::after {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 4px;
+        background: linear-gradient(90deg, var(--accent-green), var(--accent-blue));
+        border-radius: var(--border-radius) var(--border-radius) 0 0;
+    }
+    
+    .box:hover {
+        transform: translateY(-8px);
+        box-shadow: var(--border-shadow), var(--box-shadow-strong);
+    }
+    
+    h2 {
+        color: var(--accent-green);
+        font-size: 1.9rem;
+        margin-bottom: 20px;
+        padding-bottom: 12px;
+        border-bottom: 2px solid rgba(11, 61, 46, 0.2);
+        position: relative;
+    }
+    
+    h2::after {
+        content: '';
+        position: absolute;
+        bottom: -2px;
+        left: 0;
+        width: 80px;
+        height: 2px;
+        background: var(--accent-blue);
+    }
+    
+    h3 {
+        color: var(--accent-green);
+        font-size: 1.5rem;
+        margin: 25px 0 15px 0;
+        padding-left: 10px;
+        border-left: 3px solid var(--accent-orange);
+    }
+    
+    p {
+        margin-bottom: 15px;
+        color: var(--text-medium);
+    }
+    
+    ul, ol {
+        margin-left: 25px;
+        margin-bottom: 20px;
+        color: var(--text-medium);
+    }
+    
+    li {
+        margin-bottom: 10px;
+        padding-left: 5px;
+        position: relative;
+    }
+    
+    li::before {
+        content: '•';
+        color: var(--accent-blue);
+        font-weight: bold;
+        display: inline-block;
+        width: 1em;
+        margin-left: -1em;
+        position: absolute;
+        left: 0;
+    }
+    
+    .emphasis-blue {
+        color: var(--accent-blue);
+        font-weight: 600;
+        background-color: rgba(30, 107, 138, 0.08);
+        padding: 2px 6px;
+        border-radius: 3px;
+    }
+    
+    .emphasis-orange {
+        color: var(--accent-orange);
+        font-weight: 600;
+        background-color: rgba(211, 84, 0, 0.08);
+        padding: 2px 6px;
+        border-radius: 3px;
+    }
+    
+    .emphasis-purple {
+        color: var(--accent-purple);
+        font-weight: 600;
+        background-color: rgba(108, 52, 131, 0.08);
+        padding: 2px 6px;
+        border-radius: 3px;
+    }
+    
+    strong {
+        color: var(--accent-blue);
+        font-weight: 700;
+    }
+    
+    .highlight {
+        background-color: rgba(11, 61, 46, 0.08);
+        padding: 20px;
+        border-radius: 10px;
+        margin: 25px 0;
+        border-left: 4px solid var(--accent-blue);
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+        color: var(--text-dark);
+    }
+    
+    table {
+        width: 100%;
+        border-collapse: separate;
+        border-spacing: 0;
+        margin: 25px 0;
+        border-radius: 10px;
+        overflow: hidden;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        color: var(--text-dark);
+        border: 1px solid rgba(11, 61, 46, 0.1);
+    }
+    
+    th {
+        background: linear-gradient(to bottom, var(--accent-green), #0a3528);
+        color: white;
+        font-weight: 600;
+        padding: 18px 15px;
+        text-align: left;
+        border-bottom: 2px solid rgba(255, 255, 255, 0.2);
+    }
+    
+    td {
+        padding: 15px;
+        border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+        color: var(--text-medium);
+        transition: background-color 0.2s;
+    }
+    
+    tr:nth-child(even) {
+        background-color: rgba(11, 61, 46, 0.03);
+    }
+    
+    tr:hover {
+        background-color: rgba(11, 61, 46, 0.08);
+    }
+    
+    tr:last-child td {
+        border-bottom: none;
+    }
+    
+    .example-box {
+        background: var(--box-bg);
+        padding: 20px;
+        border-radius: 10px;
+        margin: 25px 0;
+        border-left: 4px solid var(--accent-orange);
+        border: 1px solid rgba(211, 84, 0, 0.15);
+        box-shadow: 0 4px 12px rgba(211, 84, 0, 0.05);
+        color: var(--text-dark);
+        position: relative;
+        overflow: hidden;
+    }
+    
+    .example-box::before {
+        content: '📌';
+        position: absolute;
+        top: 10px;
+        right: 10px;
+        font-size: 1.5rem;
+        opacity: 0.2;
+    }
+    
+    .definition-box {
+        background: var(--box-bg);
+        padding: 22px;
+        border-radius: 10px;
+        margin: 25px 0;
+        border: 1px solid rgba(108, 52, 131, 0.15);
+        box-shadow: 0 4px 12px rgba(108, 52, 131, 0.05);
+        color: var(--text-dark);
+        border-left: 4px solid var(--accent-purple);
+        position: relative;
+    }
+    
+    .definition-box::before {
+        content: '📖';
+        position: absolute;
+        top: 10px;
+        right: 10px;
+        font-size: 1.5rem;
+        opacity: 0.2;
+    }
+    
+    .fundamental-units {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        gap: 25px;
+        margin-top: 25px;
+    }
+    
+    .unit-card {
+        background: var(--box-bg);
+        padding: 22px;
+        border-radius: 10px;
+        border-top: 4px solid var(--accent-green);
+        border: 1px solid rgba(11, 61, 46, 0.12);
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        color: var(--text-dark);
+        transition: transform 0.3s, box-shadow 0.3s;
+        position: relative;
+        overflow: hidden;
+    }
+    
+    .unit-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+    }
+    
+    .unit-card::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 4px;
+        background: linear-gradient(90deg, var(--accent-green), var(--accent-blue));
+    }
+    
+    .unit-name {
+        font-weight: bold;
+        color: var(--accent-green);
+        font-size: 1.3rem;
+        display: block;
+        margin-bottom: 12px;
+    }
+    
+    .unit-symbol {
+        background: linear-gradient(to right, rgba(11, 61, 46, 0.1), rgba(30, 107, 138, 0.1));
+        color: var(--accent-blue);
+        padding: 6px 12px;
+        border-radius: 4px;
+        font-weight: bold;
+        display: inline-block;
+        margin-right: 10px;
+        border: 1px solid rgba(30, 107, 138, 0.2);
+        font-size: 1.1rem;
+    }
+    
+    .challenge-box {
+        background: var(--box-bg);
+        border: 2px dashed var(--accent-orange);
+        padding: 25px;
+        border-radius: 10px;
+        margin: 30px 0;
+        box-shadow: 0 5px 15px rgba(211, 84, 0, 0.05);
+        color: var(--text-dark);
+        position: relative;
+        overflow: hidden;
+    }
+    
+    .challenge-box::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(45deg, transparent 95%, rgba(211, 84, 0, 0.05) 95%),
+                    linear-gradient(-45deg, transparent 95%, rgba(211, 84, 0, 0.05) 95%);
+        background-size: 20px 20px;
+        z-index: 0;
+    }
+    
+    .challenge-title {
+        color: var(--accent-orange);
+        font-weight: bold;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 15px;
+        font-size: 1.4rem;
+        position: relative;
+        z-index: 1;
+    }
+    
+    .key-term {
+        color: var(--accent-purple);
+        font-weight: 700;
+        border-bottom: 1px dashed var(--accent-purple);
+        cursor: help;
+        position: relative;
+    }
+    
+    .key-term:hover::after {
+        content: 'Termo-chave: Definição importante no contexto do SI';
+        position: absolute;
+        bottom: 100%;
+        left: 50%;
+        transform: translateX(-50%);
+        background: var(--accent-purple);
+        color: white;
+        padding: 5px 10px;
+        border-radius: 4px;
+        font-size: 0.8rem;
+        white-space: nowrap;
+        z-index: 100;
+        margin-bottom: 5px;
+    }
+    
+    .scientific-term {
+        color: var(--accent-blue);
+        font-style: italic;
+        font-weight: 600;
+    }
+    
+    footer {
+        text-align: center;
+        padding: 40px;
+        margin-top: 60px;
+        color: var(--text-on-dark);
+        border-top: 1px solid rgba(255, 255, 255, 0.15);
+        font-size: 0.9rem;
+        background: rgba(11, 61, 46, 0.7);
+        border-radius: var(--border-radius);
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    }
+    
+    @media (max-width: 768px) {
+        .container {
+            padding: 15px;
+        }
+        
+        h1 {
+            font-size: 2.2rem;
+        }
+        
+        .fundamental-units {
+            grid-template-columns: 1fr;
+        }
+        
+        table {
+            display: block;
+            overflow-x: auto;
+        }
+        
+        .box {
+            padding: 20px;
+        }
+    }
+</style>
+</head>
+<body>
+<div class="container">
+    <header>
+        <h1>📏 Guia Completo: Sistema Internacional de Unidades (SI)</h1>
+        <p class="subtitle">Uma jornada com seu tutor em física para dominar a linguagem universal da ciência, engenharia e tecnologia</p>
+    </header>
+    
+    <section class="tutor-note">
+        <h3>👨‍🔬 Uma Palavra do Seu Tutor em Física</h3>
+        <p>Olá, futuro cientista! Sou o Prof. Me. João Lopes, seu tutor em física e hoje vamos explorar juntos os alicerces de toda medição científica. Este conhecimento é fundamental — é a <span class="key-term">linguagem universal</span> que permite descrever o mundo com precisão. Vamos começar nossa jornada!</p>
+    </section>
+    
+    <section class="box">
+        <h2>1. O que São Grandezas Físicas?</h2>
+        <p><span class="emphasis-blue">Grandeza física é tudo aquilo que pode ser medido, comparado e expresso por um número e uma unidade.</span></p>
+        
+        <div class="definition-box">
+            <p>Em outras palavras, é uma <span class="scientific-term">propriedade mensurável</span> de um fenômeno, corpo ou substância que pode ser qualificada quantitativamente.</p>
+        </div>
+        
+        <h3>Exemplos Práticos:</h3>
+        <ul>
+            <li><span class="emphasis-blue">Comprimento:</span> Não basta dizer "a ponte é longa". Quanto? <strong>1.600 metros</strong> é uma descrição precisa.</li>
+            <li><span class="emphasis-blue">Tempo:</span> "A reação foi rápida" é vago. <strong>"A reação durou 2,3 segundos"</strong> é científico.</li>
+            <li><span class="emphasis-blue">Massa:</span> "O pacote é pesado" é subjetivo. <strong>"O pacote tem 5,2 quilogramas"</strong> é objetivo.</li>
+        </ul>
+        
+        <div class="challenge-box">
+            <div class="challenge-title">🧠 Exercício Mental do Tutor</div>
+            <p>Olhe ao seu redor agora. Identifique três objetos e pense em quais grandezas físicas você usaria para descrevê-los.</p>
+            <p><span class="emphasis-orange">Exemplo:</span> Seu celular tem <em class="scientific-term">comprimento</em>, <em class="scientific-term">massa</em>, <em class="scientific-term">temperatura</em>, <em class="scientific-term">corrente elétrica</em>.</p>
+        </div>
+    </section>
+    
+    <section class="box">
+        <h2>2. As 7 Grandezas Fundamentais do SI</h2>
+        <p>O SI é construído sobre <span class="emphasis-purple">7 grandezas fundamentais</span>. São como as cores primárias da física: a partir delas, misturamos e criamos todas as outras unidades. Cada uma tem sua unidade padrão, definida com precisão extrema pela <span class="key-term">Conferência Geral de Pesos e Medidas (CGPM)</span>.</p>
+        
+        <div class="fundamental-units">
+            <div class="unit-card">
+                <span class="unit-name">Comprimento</span>
+                <span class="unit-symbol">metro (m)</span>
+                <p>Distância percorrida pela luz no vácuo em <span class="emphasis-blue">1/299.792.458 de segundo</span>.</p>
+                <p class="example-box"><span class="emphasis-orange">Exemplo:</span> Sua altura (ex: 1,75 m), tamanho de uma tela.</p>
+            </div>
+            
+            <div class="unit-card">
+                <span class="unit-name">Massa</span>
+                <span class="unit-symbol">quilograma (kg)</span>
+                <p>Definido pela <span class="scientific-term">constante de Planck (h)</span>: 6,62607015 × 10⁻³⁴ kg·m²/s.</p>
+                <p class="example-box"><span class="emphasis-orange">Exemplo:</span> Seu "peso" na balança, o "kg" do arroz no mercado.</p>
+            </div>
+            
+            <div class="unit-card">
+                <span class="unit-name">Tempo</span>
+                <span class="unit-symbol">segundo (s)</span>
+                <p><span class="emphasis-blue">9.192.631.770 períodos</span> da radiação do átomo de césio-133.</p>
+                <p class="example-box"><span class="emphasis-orange">Exemplo:</span> Tempo de uma corrida de 100m (≈10 s), cozimento de um ovo.</p>
+            </div>
+            
+            <div class="unit-card">
+                <span class="unit-name">Corrente Elétrica</span>
+                <span class="unit-symbol">ampère (A)</span>
+                <p>Corrente que, mantida em dois condutores paralelos, produz força específica.</p>
+                <p class="example-box"><span class="emphasis-orange">Exemplo:</span> A corrente que seu carregador fornece ao celular.</p>
+            </div>
+            
+            <div class="unit-card">
+                <span class="unit-name">Temperatura</span>
+                <span class="unit-symbol">kelvin (K)</span>
+                <p>1/273,16 da temperatura termodinâmica do ponto triplo da água.</p>
+                <p class="example-box"><span class="emphasis-orange">Exemplo:</span> Temperatura corporal: 310 K (37°C).</p>
+            </div>
+            
+            <div class="unit-card">
+                <span class="unit-name">Quantidade de Matéria</span>
+                <span class="unit-symbol">mol (mol)</span>
+                <p>Contém exatamente <span class="emphasis-blue">6,02214076 × 10²³</span> entidades elementares.</p>
+                <p class="example-box"><span class="emphasis-orange">Exemplo:</span> Usado em química para contar átomos e moléculas.</p>
+            </div>
+            
+            <div class="unit-card">
+                <span class="unit-name">Intensidade Luminosa</span>
+                <span class="unit-symbol">candela (cd)</span>
+                <p>Intensidade luminosa em determinada direção de uma fonte que emite radiação monocromática.</p>
+                <p class="example-box"><span class="emphasis-orange">Exemplo:</span> Brilho de uma vela comum (≈1 cd), lâmpadas LED.</p>
+            </div>
+        </div>
+    </section>
+    
+    <section class="box">
+        <h2>3. Grandezas Derivadas: Construindo Conceitos Complexos</h2>
+        <p>A magia acontece quando combinamos as grandezas fundamentais! Essas combinações formam as <span class="emphasis-purple">grandezas derivadas</span>.</p>
+        
+        <div class="highlight">
+            <p><span class="emphasis-blue">Princípio Fundamental:</span> Toda grandeza derivada é expressa como combinação matemática das grandezas fundamentais.</p>
+        </div>
+        
+        <h3>Exemplos de Grandezas Derivadas Importantes:</h3>
+        
+        <table>
+            <thead>
+                <tr>
+                    <th>Grandeza</th>
+                    <th>Unidade SI</th>
+                    <th>Expressão em Unidades Base</th>
+                    <th>Explicação</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><span class="emphasis-blue">Velocidade</span></td>
+                    <td>metro por segundo (m/s)</td>
+                    <td><span class="scientific-term">m·s⁻¹</span></td>
+                    <td>Taxa de variação da posição no tempo</td>
+                </tr>
+                <tr>
+                    <td><span class="emphasis-blue">Força</span></td>
+                    <td>newton (N)</td>
+                    <td><span class="scientific-term">kg·m·s⁻²</span></td>
+                    <td>Massa × aceleração (1 N = força para acelerar 1 kg a 1 m/s²)</td>
+                </tr>
+                <tr>
+                    <td><span class="emphasis-blue">Energia</span></td>
+                    <td>joule (J)</td>
+                    <td><span class="scientific-term">kg·m²·s⁻²</span></td>
+                    <td>Trabalho realizado por uma força de 1 N ao mover 1 m</td>
+                </tr>
+                <tr>
+                    <td><span class="emphasis-blue">Pressão</span></td>
+                    <td>pascal (Pa)</td>
+                    <td><span class="scientific-term">kg·m⁻¹·s⁻²</span></td>
+                    <td>Força por unidade de área (1 Pa = 1 N/m²)</td>
+                </tr>
+                <tr>
+                    <td><span class="emphasis-blue">Potência</span></td>
+                    <td>watt (W)</td>
+                    <td><span class="scientific-term">kg·m²·s⁻³</span></td>
+                    <td>Taxa de transferência de energia (1 W = 1 J/s)</td>
+                </tr>
+            </tbody>
+        </table>
+        
+        <div class="challenge-box">
+            <div class="challenge-title">💡 Desafio do Tutor</div>
+            <p>Tente deduzir a unidade da grandeza <span class="emphasis-purple">Densidade</span> (massa/volume).</p>
+            <p><span class="emphasis-orange">Dica:</span> Volume é comprimento³ (m³). Então, densidade = kg/m³.</p>
+            <p>Percebeu como tudo se conecta?</p>
+        </div>
+    </section>
+    
+    <section class="box">
+        <h2>4. Múltiplos e Submúltiplos: Dominando Escalas Extremas</h2>
+        <p>O universo vai do tamanho de um próton (≈ 10⁻¹⁵ m) à distância entre galáxias (≈ 10²⁴ m). Para lidar com isso, usamos <span class="emphasis-purple">prefixos do SI</span>. Eles são nossos "zoom in" e "zoom out" da medição.</p>
+        
+        <h3>Tabela de Prefixos Mais Comuns:</h3>
+        
+        <table>
+            <thead>
+                <tr>
+                    <th>Prefixos Grandes</th>
+                    <th>Símbolo</th>
+                    <th>Fator</th>
+                    <th>Exemplo</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><span class="emphasis-blue">quilo</span></td>
+                    <td><span class="scientific-term">k</span></td>
+                    <td>10³ = 1.000</td>
+                    <td><span class="emphasis-orange">km</span> (distância entre cidades)</td>
+                </tr>
+                <tr>
+                    <td><span class="emphasis-blue">mega</span></td>
+                    <td><span class="scientific-term">M</span></td>
+                    <td>10⁶ = 1.000.000</td>
+                    <td><span class="emphasis-orange">MHz</span> (frequência de rádio)</td>
+                </tr>
+                <tr>
+                    <td><span class="emphasis-blue">giga</span></td>
+                    <td><span class="scientific-term">G</span></td>
+                    <td>10⁹ = 1.000.000.000</td>
+                    <td><span class="emphasis-orange">GB</span> (capacidade do HD)</td>
+                </tr>
+                <tr>
+                    <td><span class="emphasis-blue">tera</span></td>
+                    <td><span class="scientific-term">T</span></td>
+                    <td>10¹²</td>
+                    <td><span class="emphasis-orange">TB</span> (armazenamento em nuvem)</td>
+                </tr>
+            </tbody>
+        </table>
+        
+        <table>
+            <thead>
+                <tr>
+                    <th>Prefixos Pequenos</th>
+                    <th>Símbolo</th>
+                    <th>Fator</th>
+                    <th>Exemplo</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><span class="emphasis-blue">centi</span></td>
+                    <td><span class="scientific-term">c</span></td>
+                    <td>10⁻² = 0,01</td>
+                    <td><span class="emphasis-orange">cm</span> (tamanho de uma caneta)</td>
+                </tr>
+                <tr>
+                    <td><span class="emphasis-blue">mili</span></td>
+                    <td><span class="scientific-term">m</span></td>
+                    <td>10⁻³ = 0,001</td>
+                    <td><span class="emphasis-orange">mm</span> (espessura de uma moeda)</td>
+                </tr>
+                <tr>
+                    <td><span class="emphasis-blue">micro</span></td>
+                    <td><span class="scientific-term">μ</span></td>
+                    <td>10⁻⁶</td>
+                    <td><span class="emphasis-orange">μm</span> (bactéria, fumaça)</td>
+                </tr>
+                <tr>
+                    <td><span class="emphasis-blue">nano</span></td>
+                    <td><span class="scientific-term">n</span></td>
+                    <td>10⁻⁹</td>
+                    <td><span class="emphasis-orange">nm</span> (átomos, moléculas de DNA)</td>
+                </tr>
+                <tr>
+                    <td><span class="emphasis-blue">pico</span></td>
+                    <td><span class="scientific-term">p</span></td>
+                    <td>10⁻¹²</td>
+                    <td><span class="emphasis-orange">pF</span> (capacitância em circuitos)</td>
+                </tr>
+            </tbody>
+        </table>
+        
+        <div class="example-box">
+            <h3>📐 Exercício de Conversão:</h3>
+            <p><span class="emphasis-orange">Problema 1:</span> Uma placa diz "Próxima cidade: 5 km". Quantos metros são?</p>
+            <p><span class="emphasis-blue">Solução:</span> 5 km = 5 × 1.000 m = <strong>5.000 m</strong>.</p>
+            <p><span class="emphasis-orange">Problema 2:</span> Um fio de cabelo tem 0,1 mm. Quantos metros?</p>
+            <p><span class="emphasis-blue">Solução:</span> 0,1 mm = 0,1 × 0,001 m = <strong>0,0001 m</strong> (ou 1 × 10⁻⁴ m).</p>
+        </div>
+    </section>
+    
+    <section class="box">
+        <h2>5. A Importância Vital do SI: A Linguagem Universal do Progresso</h2>
+        <p>Por que nos dedicamos tanto a esse sistema? Vamos refletir sobre sua importância crucial:</p>
+        
+        <div class="definition-box">
+            <h3>🌍 Padronização Global</h3>
+            <p>Um engenheiro no Japão, um físico no Brasil e um técnico na Alemanha usam as mesmas unidades. Isso permite a <span class="key-term">colaboração internacional</span>, o comércio global e o avanço da ciência sem barreiras.</p>
+        </div>
+        
+        <div class="definition-box">
+            <h3>⚖️ Precisão e Reprodutibilidade Científica</h3>
+            <p>Uma experiência realizada em São Paulo deve poder ser reproduzida <span class="emphasis-blue">exatamente</span> em Tóquio. O SI garante isso através de definições baseadas em <span class="scientific-term">constantes universais da natureza</span>.</p>
+        </div>
+        
+        <div class="definition-box">
+            <h3>🔬 Base da Tecnologia Moderna</h3>
+            <ul>
+                <li><span class="emphasis-blue">Medicina:</span> Dosagens precisas de remédios (mg, mL), equipamentos como ressonância magnética e tomógrafos.</li>
+                <li><span class="emphasis-blue">Eletrônica:</span> Componentes de chips em nanômetros, voltagens e correntes em circuitos integrados.</li>
+                <li><span class="emphasis-blue">Engenharia:</span> Projeto de pontes (cálculos de força em Newtons), motores, foguetes e edifícios.</li>
+                <li><span class="emphasis-blue">Comunicação:</span> Frequências de sinais (Hz), taxas de transferência de dados (bits/s), redes 5G.</li>
+                <li><span class="emphasis-blue">Energia:</span> Medição de consumo (kWh), produção de energia renovável, eficiência energética.</li>
+            </ul>
+        </div>
+        
+        <div class="highlight">
+            <p><span class="emphasis-purple">Reflexão Final:</span> Sem o SI, seu celular não se conectaria a redes globais, medicamentos seriam perigosos por dosagens imprecisas, peças de carros fabricadas em diferentes países não se encaixariam, e a colaboração científica internacional seria praticamente impossível.</p>
+        </div>
+    </section>
+    
+    <section class="tutor-note">
+        <h3>👨‍🔬 Conclusão do Seu Tutor</h3>
+        <p>Dominar o Sistema Internacional é mais do que memorizar tabelas. É <span class="key-term">aprender a linguagem com a qual o universo é lido e descrito</span>. É o primeiro e mais crucial passo para qualquer jornada na ciência, engenharia ou tecnologia.</p>
+        <p>Continue praticando as conversões, relacionando as unidades com objetos do seu dia a dia e percebendo como essa "linguagem secreta" está por trás de tudo que funciona no mundo moderno.</p>
+        <p><span class="emphasis-blue">Vamos em frente! O mundo da física te aguarda. 🚀</span></p>
+    <p style="text-align: right; margin-top: 20px;"><em>Prof. Me. João Lopes</em></p>
+    </section>
+    
+    <footer>
+        <p>© 2026 Guia Completo do Sistema Internacional de Unidades (SI)</p>
+        <p>Conteúdo educacional para fins de aprendizado em física e ciências</p>
+        <p style="margin-top: 15px; font-size: 0.8rem; color: #a0c0a0;">Baseado nas definições oficiais do Bureau Internacional de Pesos e Medidas (BIPM)</p>
+    </footer>
+</div>
+
+<script>
+    // Adiciona interatividade simples
+    document.addEventListener('DOMContentLoaded', function() {
+        // Adiciona efeito de clique suave nas caixas
+        const boxes = document.querySelectorAll('.box, .unit-card');
+        
+        boxes.forEach(box => {
+            box.addEventListener('click', function() {
+                this.style.transform = 'translateY(-5px)';
+                setTimeout(() => {
+                    this.style.transform = '';
+                }, 150);
+            });
+        });
+        
+        // Destaca linhas das tabelas ao passar o mouse
+        const tableRows = document.querySelectorAll('tr');
+        
+        tableRows.forEach(row => {
+            row.addEventListener('mouseenter', function() {
+                this.style.transition = 'background-color 0.2s ease';
+            });
+        });
+        
+        // Efeito para termos-chave
+        const keyTerms = document.querySelectorAll('.key-term');
+        keyTerms.forEach(term => {
+            term.addEventListener('mouseenter', function() {
+                this.style.backgroundColor = 'rgba(108, 52, 131, 0.15)';
+                this.style.transition = 'background-color 0.2s ease';
+            });
+            
+            term.addEventListener('mouseleave', function() {
+                this.style.backgroundColor = '';
+            });
+        });
+    });
+</script>
+</body>
+</html>

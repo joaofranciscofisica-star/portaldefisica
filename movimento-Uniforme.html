@@ -1,0 +1,994 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Introdução à Cinemática - Guia Completo</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Guia completo sobre Cinemática: conceitos fundamentais, movimento uniforme, movimento uniformemente variado e queda livre.">
+<style>
+    :root {
+        --primary-dark: #0b3d2e;
+        --primary-medium: #0f2f23;
+        --primary-light: #1a4d3e;
+        --accent-green: #0b3d2e; /* Verde escuro para títulos */
+        --accent-blue: #1e6b8a; /* Azul para destaque científico */
+        --accent-orange: #d35400; /* Laranja para alertas e exemplos */
+        --accent-purple: #6c3483; /* Roxo para definições importantes */
+        --box-bg: #ffffff; /* Fundo branco para os quadrados */
+        --text-dark: #333333; /* Texto escuro para contraste */
+        --text-medium: #555555;
+        --text-light: #666666;
+        --text-on-dark: #eaffea;
+        --border-radius: 12px;
+        --box-shadow-soft: 0 5px 15px rgba(0, 0, 0, 0.08);
+        --box-shadow-medium: 0 8px 25px rgba(0, 0, 0, 0.12);
+        --box-shadow-strong: 0 12px 30px rgba(0, 0, 0, 0.15);
+        --border-shadow: 0 0 0 1px rgba(11, 61, 46, 0.1), 0 0 20px rgba(11, 61, 46, 0.08);
+    }
+    
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+    
+    body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary-medium) 100%);
+        color: var(--text-on-dark);
+        line-height: 1.6;
+        padding: 0;
+        min-height: 100vh;
+    }
+    
+    .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 20px;
+    }
+    
+    header {
+        text-align: center;
+        padding: 40px 20px;
+        background: rgba(11, 61, 46, 0.9);
+        border-radius: var(--border-radius);
+        margin-bottom: 30px;
+        box-shadow: var(--box-shadow-strong);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        position: relative;
+        overflow: hidden;
+    }
+    
+    header::before {
+        content: '';
+        position: absolute;
+        top: -50%;
+        left: -50%;
+        width: 200%;
+        height: 200%;
+        background: radial-gradient(circle, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+        background-size: 30px 30px;
+        opacity: 0.3;
+        z-index: 0;
+    }
+    
+    h1 {
+        color: #ffffff;
+        font-size: 2.8rem;
+        margin-bottom: 15px;
+        text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+        position: relative;
+        z-index: 1;
+    }
+    
+    .subtitle {
+        color: #d0e0d0;
+        font-size: 1.2rem;
+        max-width: 800px;
+        margin: 0 auto;
+        position: relative;
+        z-index: 1;
+    }
+    
+    .tutor-note {
+        background: var(--box-bg);
+        border-left: 5px solid var(--accent-green);
+        padding: 25px;
+        margin: 30px 0;
+        border-radius: 0 var(--border-radius) var(--border-radius) 0;
+        color: var(--text-dark);
+        box-shadow: var(--border-shadow), var(--box-shadow-soft);
+        position: relative;
+        overflow: hidden;
+    }
+    
+    .tutor-note::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 4px;
+        background: linear-gradient(90deg, var(--accent-green), var(--accent-blue));
+    }
+    
+    .tutor-note h3 {
+        color: var(--accent-green);
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 15px;
+        font-size: 1.5rem;
+    }
+    
+    .box {
+        background: var(--box-bg);
+        padding: 30px;
+        border-radius: var(--border-radius);
+        margin-bottom: 35px;
+        box-shadow: var(--border-shadow), var(--box-shadow-medium);
+        border: 1px solid rgba(11, 61, 46, 0.12);
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        color: var(--text-dark);
+        position: relative;
+    }
+    
+    .box::after {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 4px;
+        background: linear-gradient(90deg, var(--accent-green), var(--accent-blue));
+        border-radius: var(--border-radius) var(--border-radius) 0 0;
+    }
+    
+    .box:hover {
+        transform: translateY(-8px);
+        box-shadow: var(--border-shadow), var(--box-shadow-strong);
+    }
+    
+    h2 {
+        color: var(--accent-green);
+        font-size: 1.9rem;
+        margin-bottom: 20px;
+        padding-bottom: 12px;
+        border-bottom: 2px solid rgba(11, 61, 46, 0.2);
+        position: relative;
+    }
+    
+    h2::after {
+        content: '';
+        position: absolute;
+        bottom: -2px;
+        left: 0;
+        width: 80px;
+        height: 2px;
+        background: var(--accent-blue);
+    }
+    
+    h3 {
+        color: var(--accent-green);
+        font-size: 1.5rem;
+        margin: 25px 0 15px 0;
+        padding-left: 10px;
+        border-left: 3px solid var(--accent-orange);
+    }
+    
+    p {
+        margin-bottom: 15px;
+        color: var(--text-medium);
+    }
+    
+    ul, ol {
+        margin-left: 25px;
+        margin-bottom: 20px;
+        color: var(--text-medium);
+    }
+    
+    li {
+        margin-bottom: 10px;
+        padding-left: 5px;
+        position: relative;
+    }
+    
+    li::before {
+        content: '•';
+        color: var(--accent-blue);
+        font-weight: bold;
+        display: inline-block;
+        width: 1em;
+        margin-left: -1em;
+        position: absolute;
+        left: 0;
+    }
+    
+    .emphasis-blue {
+        color: var(--accent-blue);
+        font-weight: 600;
+        background-color: rgba(30, 107, 138, 0.08);
+        padding: 2px 6px;
+        border-radius: 3px;
+    }
+    
+    .emphasis-orange {
+        color: var(--accent-orange);
+        font-weight: 600;
+        background-color: rgba(211, 84, 0, 0.08);
+        padding: 2px 6px;
+        border-radius: 3px;
+    }
+    
+    .emphasis-purple {
+        color: var(--accent-purple);
+        font-weight: 600;
+        background-color: rgba(108, 52, 131, 0.08);
+        padding: 2px 6px;
+        border-radius: 3px;
+    }
+    
+    strong {
+        color: var(--accent-blue);
+        font-weight: 700;
+    }
+    
+    .highlight {
+        background-color: rgba(11, 61, 46, 0.08);
+        padding: 20px;
+        border-radius: 10px;
+        margin: 25px 0;
+        border-left: 4px solid var(--accent-blue);
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+        color: var(--text-dark);
+    }
+    
+    table {
+        width: 100%;
+        border-collapse: separate;
+        border-spacing: 0;
+        margin: 25px 0;
+        border-radius: 10px;
+        overflow: hidden;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        color: var(--text-dark);
+        border: 1px solid rgba(11, 61, 46, 0.1);
+    }
+    
+    th {
+        background: linear-gradient(to bottom, var(--accent-green), #0a3528);
+        color: white;
+        font-weight: 600;
+        padding: 18px 15px;
+        text-align: left;
+        border-bottom: 2px solid rgba(255, 255, 255, 0.2);
+    }
+    
+    td {
+        padding: 15px;
+        border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+        color: var(--text-medium);
+        transition: background-color 0.2s;
+    }
+    
+    tr:nth-child(even) {
+        background-color: rgba(11, 61, 46, 0.03);
+    }
+    
+    tr:hover {
+        background-color: rgba(11, 61, 46, 0.08);
+    }
+    
+    tr:last-child td {
+        border-bottom: none;
+    }
+    
+    .example-box {
+        background: var(--box-bg);
+        padding: 20px;
+        border-radius: 10px;
+        margin: 25px 0;
+        border-left: 4px solid var(--accent-orange);
+        border: 1px solid rgba(211, 84, 0, 0.15);
+        box-shadow: 0 4px 12px rgba(211, 84, 0, 0.05);
+        color: var(--text-dark);
+        position: relative;
+        overflow: hidden;
+    }
+    
+    .example-box::before {
+        content: '📌';
+        position: absolute;
+        top: 10px;
+        right: 10px;
+        font-size: 1.5rem;
+        opacity: 0.2;
+    }
+    
+    .definition-box {
+        background: var(--box-bg);
+        padding: 22px;
+        border-radius: 10px;
+        margin: 25px 0;
+        border: 1px solid rgba(108, 52, 131, 0.15);
+        box-shadow: 0 4px 12px rgba(108, 52, 131, 0.05);
+        color: var(--text-dark);
+        border-left: 4px solid var(--accent-purple);
+        position: relative;
+    }
+    
+    .definition-box::before {
+        content: '📖';
+        position: absolute;
+        top: 10px;
+        right: 10px;
+        font-size: 1.5rem;
+        opacity: 0.2;
+    }
+    
+    .fundamental-units {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        gap: 25px;
+        margin-top: 25px;
+    }
+    
+    .unit-card {
+        background: var(--box-bg);
+        padding: 22px;
+        border-radius: 10px;
+        border-top: 4px solid var(--accent-green);
+        border: 1px solid rgba(11, 61, 46, 0.12);
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        color: var(--text-dark);
+        transition: transform 0.3s, box-shadow 0.3s;
+        position: relative;
+        overflow: hidden;
+    }
+    
+    .unit-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+    }
+    
+    .unit-card::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 4px;
+        background: linear-gradient(90deg, var(--accent-green), var(--accent-blue));
+    }
+    
+    .unit-name {
+        font-weight: bold;
+        color: var(--accent-green);
+        font-size: 1.3rem;
+        display: block;
+        margin-bottom: 12px;
+    }
+    
+    .unit-symbol {
+        background: linear-gradient(to right, rgba(11, 61, 46, 0.1), rgba(30, 107, 138, 0.1));
+        color: var(--accent-blue);
+        padding: 6px 12px;
+        border-radius: 4px;
+        font-weight: bold;
+        display: inline-block;
+        margin-right: 10px;
+        border: 1px solid rgba(30, 107, 138, 0.2);
+        font-size: 1.1rem;
+    }
+    
+    .challenge-box {
+        background: var(--box-bg);
+        border: 2px dashed var(--accent-orange);
+        padding: 25px;
+        border-radius: 10px;
+        margin: 30px 0;
+        box-shadow: 0 5px 15px rgba(211, 84, 0, 0.05);
+        color: var(--text-dark);
+        position: relative;
+        overflow: hidden;
+    }
+    
+    .challenge-box::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(45deg, transparent 95%, rgba(211, 84, 0, 0.05) 95%),
+                    linear-gradient(-45deg, transparent 95%, rgba(211, 84, 0, 0.05) 95%);
+        background-size: 20px 20px;
+        z-index: 0;
+    }
+    
+    .challenge-title {
+        color: var(--accent-orange);
+        font-weight: bold;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 15px;
+        font-size: 1.4rem;
+        position: relative;
+        z-index: 1;
+    }
+    
+    .key-term {
+        color: var(--accent-purple);
+        font-weight: 700;
+        border-bottom: 1px dashed var(--accent-purple);
+        cursor: help;
+        position: relative;
+    }
+    
+    .key-term:hover::after {
+        content: 'Termo-chave: Definição importante no contexto da cinemática';
+        position: absolute;
+        bottom: 100%;
+        left: 50%;
+        transform: translateX(-50%);
+        background: var(--accent-purple);
+        color: white;
+        padding: 5px 10px;
+        border-radius: 4px;
+        font-size: 0.8rem;
+        white-space: nowrap;
+        z-index: 100;
+        margin-bottom: 5px;
+    }
+    
+    .scientific-term {
+        color: var(--accent-blue);
+        font-style: italic;
+        font-weight: 600;
+    }
+    
+    .formula-box {
+        background: rgba(11, 61, 46, 0.08);
+        padding: 20px;
+        border-radius: 8px;
+        margin: 15px 0;
+        font-family: 'Courier New', monospace;
+        font-size: 1.2rem;
+        text-align: center;
+        border-left: 4px solid var(--accent-orange);
+    }
+    
+    .graph-container {
+        background: var(--box-bg);
+        padding: 20px;
+        border-radius: 10px;
+        margin: 25px 0;
+        border: 1px solid rgba(30, 107, 138, 0.15);
+        box-shadow: 0 4px 12px rgba(30, 107, 138, 0.05);
+        text-align: center;
+    }
+    
+    .graph-placeholder {
+        width: 100%;
+        height: 200px;
+        background: linear-gradient(135deg, rgba(11, 61, 46, 0.05) 25%, transparent 25%, transparent 50%, rgba(11, 61, 46, 0.05) 50%, rgba(11, 61, 46, 0.05) 75%, transparent 75%);
+        background-size: 40px 40px;
+        border: 2px dashed var(--accent-blue);
+        border-radius: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--accent-blue);
+        font-weight: bold;
+        margin: 15px 0;
+    }
+    
+    .interactive-tool {
+        background: var(--box-bg);
+        padding: 25px;
+        border-radius: 10px;
+        margin: 25px 0;
+        border: 2px solid var(--accent-green);
+        box-shadow: 0 4px 12px rgba(11, 61, 46, 0.1);
+    }
+    
+    .input-group {
+        display: flex;
+        gap: 15px;
+        margin-bottom: 15px;
+        flex-wrap: wrap;
+    }
+    
+    .input-field {
+        flex: 1;
+        min-width: 200px;
+    }
+    
+    .input-field label {
+        display: block;
+        margin-bottom: 5px;
+        color: var(--accent-green);
+        font-weight: 600;
+    }
+    
+    .input-field input {
+        width: 100%;
+        padding: 10px;
+        border: 2px solid var(--accent-blue);
+        border-radius: 6px;
+        font-size: 1rem;
+    }
+    
+    .calculate-btn {
+        background: linear-gradient(to right, var(--accent-green), var(--accent-blue));
+        color: white;
+        border: none;
+        padding: 12px 24px;
+        border-radius: 6px;
+        font-size: 1rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s;
+        margin-top: 10px;
+    }
+    
+    .calculate-btn:hover {
+        background: linear-gradient(to right, var(--accent-blue), var(--accent-green));
+        transform: translateY(-2px);
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    }
+    
+    .result-box {
+        background: rgba(11, 61, 46, 0.08);
+        padding: 15px;
+        border-radius: 6px;
+        margin-top: 15px;
+        border-left: 4px solid var(--accent-orange);
+        font-size: 1.2rem;
+        font-weight: bold;
+        color: var(--accent-green);
+        text-align: center;
+        display: none;
+    }
+    
+    .comparison-table {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 20px;
+        margin-top: 25px;
+    }
+    
+    .comparison-card {
+        background: var(--box-bg);
+        padding: 20px;
+        border-radius: 10px;
+        border-top: 4px solid var(--accent-green);
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+    }
+    
+    footer {
+        text-align: center;
+        padding: 40px;
+        margin-top: 60px;
+        color: var(--text-on-dark);
+        border-top: 1px solid rgba(255, 255, 255, 0.15);
+        font-size: 0.9rem;
+        background: rgba(11, 61, 46, 0.7);
+        border-radius: var(--border-radius);
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    }
+    
+    @media (max-width: 768px) {
+        .container {
+            padding: 15px;
+        }
+        
+        h1 {
+            font-size: 2.2rem;
+        }
+        
+        .fundamental-units, .comparison-table {
+            grid-template-columns: 1fr;
+        }
+        
+        table {
+            display: block;
+            overflow-x: auto;
+        }
+        
+        .box {
+            padding: 20px;
+        }
+        
+        .input-group {
+            flex-direction: column;
+        }
+        
+        .input-field {
+            min-width: 100%;
+        }
+    }
+</style>
+</head>
+<body>
+<div class="container">
+    <header>
+aaaaaaaaaaa
+<h2>3. Movimento Uniforme (MU)</h2>
+        
+        <div class="definition-box">
+            <p><span class="emphasis-blue">Movimento Uniforme (MU)</span> é o movimento em que a velocidade do corpo é constante (não muda com o tempo). A aceleração é zero.</p>
+        </div>
+        
+        <h3>Características do MU:</h3>
+        <ul>
+            <li>Velocidade constante (a = 0 m/s²)</li>
+            <li>Trajetória retilínea (em linha reta)</li>
+            <li>O corpo percorre distâncias iguais em intervalos de tempo iguais</li>
+            <li>A posição varia linearmente com o tempo</li>
+        </ul>
+        
+        <h3>Fórmula Fundamental do MU:</h3>
+        <div class="formula-box">
+            s = s₀ + v × t
+        </div>
+        <p>Onde:</p>
+        <ul>
+            <li><span class="emphasis-blue">s:</span> posição final (m)</li>
+            <li><span class="emphasis-blue">s₀:</span> posição inicial (m)</li>
+            <li><span class="emphasis-blue">v:</span> velocidade constante (m/s)</li>
+            <li><span class="emphasis-blue">t:</span> tempo (s)</li>
+        </ul>
+        
+        <div class="graph-container">
+            <h3>📈 Gráficos do Movimento Uniforme</h3>
+            
+            <div class="graph-placeholder">
+                Gráfico s × t: Uma reta crescente
+            </div>
+            <p><span class="emphasis-blue">Gráfico Posição × Tempo:</span> Uma reta inclinada. A inclinação da reta é igual à velocidade.</p>
+            
+            <div class="graph-placeholder">
+                Gráfico v × t: Uma reta horizontal
+            </div>
+            <p><span class="emphasis-blue">Gráfico Velocidade × Tempo:</span> Uma reta horizontal. A área sob a curva é igual ao deslocamento.</p>
+        </div>
+        
+        <div class="example-box">
+            <h3>📌 Exemplo Resolvido - MU</h3>
+            <p><span class="emphasis-orange">Problema:</span> Um carro se move com velocidade constante de 20 m/s. Sabendo que ele parte da posição 100 m, qual será sua posição após 10 segundos?</p>
+            <p><span class="emphasis-blue">Solução:</span></p>
+            <p>Dados: s₀ = 100 m, v = 20 m/s, t = 10 s</p>
+            <p>Usando a fórmula do MU: s = s₀ + v × t</p>
+            <p>s = 100 + 20 × 10</p>
+            <p>s = 100 + 200</p>
+            <p>s = <strong>300 m</strong></p>
+            <p>Resposta: Após 10 segundos, o carro estará na posição 300 m.</p>
+        </div>
+    </section>
+    
+    <section class="box">
+        <h2>4. Movimento Uniformemente Variado (MUV)</h2>
+        
+        <div class="definition-box">
+            <p><span class="emphasis-blue">Movimento Uniformemente Variado (MUV)</span> é o movimento em que a aceleração é constante e diferente de zero. A velocidade varia uniformemente com o tempo.</p>
+        </div>
+        
+        <h3>Características do MUV:</h3>
+        <ul>
+            <li>Aceleração constante (a ≠ 0 m/s²)</li>
+            <li>Trajetória retilínea (em linha reta)</li>
+            <li>A velocidade varia linearmente com o tempo</li>
+            <li>A posição varia quadraticamente com o tempo</li>
+        </ul>
+        
+        <h3>Equações do MUV (Equações de Torricelli):</h3>
+        
+        <div class="formula-box">
+            1. v = v₀ + a × t
+        </div>
+        <div class="formula-box">
+            2. s = s₀ + v₀ × t + (a × t²) / 2
+        </div>
+        <div class="formula-box">
+            3. v² = v₀² + 2 × a × Δs
+        </div>
+        
+        <p>Onde:</p>
+        <ul>
+            <li><span class="emphasis-blue">s:</span> posição final (m)</li>
+            <li><span class="emphasis-blue">s₀:</span> posição inicial (m)</li>
+            <li><span class="emphasis-blue">v:</span> velocidade final (m/s)</li>
+            <li><span class="emphasis-blue">v₀:</span> velocidade inicial (m/s)</li>
+            <li><span class="emphasis-blue">a:</span> aceleração constante (m/s²)</li>
+            <li><span class="emphasis-blue">t:</span> tempo (s)</li>
+            <li><span class="emphasis-blue">Δs:</span> deslocamento (m) = s - s₀</li>
+        </ul>
+        
+        <div class="interactive-tool">
+            <h3>🧮 Calculadora de MUV</h3>
+            <p>Use esta ferramenta para resolver problemas de MUV:</p>
+            
+            <div class="input-group">
+                <div class="input-field">
+                    <label for="v0">Velocidade Inicial (v₀) em m/s:</label>
+                    <input type="number" id="v0" value="0" step="0.1">
+                </div>
+                <div class="input-field">
+                    <label for="vf">Velocidade Final (v) em m/s:</label>
+                    <input type="number" id="vf" value="10" step="0.1">
+                </div>
+                <div class="input-field">
+                    <label for="accel">Aceleração (a) em m/s²:</label>
+                    <input type="number" id="accel" value="2" step="0.1">
+                </div>
+                <div class="input-field">
+                    <label for="time">Tempo (t) em segundos:</label>
+                    <input type="number" id="time" value="5" step="0.1">
+                </div>
+            </div>
+            
+            <button class="calculate-btn" onclick="calculateMUV()">Calcular Deslocamento</button>
+            
+            <div id="muvResult" class="result-box"></div>
+        </div>
+        
+        <div class="example-box">
+            <h3>📌 Exemplo Resolvido - MUV</h3>
+            <p><span class="emphasis-orange">Problema:</span> Um carro parte do repouso (v₀ = 0) com aceleração constante de 4 m/s². Qual será sua velocidade após 6 segundos? Qual a distância percorrida nesse tempo?</p>
+            <p><span class="emphasis-blue">Solução:</span></p>
+            <p>Dados: v₀ = 0 m/s, a = 4 m/s², t = 6 s</p>
+            <p><strong>1. Velocidade final:</strong> v = v₀ + a × t = 0 + 4 × 6 = <strong>24 m/s</strong></p>
+            <p><strong>2. Distância percorrida:</strong> s = s₀ + v₀ × t + (a × t²)/2 = 0 + 0 × 6 + (4 × 6²)/2 = (4 × 36)/2 = 144/2 = <strong>72 m</strong></p>
+            <p>Resposta: Após 6 segundos, o carro terá velocidade de 24 m/s e terá percorrido 72 m.</p>
+        </div>
+    </section>
+    
+    <section class="box">
+        <h2>5. Queda Livre - Um Caso Especial de MUV</h2>
+        
+        <div class="definition-box">
+            <p><span class="emphasis-blue">Queda Livre</span> é o movimento de um corpo que está sob ação exclusiva da gravidade (desprezando a resistência do ar). É um caso especial de MUV onde a aceleração é igual à aceleração da gravidade (g ≈ 9,8 m/s² na Terra).</p>
+        </div>
+        
+        <h3>Características da Queda Livre:</h3>
+        <ul>
+            <li>Aceleração constante: a = g ≈ 9,8 m/s² (para baixo)</li>
+            <li>Se o corpo é solto do repouso: v₀ = 0</li>
+            <li>Velocidade aumenta em aproximadamente 9,8 m/s a cada segundo</li>
+            <li>Todos os corpos caem com a mesma aceleração (desprezando a resistência do ar)</li>
+        </ul>
+        
+        <h3>Equações da Queda Livre:</h3>
+        <div class="formula-box">
+            v = g × t  (para queda a partir do repouso)
+        </div>
+        <div class="formula-box">
+            h = (g × t²) / 2  (para queda a partir do repouso)
+        </div>
+        
+        <table>
+            <thead>
+                <tr>
+                    <th>Tempo (s)</th>
+                    <th>Velocidade (m/s)</th>
+                    <th>Altura Queda (m)</th>
+                    <th>Explicação</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>0</td>
+                    <td>0</td>
+                    <td>0</td>
+                    <td>Início da queda (repouso)</td>
+                </tr>
+                <tr>
+                    <td>1</td>
+                    <td>9,8</td>
+                    <td>4,9</td>
+                    <td>Após 1s, velocidade de 9,8 m/s</td>
+                </tr>
+                <tr>
+                    <td>2</td>
+                    <td>19,6</td>
+                    <td>19,6</td>
+                    <td>Velocidade dobra, altura quadruplica</td>
+                </tr>
+                <tr>
+                    <td>3</td>
+                    <td>29,4</td>
+                    <td>44,1</td>
+                    <td>Queda cada vez mais rápida</td>
+                </tr>
+                <tr>
+                    <td>4</td>
+                    <td>39,2</td>
+                    <td>78,4</td>
+                    <td>Quase 80m de queda em 4s</td>
+                </tr>
+            </tbody>
+        </table>
+        
+        <div class="example-box">
+            <h3>📌 Exemplo Resolvido - Queda Livre</h3>
+            <p><span class="emphasis-orange">Problema:</span> Uma pedra é solta do alto de um prédio e leva 3 segundos para atingir o solo. Qual é a altura do prédio? (Considere g = 10 m/s² para simplificar)</p>
+            <p><span class="emphasis-blue">Solução:</span></p>
+            <p>Dados: t = 3 s, g = 10 m/s², v₀ = 0 (solta do repouso)</p>
+            <p>Usando a fórmula da altura: h = (g × t²) / 2</p>
+            <p>h = (10 × 3²) / 2 = (10 × 9) / 2 = 90 / 2 = <strong>45 m</strong></p>
+            <p>Resposta: O prédio tem aproximadamente 45 metros de altura.</p>
+        </div>
+    </section>
+    
+    <section class="box">
+        <h2>6. Comparação: MU vs MUV</h2>
+        
+        <div class="comparison-table">
+            <div class="comparison-card">
+                <h3>Movimento Uniforme (MU)</h3>
+                <ul>
+                    <li><span class="emphasis-blue">Aceleração:</span> a = 0</li>
+                    <li><span class="emphasis-blue">Velocidade:</span> Constante (v = constante)</li>
+                    <li><span class="emphasis-blue">Equação da posição:</span> s = s₀ + v × t (linear)</li>
+                    <li><span class="emphasis-blue">Gráfico s × t:</span> Reta</li>
+                    <li><span class="emphasis-blue">Gráfico v × t:</span> Reta horizontal</li>
+                    <li><span class="emphasis-blue">Exemplos:</span> Carro em velocidade constante na estrada, esteira rolante, ponte móvel</li>
+                </ul>
+            </div>
+            
+            <div class="comparison-card">
+                <h3>Movimento Uniformemente Variado (MUV)</h3>
+                <ul>
+                    <li><span class="emphasis-blue">Aceleração:</span> a = constante ≠ 0</li>
+                    <li><span class="emphasis-blue">Velocidade:</span> Varia uniformemente (v = v₀ + a × t)</li>
+                    <li><span class="emphasis-blue">Equação da posição:</span> s = s₀ + v₀ × t + (a × t²)/2 (quadrática)</li>
+                    <li><span class="emphasis-blue">Gráfico s × t:</span> Parábola</li>
+                    <li><span class="emphasis-blue">Gráfico v × t:</span> Reta inclinada</li>
+                    <li><span class="emphasis-blue">Exemplos:</span> Carro acelerando ou freando, objeto em queda livre, lançamento vertical</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="challenge-box">
+            <div class="challenge-title">🧠 Desafio de Cinemática</div>
+            <p>Resolva os seguintes problemas aplicando os conceitos aprendidos:</p>
+            <ol>
+                <li>Um trem viaja a 80 km/h. Quantos metros ele percorre em 45 minutos?</li>
+                <li>Um carro parte do repouso e atinge 108 km/h em 15 segundos. Qual sua aceleração em m/s²?</li>
+                <li>Uma bola é lançada verticalmente para cima com velocidade de 20 m/s. Quanto tempo leva para atingir a altura máxima? (Considere g = 10 m/s²)</li>
+                <li>Dois carros estão separados por 200 km e se movem um em direção ao outro. O primeiro a 60 km/h e o segundo a 90 km/h. Quanto tempo levarão para se encontrar?</li>
+                <li>Um objeto cai de uma altura de 125 m. Com que velocidade atinge o solo? (Considere g = 10 m/s²)</li>
+            </ol>
+            <button class="calculate-btn" onclick="showChallengeAnswers()" style="margin-top: 15px;">Ver Respostas</button>
+            <div id="challengeAnswers" style="display: none; margin-top: 20px; padding: 15px; background: rgba(11, 61, 46, 0.08); border-radius: 6px;">
+                <h4>Respostas:</h4>
+                <ol>
+                    <li>80 km/h = 22,22 m/s; 45 min = 2700 s; Distância = 22,22 × 2700 = <strong>60.000 m (60 km)</strong></li>
+                    <li>108 km/h = 30 m/s; a = Δv/Δt = 30/15 = <strong>2 m/s²</strong></li>
+                    <li>No ponto mais alto, v = 0; t = v₀/g = 20/10 = <strong>2 segundos</strong></li>
+                    <li>Velocidade relativa = 60 + 90 = 150 km/h; t = d/v = 200/150 = <strong>1,33 h (1h20min)</strong></li>
+                    <li>v² = v₀² + 2gh = 0 + 2×10×125 = 2500; v = √2500 = <strong>50 m/s</strong></li>
+                </ol>
+            </div>
+        </div>
+    </section>
+    
+    <section class="tutor-note">
+        <h3>👨‍🔬 Conclusão do Seu Tutor</h3>
+        <p>A cinemática é a porta de entrada para entender o movimento no universo. Dominar esses conceitos básicos é essencial para <span class="key-term">avançar em física e em muitas áreas da ciência e engenharia</span>.</p>
+        <p>Lembre-se sempre: a cinemática descreve o movimento, mas não explica suas causas. Para entender por que as coisas se movem, precisamos da dinâmica (leis de Newton), que será nosso próximo tema!</p>
+        <p><span class="emphasis-blue">Continue praticando! Resolva muitos exercícios, crie seus próprios problemas e observe o movimento ao seu redor com olhos de físico. 🚀</span></p>
+    </section>
+    
+    <footer>
+        <p>© 2026 Guia Completo de Introdução à Cinemática</p>
+        <p>Conteúdo educacional para fins de aprendizado em física e ciências</p>
+        <p style="margin-top: 15px; font-size: 0.8rem; color: #a0c0a0;">Parte do Portal Educacional de Física – IEMA</p>
+    </footer>
+</div>
+
+<script>
+// Calculadora de MUV
+function calculateMUV() {
+    const v0 = parseFloat(document.getElementById('v0').value);
+    const vf = parseFloat(document.getElementById('vf').value);
+    const a = parseFloat(document.getElementById('accel').value);
+    const t = parseFloat(document.getElementById('time').value);
+    
+    if (isNaN(v0) || isNaN(vf) || isNaN(a) || isNaN(t)) {
+        document.getElementById('muvResult').innerHTML = 
+            '<span style="color: var(--accent-orange);">Por favor, preencha todos os campos com valores numéricos</span>';
+        document.getElementById('muvResult').style.display = 'block';
+        return;
+    }
+    
+    // Calcula usando duas fórmulas para verificar consistência
+    const vCalculated = v0 + a * t;
+    const displacement = v0 * t + (a * t * t) / 2;
+    
+    const resultDiv = document.getElementById('muvResult');
+    resultDiv.innerHTML = `
+        <p>Com os dados fornecidos:</p>
+        <p>• Velocidade após ${t} s: v = ${v0} + ${a} × ${t} = <strong>${vCalculated.toFixed(2)} m/s</strong></p>
+        <p>• Deslocamento em ${t} s: Δs = ${v0} × ${t} + (${a} × ${t}²)/2 = <strong>${displacement.toFixed(2)} m</strong></p>
+        <p style="margin-top: 10px; font-size: 1rem;">Verificação: v² = v₀² + 2aΔs → (${vf}²) = (${v0}²) + 2 × ${a} × ${displacement.toFixed(2)}</p>
+    `;
+    resultDiv.style.display = 'block';
+}
+
+// Mostrar respostas do desafio
+function showChallengeAnswers() {
+    const answersDiv = document.getElementById('challengeAnswers');
+    if (answersDiv.style.display === 'none') {
+        answersDiv.style.display = 'block';
+    } else {
+        answersDiv.style.display = 'none';
+    }
+}
+
+// Adiciona interatividade simples
+document.addEventListener('DOMContentLoaded', function() {
+    // Adiciona efeito de clique nas caixas
+    const boxes = document.querySelectorAll('.box');
+    boxes.forEach(box => {
+        box.addEventListener('click', function() {
+            this.style.transform = 'translateY(-5px)';
+            setTimeout(() => {
+                this.style.transform = '';
+            }, 150);
+        });
+    });
+    
+    // Destaca linhas das tabelas ao passar o mouse
+    const tableRows = document.querySelectorAll('tr');
+    tableRows.forEach(row => {
+        row.addEventListener('mouseenter', function() {
+            this.style.transition = 'background-color 0.2s ease';
+        });
+    });
+    
+    // Calcula automaticamente quando os campos do MUV mudam
+    document.getElementById('v0').addEventListener('input', calculateMUV);
+    document.getElementById('vf').addEventListener('input', calculateMUV);
+    document.getElementById('accel').addEventListener('input', calculateMUV);
+    document.getElementById('time').addEventListener('input', calculateMUV);
+    
+    // Faz um cálculo inicial
+    calculateMUV();
+    
+    // Adiciona navegação suave para termos-chave
+    const keyTerms = document.querySelectorAll('.key-term');
+    keyTerms.forEach(term => {
+        term.addEventListener('mouseenter', function() {
+            this.style.backgroundColor = 'rgba(108, 52, 131, 0.15)';
+            this.style.transition = 'background-color 0.2s ease';
+        });
+        
+        term.addEventListener('mouseleave', function() {
+            this.style.backgroundColor = '';
+        });
+        
+        // Tooltip simples para termos-chave
+        this.addEventListener('click', function(e) {
+            e.preventDefault();
+            const termText = this.textContent;
+            alert(`Termo-chave: ${termText}\n\nDefinição: ${this.getAttribute('data-definition') || 'Conceito importante no contexto da cinemática.'}`);
+        });
+    });
+    
+    // Adiciona definições aos termos-chave
+    document.querySelectorAll('.key-term').forEach(term => {
+        if (term.textContent.includes('Cinemática')) {
+            term.setAttribute('data-definition', 'Ramo da física que estuda o movimento dos corpos sem considerar suas causas.');
+        } else if (term.textContent.includes('Deslocamento')) {
+            term.setAttribute('data-definition', 'Variação da posição de um objeto (posição final - posição inicial). É uma grandeza vetorial.');
+        } else if (term.textContent.includes('Aceleração')) {
+            term.setAttribute('data-definition', 'Taxa de variação da velocidade com o tempo. Mede quão rápido a velocidade muda.');
+        }
+    });
+});
+</script>
+</body>
+</html>

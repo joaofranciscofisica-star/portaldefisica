@@ -1,0 +1,49 @@
+       <body>
+            <div class="container">
+                <h1>${titulo}</h1>
+                <p>Este é um conteúdo educacional sobre física desenvolvido pelo Prof. Me João P. Lopes.</p>
+                
+                <div class="dica">
+                    <strong>📚 Conteúdo Educacional:</strong> Esta página é um exemplo de como estruturar conteúdo para o portal.
+                </div>
+                
+                <div class="exemplo">
+                    <strong>📝 Exemplo Prático:</strong><br>
+                    Para o tópico "${titulo}", você pode incluir:
+                    <ul>
+                        <li>Explicações teóricas detalhadas</li>
+                        <li>Fórmulas e demonstrações</li>
+                        <li>Exemplos resolvidos passo a passo</li>
+                        <li>Exercícios propostos com gabarito</li>
+                        <li>Links para recursos adicionais</li>
+                    </ul>
+                </div>
+                
+                <div class="exercicio">
+                    <strong>💪 Exercício Sugerido:</strong><br>
+                    Crie um arquivo HTML chamado <strong>${arquivo}</strong> na pasta correspondente e desenvolva o conteúdo completo para esta seção.
+                </div>
+                
+                <div class="info-box">
+                    <strong>ℹ️ Informação Técnica:</strong><br>
+                    <em>Arquivo: ${arquivo}</em><br>
+                    Para implementar este conteúdo, crie um arquivo HTML com o nome acima na pasta correspondente do projeto.
+                </div>
+                
+                <div class="aviso">
+                    <strong>⚠️ Nota do Professor:</strong><br>
+                    Este é um template de conteúdo. Para criar o material completo, desenvolva páginas HTML educacionais com explicações, exemplos e exercícios relacionados ao tema.
+                </div>
+            </div>
+        </body>
+        </html>
+    `;
+    
+    // Usa srcdoc para mostrar conteúdo HTML diretamente
+    iframe.srcdoc = conteudoHTML;
+    
+    // Scroll suave para o viewer
+    setTimeout(() => {
+        viewer.scrollIntoView({ behavior: 'smooth' });
+    }, 300);
+}

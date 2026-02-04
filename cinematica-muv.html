@@ -1,0 +1,1016 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Movimento Retilíneo Uniformemente Variado (MRUV) - Guia Completo</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Movimento Retilíneo Uniformemente Variado: movimento em linha reta com aceleração constante">
+<style>
+    :root {
+        --primary-dark: #0b3d2e;
+        --primary-medium: #0f2f23;
+        --primary-light: #1a4d3e;
+        --accent-green: #0b3d2e;
+        --accent-blue: #1e6b8a;
+        --accent-orange: #d35400;
+        --accent-purple: #6c3483;
+        --box-bg: #ffffff;
+        --text-dark: #333333;
+        --text-medium: #555555;
+        --text-light: #666666;
+        --text-on-dark: #eaffea;
+        --border-radius: 12px;
+        --box-shadow-soft: 0 5px 15px rgba(0, 0, 0, 0.08);
+        --box-shadow-medium: 0 8px 25px rgba(0, 0, 0, 0.12);
+        --box-shadow-strong: 0 12px 30px rgba(0, 0, 0, 0.15);
+        --border-shadow: 0 0 0 1px rgba(11, 61, 46, 0.1), 0 0 20px rgba(11, 61, 46, 0.08);
+    }
+    
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+    
+    body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary-medium) 100%);
+        color: var(--text-on-dark);
+        line-height: 1.6;
+        padding: 0;
+        min-height: 100vh;
+    }
+    
+    .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 20px;
+    }
+    
+    header {
+        text-align: center;
+        padding: 40px 20px;
+        background: rgba(11, 61, 46, 0.9);
+        border-radius: var(--border-radius);
+        margin-bottom: 30px;
+        box-shadow: var(--box-shadow-strong);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        position: relative;
+        overflow: hidden;
+    }
+    
+    header::before {
+        content: '';
+        position: absolute;
+        top: -50%;
+        left: -50%;
+        width: 200%;
+        height: 200%;
+        background: radial-gradient(circle, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+        background-size: 30px 30px;
+        opacity: 0.3;
+        z-index: 0;
+    }
+    
+    h1 {
+        color: #ffffff;
+        font-size: 2.8rem;
+        margin-bottom: 15px;
+        text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+        position: relative;
+        z-index: 1;
+    }
+    
+    .subtitle {
+        color: #d0e0d0;
+        font-size: 1.2rem;
+        max-width: 800px;
+        margin: 0 auto;
+        position: relative;
+        z-index: 1;
+    }
+    
+    .tutor-note {
+        background: var(--box-bg);
+        border-left: 5px solid var(--accent-green);
+        padding: 25px;
+        margin: 30px 0;
+        border-radius: 0 var(--border-radius) var(--border-radius) 0;
+        color: var(--text-dark);
+        box-shadow: var(--border-shadow), var(--box-shadow-soft);
+        position: relative;
+        overflow: hidden;
+    }
+    
+    .tutor-note::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 4px;
+        background: linear-gradient(90deg, var(--accent-green), var(--accent-blue));
+    }
+    
+    .tutor-note h3 {
+        color: var(--accent-green);
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 15px;
+        font-size: 1.5rem;
+    }
+    
+    .box {
+        background: var(--box-bg);
+        padding: 30px;
+        border-radius: var(--border-radius);
+        margin-bottom: 35px;
+        box-shadow: var(--border-shadow), var(--box-shadow-medium);
+        border: 1px solid rgba(11, 61, 46, 0.12);
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        color: var(--text-dark);
+        position: relative;
+    }
+    
+    .box::after {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 4px;
+        background: linear-gradient(90deg, var(--accent-green), var(--accent-blue));
+        border-radius: var(--border-radius) var(--border-radius) 0 0;
+    }
+    
+    .box:hover {
+        transform: translateY(-8px);
+        box-shadow: var(--border-shadow), var(--box-shadow-strong);
+    }
+    
+    h2 {
+        color: var(--accent-green);
+        font-size: 1.9rem;
+        margin-bottom: 20px;
+        padding-bottom: 12px;
+        border-bottom: 2px solid rgba(11, 61, 46, 0.2);
+        position: relative;
+    }
+    
+    h2::after {
+        content: '';
+        position: absolute;
+        bottom: -2px;
+        left: 0;
+        width: 80px;
+        height: 2px;
+        background: var(--accent-blue);
+    }
+    
+    h3 {
+        color: var(--accent-green);
+        font-size: 1.5rem;
+        margin: 25px 0 15px 0;
+        padding-left: 10px;
+        border-left: 3px solid var(--accent-orange);
+    }
+    
+    p {
+        margin-bottom: 15px;
+        color: var(--text-medium);
+    }
+    
+    ul, ol {
+        margin-left: 25px;
+        margin-bottom: 20px;
+        color: var(--text-medium);
+    }
+    
+    li {
+        margin-bottom: 10px;
+        padding-left: 5px;
+        position: relative;
+    }
+    
+    li::before {
+        content: '•';
+        color: var(--accent-blue);
+        font-weight: bold;
+        display: inline-block;
+        width: 1em;
+        margin-left: -1em;
+        position: absolute;
+        left: 0;
+    }
+    
+    .emphasis-blue {
+        color: var(--accent-blue);
+        font-weight: 600;
+        background-color: rgba(30, 107, 138, 0.08);
+        padding: 2px 6px;
+        border-radius: 3px;
+    }
+    
+    .emphasis-orange {
+        color: var(--accent-orange);
+        font-weight: 600;
+        background-color: rgba(211, 84, 0, 0.08);
+        padding: 2px 6px;
+        border-radius: 3px;
+    }
+    
+    .emphasis-purple {
+        color: var(--accent-purple);
+        font-weight: 600;
+        background-color: rgba(108, 52, 131, 0.08);
+        padding: 2px 6px;
+        border-radius: 3px;
+    }
+    
+    strong {
+        color: var(--accent-blue);
+        font-weight: 700;
+    }
+    
+    .formula-box {
+        background: rgba(11, 61, 46, 0.08);
+        padding: 20px;
+        border-radius: 8px;
+        margin: 15px 0;
+        font-family: 'Courier New', monospace;
+        font-size: 1.4rem;
+        text-align: center;
+        border-left: 4px solid var(--accent-orange);
+        font-weight: bold;
+    }
+    
+    .formula-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 15px;
+        margin: 25px 0;
+    }
+    
+    .mruv-calculator {
+        background: var(--box-bg);
+        padding: 25px;
+        border-radius: 10px;
+        margin: 25px 0;
+        border: 2px solid var(--accent-green);
+        box-shadow: 0 4px 12px rgba(11, 61, 46, 0.1);
+    }
+    
+    .input-group {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 15px;
+        margin-bottom: 20px;
+    }
+    
+    .input-field {
+        display: flex;
+        flex-direction: column;
+    }
+    
+    .input-field label {
+        margin-bottom: 5px;
+        color: var(--accent-green);
+        font-weight: 600;
+    }
+    
+    .input-field input {
+        padding: 10px;
+        border: 2px solid var(--accent-blue);
+        border-radius: 6px;
+        font-size: 1rem;
+    }
+    
+    .calculate-btn {
+        background: linear-gradient(to right, var(--accent-green), var(--accent-blue));
+        color: white;
+        border: none;
+        padding: 12px 24px;
+        border-radius: 6px;
+        font-size: 1rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s;
+        margin-top: 10px;
+        width: 100%;
+    }
+    
+    .calculate-btn:hover {
+        background: linear-gradient(to right, var(--accent-blue), var(--accent-green));
+        transform: translateY(-2px);
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    }
+    
+    .result-box {
+        background: rgba(11, 61, 46, 0.08);
+        padding: 15px;
+        border-radius: 6px;
+        margin-top: 15px;
+        border-left: 4px solid var(--accent-orange);
+        font-size: 1.2rem;
+        font-weight: bold;
+        color: var(--accent-green);
+        text-align: center;
+    }
+    
+    .graph-container {
+        background: var(--box-bg);
+        padding: 20px;
+        border-radius: 10px;
+        margin: 25px 0;
+        border: 1px solid rgba(30, 107, 138, 0.15);
+        box-shadow: 0 4px 12px rgba(30, 107, 138, 0.05);
+        text-align: center;
+    }
+    
+    .graph-placeholder {
+        width: 100%;
+        height: 250px;
+        background: rgba(11, 61, 46, 0.03);
+        border: 2px dashed var(--accent-blue);
+        border-radius: 8px;
+        margin: 15px 0;
+        position: relative;
+        overflow: hidden;
+    }
+    
+    .graph-controls {
+        display: flex;
+        gap: 10px;
+        justify-content: center;
+        margin-top: 15px;
+        flex-wrap: wrap;
+    }
+    
+    .graph-btn {
+        padding: 8px 15px;
+        background: var(--accent-blue);
+        color: white;
+        border: none;
+        border-radius: 4px;
+        cursor: pointer;
+        transition: all 0.3s;
+    }
+    
+    .graph-btn:hover {
+        background: var(--accent-orange);
+        transform: translateY(-2px);
+    }
+    
+    .example-box {
+        background: var(--box-bg);
+        padding: 20px;
+        border-radius: 10px;
+        margin: 25px 0;
+        border-left: 4px solid var(--accent-orange);
+        border: 1px solid rgba(211, 84, 0, 0.15);
+        box-shadow: 0 4px 12px rgba(211, 84, 0, 0.05);
+        color: var(--text-dark);
+        position: relative;
+        overflow: hidden;
+    }
+    
+    .example-box::before {
+        content: '📌';
+        position: absolute;
+        top: 10px;
+        right: 10px;
+        font-size: 1.5rem;
+        opacity: 0.2;
+    }
+    
+    .step-by-step {
+        background: rgba(11, 61, 46, 0.05);
+        padding: 15px;
+        border-radius: 8px;
+        margin: 15px 0;
+        border-left: 3px solid var(--accent-blue);
+    }
+    
+    .comparison-table {
+        width: 100%;
+        border-collapse: separate;
+        border-spacing: 0;
+        margin: 25px 0;
+        border-radius: 10px;
+        overflow: hidden;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        color: var(--text-dark);
+        border: 1px solid rgba(11, 61, 46, 0.1);
+    }
+    
+    th {
+        background: linear-gradient(to bottom, var(--accent-green), #0a3528);
+        color: white;
+        font-weight: 600;
+        padding: 18px 15px;
+        text-align: left;
+        border-bottom: 2px solid rgba(255, 255, 255, 0.2);
+    }
+    
+    td {
+        padding: 15px;
+        border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+        color: var(--text-medium);
+        transition: background-color 0.2s;
+    }
+    
+    tr:nth-child(even) {
+        background-color: rgba(11, 61, 46, 0.03);
+    }
+    
+    tr:hover {
+        background-color: rgba(11, 61, 46, 0.08);
+    }
+    
+    tr:last-child td {
+        border-bottom: none;
+    }
+    
+    footer {
+        text-align: center;
+        padding: 40px;
+        margin-top: 60px;
+        color: var(--text-on-dark);
+        border-top: 1px solid rgba(255, 255, 255, 0.15);
+        font-size: 0.9rem;
+        background: rgba(11, 61, 46, 0.7);
+        border-radius: var(--border-radius);
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    }
+    
+    @media (max-width: 768px) {
+        .container {
+            padding: 15px;
+        }
+        
+        h1 {
+            font-size: 2.2rem;
+        }
+        
+        .formula-grid {
+            grid-template-columns: 1fr;
+        }
+        
+        .input-group {
+            grid-template-columns: 1fr;
+        }
+        
+        .box {
+            padding: 20px;
+        }
+    }
+</style>
+</head>
+<body>
+<div class="container">
+    <header>
+        <h1>🚀 Movimento Retilíneo Uniformemente Variado (MRUV)</h1>
+        <p class="subtitle">Quando a velocidade não é mais constante: movimento com aceleração</p>
+    </header>
+    
+    <section class="tutor-note">
+        <h3>👨‍🔬 Do Simples ao Complexo</h3>
+        <p>No MRU, a velocidade era constante. Agora vamos para o próximo nível: no <span class="emphasis-blue">Movimento Retilíneo Uniformemente Variado (MRUV)</span>, a velocidade muda de forma previsível, porque a aceleração é constante. Este é o movimento que descreve carros acelerando, freando, objetos em queda livre e muito mais!</p>
+    </section>
+    
+    <section class="box">
+        <h2>1. O que é MRUV?</h2>
+        
+        <div class="formula-box">
+            MRUV = Movimento Retilíneo Uniformemente Variado
+        </div>
+        
+        <h3>Características do MRUV:</h3>
+        <ul>
+            <li><span class="emphasis-blue">Retilíneo:</span> Trajetória em linha reta</li>
+            <li><span class="emphasis-blue">Uniformemente Variado:</span> Aceleração constante (a = constante ≠ 0)</li>
+            <li><span class="emphasis-blue">Velocidade variável:</span> A velocidade muda uniformemente com o tempo</li>
+            <li><span class="emphasis-blue">Movimento previsível:</span> Podemos prever velocidade e posição em qualquer instante</li>
+        </ul>
+        
+        <div class="example-box">
+            <h3>📌 Exemplos de MRUV no Cotidiano</h3>
+            <p><strong>1. Carro acelerando a partir do repouso:</strong></p>
+            <p>• Trajetória: reta</p>
+            <p>• Aceleração: constante (ex: 2 m/s²)</p>
+            <p>• Velocidade: aumenta uniformemente</p>
+            
+            <p><strong>2. Carro freando até parar:</strong></p>
+            <p>• Trajetória: reta</p>
+            <p>• Aceleração: constante e negativa (desaceleração)</p>
+            <p>• Velocidade: diminui uniformemente até zero</p>
+            
+            <p><strong>3. Objeto em queda livre (desprezando resistência do ar):</strong></p>
+            <p>• Trajetória: reta (vertical)</p>
+            <p>• Aceleração: constante (g ≈ 9,8 m/s² para baixo)</p>
+            <p>• Velocidade: aumenta uniformemente</p>
+            
+            <p><strong>4. Lançamento vertical para cima:</strong></p>
+            <p>• Trajetória: reta (vertical)</p>
+            <p>• Aceleração: constante (g ≈ 9,8 m/s² para baixo)</p>
+            <p>• Velocidade: diminui uniformemente até zero, depois aumenta</p>
+        </div>
+    </section>
+    
+    <section class="box">
+        <h2>2. As Equações do MRUV (Equações de Torricelli)</h2>
+        
+        <div class="formula-grid">
+            <div class="formula-box">
+                1. v = v₀ + a·t
+            </div>
+            <div class="formula-box">
+                2. S = S₀ + v₀·t + ½·a·t²
+            </div>
+            <div class="formula-box">
+                3. v² = v₀² + 2·a·ΔS
+            </div>
+        </div>
+        
+        <h3>Significado de cada símbolo:</h3>
+        <ul>
+            <li><span class="emphasis-blue">v:</span> Velocidade final (m/s)</li>
+            <li><span class="emphasis-blue">v₀:</span> Velocidade inicial (m/s)</li>
+            <li><span class="emphasis-blue">a:</span> Aceleração (m/s²) - constante!</li>
+            <li><span class="emphasis-blue">t:</span> Tempo (s)</li>
+            <li><span class="emphasis-blue">S:</span> Posição final (m)</li>
+            <li><span class="emphasis-blue">S₀:</span> Posição inicial (m)</li>
+            <li><span class="emphasis-blue">ΔS:</span> Deslocamento (m) = S - S₀</li>
+        </ul>
+        
+        <div class="mruv-calculator">
+            <h3>🧮 Calculadora de MRUV</h3>
+            <p>Escolha o que quer calcular:</p>
+            
+            <select id="calculationType" style="width: 100%; padding: 10px; margin-bottom: 15px; border: 2px solid var(--accent-blue); border-radius: 6px;">
+                <option value="velocity">Velocidade final (v) - Equação 1</option>
+                <option value="position">Posição final (S) - Equação 2</option>
+                <option value="velocity2">Velocidade final (v) - Equação 3 (Torricelli)</option>
+            </select>
+            
+            <div class="input-group">
+                <div class="input-field">
+                    <label for="v0">Velocidade Inicial (v₀) m/s:</label>
+                    <input type="number" id="v0" value="0" step="0.1">
+                </div>
+                <div class="input-field">
+                    <label for="acceleration">Aceleração (a) m/s²:</label>
+                    <input type="number" id="acceleration" value="2" step="0.1">
+                </div>
+                <div class="input-field">
+                    <label for="time">Tempo (t) segundos:</label>
+                    <input type="number" id="time" value="5" step="0.1">
+                </div>
+                <div class="input-field">
+                    <label for="s0">Posição Inicial (S₀) metros:</label>
+                    <input type="number" id="s0" value="0" step="1">
+                </div>
+                <div class="input-field">
+                    <label for="displacement">Deslocamento (ΔS) metros:</label>
+                    <input type="number" id="displacement" value="25" step="1">
+                </div>
+            </div>
+            
+            <button class="calculate-btn" onclick="calculateMRUV()">Calcular</button>
+            
+            <div id="mruvResult" class="result-box">
+                Resultado aparecerá aqui
+            </div>
+        </div>
+    </section>
+    
+    <section class="box">
+        <h2>3. Gráficos do MRUV</h2>
+        
+        <div class="graph-container">
+            <h3>📈 Gráfico Posição × Tempo (S × t)</h3>
+            <div class="graph-placeholder" id="positionGraph">
+                <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); color: var(--accent-blue);">
+                    Parábola - S = S₀ + v₀·t + ½·a·t²
+                </div>
+            </div>
+            <p><span class="emphasis-blue">Característica:</span> Uma PARÁBOLA</p>
+            <p>• Concavidade para cima: a > 0 (aceleração positiva)</p>
+            <p>• Concavidade para baixo: a < 0 (aceleração negativa)</p>
+            <p>• Vértice: ponto onde velocidade é zero (se movimento inverte sentido)</p>
+        </div>
+        
+        <div class="graph-container">
+            <h3>📊 Gráfico Velocidade × Tempo (v × t)</h3>
+            <div class="graph-placeholder" id="velocityGraph">
+                <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); color: var(--accent-blue);">
+                    Reta inclinada - v = v₀ + a·t
+                </div>
+            </div>
+            <p><span class="emphasis-blue">Característica:</span> Uma RETA INCLINADA</p>
+            <p><span class="emphasis-orange">Inclinação da reta = Aceleração (a)</span></p>
+            <p><span class="emphasis-orange">Área sob a reta = Deslocamento (ΔS)</span></p>
+            <p>• Inclinação positiva: a > 0 (acelerando)</p>
+            <p>• Inclinação negativa: a < 0 (desacelerando)</p>
+        </div>
+        
+        <div class="graph-container">
+            <h3>⚡ Gráfico Aceleração × Tempo (a × t)</h3>
+            <div class="graph-placeholder" id="accelerationGraph">
+                <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); color: var(--accent-blue);">
+                    Reta horizontal - a = constante
+                </div>
+            </div>
+            <p><span class="emphasis-blue">Característica:</span> Uma RETA HORIZONTAL</p>
+            <p><span class="emphasis-orange">Área sob a reta = Variação de velocidade (Δv)</span></p>
+            <p>• Acima do eixo: a > 0</p>
+            <p>• Abaixo do eixo: a < 0</p>
+            <p>• Sobre o eixo: a = 0 (MRU)</p>
+        </div>
+    </section>
+    
+    <section class="box">
+        <h2>4. Casos Especiais do MRUV</h2>
+        
+        <table class="comparison-table">
+            <thead>
+                <tr>
+                    <th>Caso</th>
+                    <th>Condições</th>
+                    <th>Equações Simplificadas</th>
+                    <th>Exemplo</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><span class="emphasis-blue">Queda Livre</span></td>
+                    <td>v₀ = 0, a = g ≈ 9,8 m/s²</td>
+                    <td>v = g·t<br>h = ½·g·t²<br>v² = 2·g·h</td>
+                    <td>Objeto solto do alto</td>
+                </tr>
+                <tr>
+                    <td><span class="emphasis-blue">Lançamento Vertical</span></td>
+                    <td>a = -g (para cima)</td>
+                    <td>v = v₀ - g·t<br>h = v₀·t - ½·g·t²<br>Altura máxima: hₘₐₓ = v₀²/(2g)</td>
+                    <td>Bola lançada para cima</td>
+                </tr>
+                <tr>
+                    <td><span class="emphasis-blue">Partindo do Repouso</span></td>
+                    <td>v₀ = 0</td>
+                    <td>v = a·t<br>S = S₀ + ½·a·t²<br>v² = 2·a·ΔS</td>
+                    <td>Carro na largada</td>
+                </tr>
+                <tr>
+                    <td><span class="emphasis-blue">Parando</span></td>
+                    <td>v = 0, a < 0</td>
+                    <td>0 = v₀ + a·t → t = -v₀/a<br>ΔS = -v₀²/(2a)</td>
+                    <td>Carro freando</td>
+                </tr>
+            </tbody>
+        </table>
+        
+        <div class="example-box">
+            <h3>📌 Exemplo: Queda Livre</h3>
+            <p><strong>Problema:</strong> Uma pedra é solta do alto de um prédio e atinge o solo após 4 segundos. Qual a altura do prédio? (Use g = 10 m/s²)</p>
+            
+            <p><strong>Solução:</strong></p>
+            <p><span class="emphasis-blue">Passo 1:</span> Identifique os dados</p>
+            <p>v₀ = 0 (solta do repouso), t = 4 s, a = g = 10 m/s², S₀ = 0 (topo do prédio)</p>
+            
+            <p><span class="emphasis-blue">Passo 2:</span> Use a equação da posição</p>
+            <p>S = S₀ + v₀·t + ½·a·t²</p>
+            <p>S = 0 + 0·4 + ½·10·4²</p>
+            
+            <p><span class="emphasis-blue">Passo 3:</span> Calcule</p>
+            <p>S = 0 + 0 + ½·10·16 = 5·16 = 80 m</p>
+            
+            <p><strong>Resposta:</strong> O prédio tem 80 metros de altura.</p>
+        </div>
+    </section>
+    
+    <section class="box">
+        <h2>5. Comparação MRU vs MRUV</h2>
+        
+        <table class="comparison-table">
+            <thead>
+                <tr>
+                    <th>Aspecto</th>
+                    <th>MRU</th>
+                    <th>MRUV</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><span class="emphasis-blue">Definição</span></td>
+                    <td>Movimento Retilíneo Uniforme</td>
+                    <td>Movimento Retilíneo Uniformemente Variado</td>
+                </tr>
+                <tr>
+                    <td><span class="emphasis-blue">Trajetória</span></td>
+                    <td>Reta</td>
+                    <td>Reta</td>
+                </tr>
+                <tr>
+                    <td><span class="emphasis-blue">Velocidade</span></td>
+                    <td>Constante (v = constante)</td>
+                    <td>Varia uniformemente (v = v₀ + a·t)</td>
+                </tr>
+                <tr>
+                    <td><span class="emphasis-blue">Aceleração</span></td>
+                    <td>Zero (a = 0)</td>
+                    <td>Constante e ≠ 0 (a = constante)</td>
+                </tr>
+                <tr>
+                    <td><span class="emphasis-blue">Equação da Posição</span></td>
+                    <td>S = S₀ + v·t (linear)</td>
+                    <td>S = S₀ + v₀·t + ½·a·t² (quadrática)</td>
+                </tr>
+                <tr>
+                    <td><span class="emphasis-blue">Gráfico S × t</span></td>
+                    <td>Reta</td>
+                    <td>Parábola</td>
+                </tr>
+                <tr>
+                    <td><span class="emphasis-blue">Gráfico v × t</span></td>
+                    <td>Reta horizontal</td>
+                    <td>Reta inclinada</td>
+                </tr>
+                <tr>
+                    <td><span class="emphasis-blue">Exemplos</span></td>
+                    <td>Carro em velocidade constante na estrada</td>
+                    <td>Carro acelerando, freando, objeto em queda</td>
+                </tr>
+            </tbody>
+        </table>
+        
+        <div class="step-by-step">
+            <h3>🔍 Transição do MRU para o MRUV</h3>
+            <p>Imagine um carro que:</p>
+            <ol>
+                <li><span class="emphasis-blue">MRU:</span> Mantém 60 km/h por 10 minutos</li>
+                <li><span class="emphasis-orange">MRUV (acelerando):</span> Acelera de 60 para 100 km/h em 20 segundos</li>
+                <li><span class="emphasis-blue">MRU:</span> Mantém 100 km/h por 5 minutos</li>
+                <li><span class="emphasis-orange">MRUV (freando):</span> Desacelera de 100 para 0 km/h em 15 segundos</li>
+            </ol>
+            <p>Na prática, movimentos reais são combinações de MRU e MRUV!</p>
+        </div>
+    </section>
+    
+    <section class="box">
+        <h2>6. Desafios Avançados de MRUV</h2>
+        
+        <div class="mruv-calculator">
+            <h3>🧠 Desafio 1: Encontro com Aceleração</h3>
+            <p>Dois carros estão na mesma estrada reta. Carro A está em repouso no km 0 e acelera a 2 m/s². Carro B está no km 1000 e vem em direção a A a 20 m/s constante. Onde e quando se encontram?</p>
+            
+            <div class="input-group">
+                <div class="input-field">
+                    <label for="ch1SA0">Posição inicial A (m):</label>
+                    <input type="number" id="ch1SA0" value="0">
+                </div>
+                <div class="input-field">
+                    <label for="ch1VA0">Velocidade inicial A (m/s):</label>
+                    <input type="number" id="ch1VA0" value="0">
+                </div>
+                <div class="input-field">
+                    <label for="ch1aA">Aceleração A (m/s²):</label>
+                    <input type="number" id="ch1aA" value="2">
+                </div>
+                <div class="input-field">
+                    <label for="ch1SB0">Posição inicial B (m):</label>
+                    <input type="number" id="ch1SB0" value="1000">
+                </div>
+                <div class="input-field">
+                    <label for="ch1VB">Velocidade B (m/s):</label>
+                    <input type="number" id="ch1VB" value="20">
+                </div>
+            </div>
+            <button class="calculate-btn" onclick="solveChallenge1()">Resolver Desafio 1</button>
+            <div id="challenge1Result" class="result-box" style="margin-top: 10px;"></div>
+        </div>
+        
+        <div class="mruv-calculator" style="margin-top: 30px;">
+            <h3>🧠 Desafio 2: Distância de Frenagem</h3>
+            <p>Um carro a 108 km/h (30 m/s) freia com desaceleração constante de 5 m/s². Qual a distância mínima de frenagem até parar completamente?</p>
+            
+            <div class="input-group">
+                <div class="input-field">
+                    <label for="ch2V0">Velocidade inicial (m/s):</label>
+                    <input type="number" id="ch2V0" value="30">
+                </div>
+                <div class="input-field">
+                    <label for="ch2V">Velocidade final (m/s):</label>
+                    <input type="number" id="ch2V" value="0">
+                </div>
+                <div class="input-field">
+                    <label for="ch2a">Aceleração (m/s²):</label>
+                    <input type="number" id="ch2a" value="-5">
+                </div>
+            </div>
+            <button class="calculate-btn" onclick="solveChallenge2()">Resolver Desafio 2</button>
+            <div id="challenge2Result" class="result-box" style="margin-top: 10px;"></div>
+        </div>
+    </section>
+    
+    <section class="tutor-note">
+        <h3>👨‍🔬 Conclusão do Seu Tutor</h3>
+        <p>Parabéns! Você dominou o Movimento Retilíneo Uniformemente Variado - um dos conceitos mais importantes da física! O MRUV é essencial porque:</p>
+        <ol>
+            <li><span class="emphasis-blue">Descreve movimentos reais:</span> Acelerações, frenagens, quedas livres</li>
+            <li><span class="emphasis-blue">É matematicamente tratável:</span> Aceleração constante simplifica os cálculos</li>
+            <li><span class="emphasis-blue">É a base para física avançada:</span> Princípios usados em foguetes, carros de F1, projetos de segurança</li>
+        </ol>
+        <p><span class="emphasis-blue">Próximos passos:</span> Com MRU e MRUV dominados, você está pronto para movimentos em duas dimensões (lançamento oblíquo) e para entender as leis de Newton que explicam POR QUÊ os objetos se movem! 🚀</p>
+    <p style="text-align: right; margin-top: 20px;"><em>Prof. Me. João Lopes</em></p>
+    </section>
+    
+    <footer>
+        <p>© 2026 Movimento Retilíneo Uniformemente Variado (MRUV) - Guia Completo</p>
+        <p>Conteúdo educacional para fins de aprendizado em física e ciências</p>
+        <p style="margin-top: 15px; font-size: 0.8rem; color: #a0c0a0;">Parte do Portal Educacional de Física – IEMA | Anterior: Movimento Retilíneo Uniforme (MRU) | Próximo: Queda Livre e Lançamentos</p>
+    </footer>
+</div>
+
+<script>
+// Calculadora de MRUV
+function calculateMRUV() {
+    const calcType = document.getElementById('calculationType').value;
+    const v0 = parseFloat(document.getElementById('v0').value);
+    const a = parseFloat(document.getElementById('acceleration').value);
+    const t = parseFloat(document.getElementById('time').value);
+    const s0 = parseFloat(document.getElementById('s0').value);
+    const displacement = parseFloat(document.getElementById('displacement').value);
+    
+    let resultHTML = '';
+    
+    if (calcType === 'velocity') {
+        // v = v0 + a*t
+        if (isNaN(v0) || isNaN(a) || isNaN(t)) {
+            resultHTML = '<span style="color: var(--accent-orange);">Preencha v₀, a e t</span>';
+        } else {
+            const v = v0 + a * t;
+            resultHTML = `
+                <p><strong>Equação 1:</strong> v = v₀ + a·t</p>
+                <p>v = ${v0} + ${a} × ${t}</p>
+                <p>v = <strong>${v.toFixed(2)} m/s</strong></p>
+                <p>${v0} m/s + (${a} m/s² × ${t} s) = ${v.toFixed(2)} m/s</p>
+            `;
+        }
+    } else if (calcType === 'position') {
+        // S = S0 + v0*t + ½*a*t²
+        if (isNaN(s0) || isNaN(v0) || isNaN(a) || isNaN(t)) {
+            resultHTML = '<span style="color: var(--accent-orange);">Preencha S₀, v₀, a e t</span>';
+        } else {
+            const s = s0 + v0 * t + 0.5 * a * t * t;
+            resultHTML = `
+                <p><strong>Equação 2:</strong> S = S₀ + v₀·t + ½·a·t²</p>
+                <p>S = ${s0} + ${v0} × ${t} + ½ × ${a} × ${t}²</p>
+                <p>S = ${s0} + ${v0 * t} + ${0.5 * a * t * t}</p>
+                <p>S = <strong>${s.toFixed(2)} metros</strong></p>
+            `;
+        }
+    } else if (calcType === 'velocity2') {
+        // v² = v0² + 2*a*ΔS
+        if (isNaN(v0) || isNaN(a) || isNaN(displacement)) {
+            resultHTML = '<span style="color: var(--accent-orange);">Preencha v₀, a e ΔS</span>';
+        } else {
+            const vSquared = v0 * v0 + 2 * a * displacement;
+            const v = Math.sqrt(Math.abs(vSquared)) * (vSquared < 0 ? -1 : 1);
+            resultHTML = `
+                <p><strong>Equação de Torricelli:</strong> v² = v₀² + 2·a·ΔS</p>
+                <p>v² = ${v0}² + 2 × ${a} × ${displacement}</p>
+                <p>v² = ${v0 * v0} + ${2 * a * displacement}</p>
+                <p>v² = ${vSquared}</p>
+                <p>v = <strong>${v.toFixed(2)} m/s</strong></p>
+            `;
+        }
+    }
+    
+    document.getElementById('mruvResult').innerHTML = resultHTML;
+}
+
+// Resolução dos desafios
+function solveChallenge1() {
+    const sA0 = parseFloat(document.getElementById('ch1SA0').value);
+    const vA0 = parseFloat(document.getElementById('ch1VA0').value);
+    const aA = parseFloat(document.getElementById('ch1aA').value);
+    const sB0 = parseFloat(document.getElementById('ch1SB0').value);
+    const vB = parseFloat(document.getElementById('ch1VB').value);
+    
+    if (isNaN(sA0) || isNaN(vA0) || isNaN(aA) || isNaN(sB0) || isNaN(vB)) {
+        document.getElementById('challenge1Result').innerHTML = 
+            '<span style="color: var(--accent-orange);">Preencha todos os campos</span>';
+        return;
+    }
+    
+    // Carro A: MRUV, Carro B: MRU (velocidade constante, a=0)
+    // Equações:
+    // sA = sA0 + vA0*t + 0.5*aA*t²
+    // sB = sB0 - vB*t (negativo porque vem em direção)
+    // Encontro: sA = sB
+    
+    // sA0 + vA0*t + 0.5*aA*t² = sB0 - vB*t
+    // 0.5*aA*t² + (vA0 + vB)*t + (sA0 - sB0) = 0
+    
+    const a = 0.5 * aA;
+    const b = vA0 + vB;
+    const c = sA0 - sB0;
+    
+    // Equação quadrática: a*t² + b*t + c = 0
+    const discriminant = b * b - 4 * a * c;
+    
+    if (discriminant < 0) {
+        document.getElementById('challenge1Result').innerHTML = 
+            '<span style="color: var(--accent-orange);">Os carros não se encontram (discriminante negativo)</span>';
+        return;
+    }
+    
+    const t1 = (-b + Math.sqrt(discriminant)) / (2 * a);
+    const t2 = (-b - Math.sqrt(discriminant)) / (2 * a);
+    
+    // Escolhe o tempo positivo mais próximo
+    let tEncontro = null;
+    if (t1 > 0 && t2 > 0) {
+        tEncontro = Math.min(t1, t2);
+    } else if (t1 > 0) {
+        tEncontro = t1;
+    } else if (t2 > 0) {
+        tEncontro = t2;
+    }
+    
+    if (tEncontro === null) {
+        document.getElementById('challenge1Result').innerHTML = 
+            '<span style="color: var(--accent-orange);">Tempo de encontro não é positivo</span>';
+        return;
+    }
+    
+    // Calcula a posição do encontro
+    const sEncontro = sA0 + vA0 * tEncontro + 0.5 * aA * tEncontro * tEncontro;
+    
+    document.getElementById('challenge1Result').innerHTML = `
+        <p><strong>Solução:</strong></p>
+        <p>Equação: 0.5×${aA}·t² + (${vA0}+${vB})·t + (${sA0}-${sB0}) = 0</p>
+        <p>${0.5*aA}·t² + ${vA0+vB}·t + ${sA0-sB0} = 0</p>
+        <p>Δ = ${discriminant.toFixed(2)}, √Δ = ${Math.sqrt(discriminant).toFixed(2)}</p>
+        <p>Tempo de encontro: <strong>${tEncontro.toFixed(2)} segundos</strong></p>
+        <p>Posição do encontro: <strong>${sEncontro.toFixed(2)} metros</strong></p>
+        <p>Carro A: S = ${sA0} + ${vA0}×${tEncontro.toFixed(2)} + ½×${aA}×${tEncontro.toFixed(2)}² = ${sEncontro.toFixed(2)} m</p>
+        <p>Carro B: S = ${sB0} - ${vB}×${tEncontro.toFixed(2)} = ${(sB0 - vB * tEncontro).toFixed(2)} m</p>
+    `;
+}
+
+function solveChallenge2() {
+    const v0 = parseFloat(document.getElementById('ch2V0').value);
+    const v = parseFloat(document.getElementById('ch2V').value);
+    const a = parseFloat(document.getElementById('ch2a').value);
+    
+    if (isNaN(v0) || isNaN(v) || isNaN(a)) {
+        document.getElementById('challenge2Result').innerHTML = 
+            '<span style="color: var(--accent-orange);">Preencha todos os campos</span>';
+        return;
+    }
+    
+    // Usa Torricelli: v² = v0² + 2*a*ΔS
+    // ΔS = (v² - v0²) / (2*a)
+    
+    const deltaS = (v * v - v0 * v0) / (2 * a);
+    
+    document.getElementById('challenge2Result').innerHTML = `
+        <p><strong>Solução:</strong></p>
+        <p>Usando Torricelli: v² = v₀² + 2·a·ΔS</p>
+        <p>ΔS = (v² - v₀²) / (2·a)</p>
+        <p>ΔS = (${v}² - ${v0}²) / (2 × ${a})</p>
+        <p>ΔS = (${v*v} - ${v0*v0}) / ${2*a}</p>
+        <p>ΔS = ${(v*v - v0*v0)} / ${2*a}</p>
+        <p>Distância de frenagem: <strong>${deltaS.toFixed(2)} metros</strong></p>
+        <p style="margin-top: 10px;">Tempo até parar: t = (v - v₀)/a = (${v} - ${v0})/${a} = ${((v - v0)/a).toFixed(2)} s</p>
+    `;
+}
+
+// Inicialização
+document.addEventListener('DOMContentLoaded', function() {
+    // Calcula MRUV automaticamente quando os campos mudam
+    document.querySelectorAll('#v0, #acceleration, #time, #s0, #displacement').forEach(input => {
+        input.addEventListener('input', calculateMRUV);
+    });
+    
+    document.getElementById('calculationType').addEventListener('change', calculateMRUV);
+    
+    // Calcula inicial
+    calculateMRUV();
+    
+    // Adiciona efeito de clique nas caixas
+    const boxes = document.querySelectorAll('.box');
+    boxes.forEach(box => {
+        box.addEventListener('click', function() {
+            this.style.transform = 'translateY(-5px)';
+            setTimeout(() => {
+                this.style.transform = '';
+            }, 150);
+        });
+    });
+});
+</script>
+</body>
+</html>

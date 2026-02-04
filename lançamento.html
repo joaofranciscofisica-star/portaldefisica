@@ -1,0 +1,1154 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lançamento de Projétil - Física</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary: #2c3e50;
+            --secondary: #3498db;
+            --accent: #e74c3c;
+            --light: #ecf0f1;
+            --dark: #2c3e50;
+            --success: #27ae60;
+            --warning: #f39c12;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        body {
+            background-color: #f9f9f9;
+            color: #333;
+            line-height: 1.6;
+            padding-bottom: 40px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 25px 0;
+            box-shadow: var(--shadow);
+            margin-bottom: 30px;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        h1 {
+            font-size: 2.2rem;
+            margin-bottom: 5px;
+        }
+
+        .subtitle {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            font-weight: 300;
+        }
+
+        .content-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        @media (max-width: 900px) {
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .card {
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+            overflow: hidden;
+            transition: transform 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card-header {
+            background-color: var(--primary);
+            color: white;
+            padding: 15px 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .card-header i {
+            font-size: 1.2rem;
+        }
+
+        .card-content {
+            padding: 20px;
+        }
+
+        .simulation-container {
+            grid-column: span 2;
+        }
+
+        @media (max-width: 900px) {
+            .simulation-container {
+                grid-column: span 1;
+            }
+        }
+
+        .simulation-area {
+            position: relative;
+            height: 400px;
+            background-color: #f0f8ff;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            overflow: hidden;
+            margin-bottom: 20px;
+        }
+
+        #canvas {
+            width: 100%;
+            height: 100%;
+        }
+
+        .controls {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .control-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        label {
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        input[type="range"] {
+            width: 100%;
+            margin-bottom: 5px;
+        }
+
+        .value-display {
+            font-weight: bold;
+            color: var(--secondary);
+        }
+
+        .buttons {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+
+        button {
+            padding: 12px 20px;
+            border: none;
+            border-radius: 5px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary {
+            background-color: var(--secondary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: #2980b9;
+        }
+
+        .btn-success {
+            background-color: var(--success);
+            color: white;
+        }
+
+        .btn-success:hover {
+            background-color: #219653;
+        }
+
+        .btn-warning {
+            background-color: var(--warning);
+            color: white;
+        }
+
+        .btn-warning:hover {
+            background-color: #e67e22;
+        }
+
+        .btn-danger {
+            background-color: var(--accent);
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background-color: #c0392b;
+        }
+
+        .results {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .result-item {
+            background-color: #f8f9fa;
+            border-left: 4px solid var(--secondary);
+            padding: 15px;
+            border-radius: 5px;
+        }
+
+        .result-label {
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        .result-value {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .result-unit {
+            font-size: 0.9rem;
+            color: #777;
+            margin-left: 3px;
+        }
+
+        h2, h3 {
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+
+        h2 {
+            border-bottom: 2px solid var(--light);
+            padding-bottom: 10px;
+        }
+
+        h3 {
+            margin-top: 20px;
+            font-size: 1.3rem;
+        }
+
+        p {
+            margin-bottom: 15px;
+        }
+
+        ul, ol {
+            padding-left: 20px;
+            margin-bottom: 15px;
+        }
+
+        li {
+            margin-bottom: 8px;
+        }
+
+        .formula {
+            background-color: #f8f9fa;
+            border-radius: 5px;
+            padding: 15px;
+            margin: 15px 0;
+            font-family: 'Courier New', monospace;
+            font-size: 1.1rem;
+            text-align: center;
+            border-left: 4px solid var(--warning);
+        }
+
+        .highlight {
+            background-color: #fffacd;
+            padding: 2px 5px;
+            border-radius: 3px;
+        }
+
+        .concept-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .concept-item {
+            background-color: #f0f7ff;
+            padding: 15px;
+            border-radius: 8px;
+            border-top: 4px solid var(--secondary);
+        }
+
+        .concept-item h4 {
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid #ddd;
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .responsive-table {
+            overflow-x: auto;
+            margin: 20px 0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+
+        th {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+
+        .tip-box {
+            background-color: #e8f4fc;
+            border-left: 4px solid var(--secondary);
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 0 5px 5px 0;
+        }
+
+        .tip-box i {
+            color: var(--secondary);
+            margin-right: 10px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div>
+                    <h1><i class="fas fa-rocket"></i> Lançamento de Projétil</h1>
+                    <p class="subtitle">Uma simulação interativa para entender o movimento bidimensional sob ação da gravidade</p>
+                </div>
+                <div>
+                    <p>Física - Mecânica | Ensino Médio</p>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- Texto Introdutório -->
+        <section class="card">
+            <div class="card-header">
+                <i class="fas fa-book-open"></i>
+                <h2>Introdução ao Lançamento de Projétil</h2>
+            </div>
+            <div class="card-content">
+                <p>O <span class="highlight">lançamento de projétil</span> é um exemplo clássico de movimento bidimensional, onde um objeto é lançado com uma velocidade inicial formando um ângulo com a horizontal e descreve uma trajetória parabólica sob a ação exclusiva da gravidade.</p>
+                
+                <p>Esse tipo de movimento pode ser decomposto em dois movimentos independentes:</p>
+                
+                <div class="concept-list">
+                    <div class="concept-item">
+                        <h4><i class="fas fa-arrows-alt-h"></i> Movimento Horizontal</h4>
+                        <p>Movimento Retilíneo Uniforme (MRU) com velocidade constante, pois na horizontal não há aceleração (desprezando a resistência do ar).</p>
+                    </div>
+                    <div class="concept-item">
+                        <h4><i class="fas fa-arrows-alt-v"></i> Movimento Vertical</h4>
+                        <p>Movimento Retilíneo Uniformemente Variado (MRUV) com aceleração constante igual à aceleração da gravidade (g = 9,8 m/s²).</p>
+                    </div>
+                </div>
+
+                <h3>Equações do Movimento</h3>
+                
+                <p>Decompondo a velocidade inicial (v₀) em suas componentes:</p>
+                
+                <div class="formula">
+                    v₀x = v₀ · cos(θ) &nbsp;&nbsp;&nbsp;&nbsp; v₀y = v₀ · sin(θ)
+                </div>
+                
+                <p>As equações horárias para cada eixo são:</p>
+                
+                <div class="responsive-table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Eixo</th>
+                                <th>Posição</th>
+                                <th>Velocidade</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Horizontal (x)</td>
+                                <td>x = v₀x · t</td>
+                                <td>vx = v₀x (constante)</td>
+                            </tr>
+                            <tr>
+                                <td>Vertical (y)</td>
+                                <td>y = v₀y · t - ½gt²</td>
+                                <td>vy = v₀y - gt</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="tip-box">
+                    <i class="fas fa-lightbulb"></i>
+                    <strong>Dica pedagógica:</strong> A independência dos movimentos horizontal e vertical é um conceito fundamental. O projétil continua se movendo horizontalmente mesmo quando atinge a altura máxima e sua velocidade vertical é zero.
+                </div>
+            </div>
+        </section>
+
+        <!-- Simulação Interativa -->
+        <section class="card simulation-container">
+            <div class="card-header">
+                <i class="fas fa-play-circle"></i>
+                <h2>Simulação Interativa</h2>
+            </div>
+            <div class="card-content">
+                <p>Use os controles abaixo para ajustar os parâmetros do lançamento e observe a trajetória do projétil. Clique em "Lançar" para iniciar a simulação.</p>
+                
+                <div class="simulation-area">
+                    <canvas id="canvas"></canvas>
+                </div>
+                
+                <div class="controls">
+                    <div class="control-group">
+                        <label for="velocity">Velocidade Inicial (v₀): <span id="velocityValue" class="value-display">20 m/s</span></label>
+                        <input type="range" id="velocity" min="5" max="50" step="1" value="20">
+                    </div>
+                    
+                    <div class="control-group">
+                        <label for="angle">Ângulo de Lançamento (θ): <span id="angleValue" class="value-display">45°</span></label>
+                        <input type="range" id="angle" min="10" max="80" step="1" value="45">
+                    </div>
+                    
+                    <div class="control-group">
+                        <label for="gravity">Gravidade (g): <span id="gravityValue" class="value-display">9.8 m/s²</span></label>
+                        <input type="range" id="gravity" min="1" max="20" step="0.1" value="9.8">
+                    </div>
+                </div>
+                
+                <div class="buttons">
+                    <button id="launchBtn" class="btn-primary">
+                        <i class="fas fa-play"></i> Lançar Projétil
+                    </button>
+                    <button id="pauseBtn" class="btn-warning">
+                        <i class="fas fa-pause"></i> Pausar/Continuar
+                    </button>
+                    <button id="resetBtn" class="btn-danger">
+                        <i class="fas fa-redo"></i> Reiniciar
+                    </button>
+                    <button id="traceBtn" class="btn-success">
+                        <i class="fas fa-draw-path"></i> Ativar/Desativar Rastro
+                    </button>
+                </div>
+                
+                <div class="results">
+                    <div class="result-item">
+                        <div class="result-label">Altura Máxima</div>
+                        <div class="result-value">0.00 <span class="result-unit">m</span></div>
+                    </div>
+                    <div class="result-item">
+                        <div class="result-label">Alcance</div>
+                        <div class="result-value">0.00 <span class="result-unit">m</span></div>
+                    </div>
+                    <div class="result-item">
+                        <div class="result-label">Tempo de Voo</div>
+                        <div class="result-value">0.00 <span class="result-unit">s</span></div>
+                    </div>
+                    <div class="result-item">
+                        <div class="result-label">Velocidade Final</div>
+                        <div class="result-value">0.00 <span class="result-unit">m/s</span></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Análise e Interpretação -->
+        <div class="content-grid">
+            <section class="card">
+                <div class="card-header">
+                    <i class="fas fa-chart-line"></i>
+                    <h2>Análise dos Resultados</h2>
+                </div>
+                <div class="card-content">
+                    <p>Ao interagir com a simulação, observe como os parâmetros afetam a trajetória:</p>
+                    
+                    <h3>Ângulo de Lançamento Ótimo</h3>
+                    <p>Para um mesmo valor de velocidade inicial, o <span class="highlight">alcance máximo</span> é obtido com ângulo de 45°. Ângulos complementares (como 30° e 60°) produzem alcances iguais, mas com alturas máximas diferentes.</p>
+                    
+                    <h3>Relações Matemáticas</h3>
+                    <p>As grandezas do movimento podem ser calculadas por:</p>
+                    
+                    <div class="formula">
+                        Altura Máxima: h_max = (v₀² · sin²θ) / (2g)
+                    </div>
+                    
+                    <div class="formula">
+                        Alcance: A = (v₀² · sin(2θ)) / g
+                    </div>
+                    
+                    <div class="formula">
+                        Tempo de Voo: t_total = (2v₀ · sinθ) / g
+                    </div>
+                    
+                    <h3>Questões para Reflexão</h3>
+                    <ol>
+                        <li>Como a trajetória muda quando aumentamos apenas a velocidade inicial?</li>
+                        <li>Por que o ângulo de 45° produz o maior alcance?</li>
+                        <li>O que acontece com o tempo de voo quando aumentamos o ângulo de lançamento?</li>
+                        <li>Como a gravidade afeta a forma da trajetória?</li>
+                    </ol>
+                </div>
+            </section>
+            
+            <section class="card">
+                <div class="card-header">
+                    <i class="fas fa-globe-americas"></i>
+                    <h2>Aplicações no Cotidiano</h2>
+                </div>
+                <div class="card-content">
+                    <p>O estudo do lançamento de projéteis tem diversas aplicações práticas:</p>
+                    
+                    <h3><i class="fas fa-futbol"></i> Esportes</h3>
+                    <p>No futebol, basquete, vôlei e outros esportes com bola, os atletas intuitivamente aplicam os conceitos de lançamento de projétil para melhorar seus arremessos e chutes.</p>
+                    
+                    <h3><i class="fas fa-water"></i> Engenharia</h3>
+                    <p>Projetos de sistemas de irrigação, fontes ornamentais e até extintores de incêndio utilizam esses princípios para calcular trajetórias de jatos de água.</p>
+                    
+                    <h3><i class="fas fa-space-shuttle"></i> Foguetes e Mísseis</h3>
+                    <p>Embora mais complexos devido à propulsão e resistência do ar, os foguetes seguem inicialmente os mesmos princípios básicos do lançamento de projétil.</p>
+                    
+                    <h3><i class="fas fa-bullseye"></i> Tiro Balístico</h3>
+                    <p>Artilharia militar e esportes de tiro ao alvo precisam considerar esses cálculos para determinar a trajetória correta dos projéteis.</p>
+                    
+                    <div class="tip-box">
+                        <i class="fas fa-flask"></i>
+                        <strong>Atividade prática sugerida:</strong> Realize um experimento com lançamento de uma pequena bola em diferentes ângulos e velocidades. Meça o alcance e compare com os valores teóricos.
+                    </div>
+                </div>
+            </section>
+        </div>
+        
+        <!-- Resumo Conceitual -->
+        <section class="card">
+            <div class="card-header">
+                <i class="fas fa-graduation-cap"></i>
+                <h2>Resumo Conceitual para Estudo</h2>
+            </div>
+            <div class="card-content">
+                <h3>Principais Conceitos do Lançamento de Projétil</h3>
+                
+                <div class="concept-list">
+                    <div class="concept-item">
+                        <h4>Trajetória Parabólica</h4>
+                        <p>Forma da trajetória descrita por um projétil sob ação exclusiva da gravidade, quando a resistência do ar é desprezada.</p>
+                    </div>
+                    <div class="concept-item">
+                        <h4>Componentes da Velocidade</h4>
+                        <p>A velocidade pode ser decomposta em componentes horizontal (constante) e vertical (varia uniformemente).</p>
+                    </div>
+                    <div class="concept-item">
+                        <h4>Independência dos Movimentos</h4>
+                        <p>Os movimentos horizontal e vertical são independentes, podendo ser analisados separadamente.</p>
+                    </div>
+                    <div class="concept-item">
+                        <h4>Altura Máxima</h4>
+                        <p>Ponto onde a componente vertical da velocidade se anula (vy = 0). Ocorre na metade do tempo de voo.</p>
+                    </div>
+                </div>
+                
+                <h3>Fórmulas Importantes</h3>
+                <ul>
+                    <li><strong>Componentes da velocidade inicial:</strong> v₀x = v₀·cosθ, v₀y = v₀·sinθ</li>
+                    <li><strong>Equação da trajetória:</strong> y = x·tanθ - (g·x²)/(2·v₀²·cos²θ)</li>
+                    <li><strong>Altura máxima:</strong> h_max = (v₀²·sin²θ)/(2g)</li>
+                    <li><strong>Alcance horizontal:</strong> A = (v₀²·sin(2θ))/g</li>
+                    <li><strong>Tempo total de voo:</strong> t_total = (2v₀·sinθ)/g</li>
+                </ul>
+                
+                <div class="tip-box">
+                    <i class="fas fa-file-alt"></i>
+                    <strong>Sugestão para o professor:</strong> Use esta simulação para introduzir o conceito de decomposição de movimentos. Peça aos alunos que prevejam o que acontecerá antes de ajustar os controles, promovendo a formulação de hipóteses.
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="container">
+        <p>Simulação educacional de Física - Lançamento de Projétil</p>
+        <p>Desenvolvido para o ensino médio e técnico | Conteúdo alinhado com as competências da BNCC</p>
+        <p>© 2023 - Recursos Educacionais de Física</p>
+    </footer>
+
+    <script>
+        // Configuração do canvas e contexto
+        const canvas = document.getElementById('canvas');
+        const ctx = canvas.getContext('2d');
+        
+        // Ajustar tamanho do canvas
+        function resizeCanvas() {
+            const container = canvas.parentElement;
+            canvas.width = container.clientWidth;
+            canvas.height = container.clientHeight;
+        }
+        
+        // Variáveis da simulação
+        let animationId = null;
+        let isRunning = false;
+        let showTrace = true;
+        
+        // Parâmetros do lançamento
+        let params = {
+            v0: 20,      // Velocidade inicial (m/s)
+            angle: 45,   // Ângulo de lançamento (graus)
+            g: 9.8,      // Gravidade (m/s²)
+            x0: 50,      // Posição inicial x (px)
+            y0: 0,       // Posição inicial y (px)
+            scale: 8     // Escala (px por metro)
+        };
+        
+        // Estado do projétil
+        let projectile = {
+            x: 0,
+            y: 0,
+            vx: 0,
+            vy: 0,
+            t: 0,
+            trail: [],
+            launched: false
+        };
+        
+        // Resultados calculados
+        let results = {
+            maxHeight: 0,
+            range: 0,
+            flightTime: 0,
+            finalVelocity: 0
+        };
+        
+        // Elementos DOM
+        const velocitySlider = document.getElementById('velocity');
+        const angleSlider = document.getElementById('angle');
+        const gravitySlider = document.getElementById('gravity');
+        const velocityValue = document.getElementById('velocityValue');
+        const angleValue = document.getElementById('angleValue');
+        const gravityValue = document.getElementById('gravityValue');
+        const launchBtn = document.getElementById('launchBtn');
+        const pauseBtn = document.getElementById('pauseBtn');
+        const resetBtn = document.getElementById('resetBtn');
+        const traceBtn = document.getElementById('traceBtn');
+        
+        // Elementos de resultados
+        const maxHeightEl = document.querySelector('.results .result-item:nth-child(1) .result-value');
+        const rangeEl = document.querySelector('.results .result-item:nth-child(2) .result-value');
+        const flightTimeEl = document.querySelector('.results .result-item:nth-child(3) .result-value');
+        const finalVelocityEl = document.querySelector('.results .result-item:nth-child(4) .result-value');
+        
+        // Inicialização
+        window.addEventListener('load', () => {
+            resizeCanvas();
+            initCanvas();
+            setupEventListeners();
+            calculateTheoreticalResults();
+            updateResultDisplays();
+        });
+        
+        window.addEventListener('resize', () => {
+            resizeCanvas();
+            drawScene();
+        });
+        
+        function initCanvas() {
+            // Configurar posição inicial do projétil
+            projectile.x = params.x0;
+            projectile.y = canvas.height - params.y0;
+            
+            // Converter ângulo para radianos
+            const angleRad = params.angle * Math.PI / 180;
+            
+            // Calcular componentes da velocidade
+            projectile.vx = params.v0 * Math.cos(angleRad);
+            projectile.vy = -params.v0 * Math.sin(angleRad); // Negativo porque o eixo Y cresce para baixo
+            
+            // Reiniciar trilha
+            projectile.trail = [];
+            projectile.t = 0;
+            projectile.launched = false;
+        }
+        
+        function setupEventListeners() {
+            // Sliders
+            velocitySlider.addEventListener('input', () => {
+                params.v0 = parseInt(velocitySlider.value);
+                velocityValue.textContent = `${params.v0} m/s`;
+                if (!isRunning) {
+                    initCanvas();
+                    calculateTheoreticalResults();
+                    updateResultDisplays();
+                    drawScene();
+                }
+            });
+            
+            angleSlider.addEventListener('input', () => {
+                params.angle = parseInt(angleSlider.value);
+                angleValue.textContent = `${params.angle}°`;
+                if (!isRunning) {
+                    initCanvas();
+                    calculateTheoreticalResults();
+                    updateResultDisplays();
+                    drawScene();
+                }
+            });
+            
+            gravitySlider.addEventListener('input', () => {
+                params.g = parseFloat(gravitySlider.value);
+                gravityValue.textContent = `${params.g.toFixed(1)} m/s²`;
+                if (!isRunning) {
+                    calculateTheoreticalResults();
+                    updateResultDisplays();
+                }
+            });
+            
+            // Botões
+            launchBtn.addEventListener('click', () => {
+                if (!projectile.launched) {
+                    launchProjectile();
+                } else {
+                    resetProjectile();
+                    launchProjectile();
+                }
+            });
+            
+            pauseBtn.addEventListener('click', () => {
+                if (isRunning) {
+                    pauseAnimation();
+                } else if (projectile.launched) {
+                    resumeAnimation();
+                }
+            });
+            
+            resetBtn.addEventListener('click', resetProjectile);
+            
+            traceBtn.addEventListener('click', () => {
+                showTrace = !showTrace;
+                drawScene();
+            });
+        }
+        
+        function calculateTheoreticalResults() {
+            const angleRad = params.angle * Math.PI / 180;
+            const sinTheta = Math.sin(angleRad);
+            const cosTheta = Math.cos(angleRad);
+            const v0 = params.v0;
+            const g = params.g;
+            
+            // Altura máxima
+            results.maxHeight = (v0 * v0 * sinTheta * sinTheta) / (2 * g);
+            
+            // Alcance
+            results.range = (v0 * v0 * Math.sin(2 * angleRad)) / g;
+            
+            // Tempo de voo
+            results.flightTime = (2 * v0 * sinTheta) / g;
+            
+            // Velocidade final (igual à velocidade inicial em módulo, sem resistência do ar)
+            results.finalVelocity = v0;
+        }
+        
+        function updateResultDisplays() {
+            maxHeightEl.innerHTML = `${results.maxHeight.toFixed(2)} <span class="result-unit">m</span>`;
+            rangeEl.innerHTML = `${results.range.toFixed(2)} <span class="result-unit">m</span>`;
+            flightTimeEl.innerHTML = `${results.flightTime.toFixed(2)} <span class="result-unit">s</span>`;
+            finalVelocityEl.innerHTML = `${results.finalVelocity.toFixed(2)} <span class="result-unit">m/s</span>`;
+        }
+        
+        function launchProjectile() {
+            if (isRunning) return;
+            
+            // Reiniciar o projétil
+            initCanvas();
+            projectile.launched = true;
+            isRunning = true;
+            
+            // Iniciar animação
+            animate();
+        }
+        
+        function resetProjectile() {
+            // Parar animação
+            if (animationId) {
+                cancelAnimationFrame(animationId);
+                animationId = null;
+            }
+            
+            isRunning = false;
+            projectile.launched = false;
+            
+            // Reiniciar projétil
+            initCanvas();
+            
+            // Atualizar resultados teóricos
+            calculateTheoreticalResults();
+            updateResultDisplays();
+            
+            // Redesenhar cena
+            drawScene();
+        }
+        
+        function pauseAnimation() {
+            isRunning = false;
+            if (animationId) {
+                cancelAnimationFrame(animationId);
+                animationId = null;
+            }
+        }
+        
+        function resumeAnimation() {
+            if (!isRunning && projectile.launched) {
+                isRunning = true;
+                animate();
+            }
+        }
+        
+        function animate() {
+            if (!isRunning) return;
+            
+            // Atualizar posição do projétil
+            const dt = 0.05; // Passo de tempo (s)
+            
+            // Atualizar tempo
+            projectile.t += dt;
+            
+            // Atualizar posição (em metros)
+            const xMeters = params.v0 * Math.cos(params.angle * Math.PI / 180) * projectile.t;
+            const yMeters = params.v0 * Math.sin(params.angle * Math.PI / 180) * projectile.t - 0.5 * params.g * projectile.t * projectile.t;
+            
+            // Converter para pixels
+            projectile.x = params.x0 + xMeters * params.scale;
+            projectile.y = canvas.height - (params.y0 + yMeters * params.scale);
+            
+            // Calcular velocidade atual
+            const vx = params.v0 * Math.cos(params.angle * Math.PI / 180);
+            const vy = params.v0 * Math.sin(params.angle * Math.PI / 180) - params.g * projectile.t;
+            const currentVelocity = Math.sqrt(vx * vx + vy * vy);
+            
+            // Atualizar velocidade final nos resultados
+            results.finalVelocity = currentVelocity;
+            
+            // Adicionar ponto à trilha
+            if (showTrace) {
+                projectile.trail.push({x: projectile.x, y: projectile.y});
+                
+                // Limitar tamanho da trilha
+                if (projectile.trail.length > 100) {
+                    projectile.trail.shift();
+                }
+            }
+            
+            // Verificar se o projétil atingiu o chão
+            if (projectile.y > canvas.height || projectile.t > 20) {
+                isRunning = false;
+                updateResultDisplays();
+                return;
+            }
+            
+            // Desenhar cena
+            drawScene();
+            
+            // Atualizar resultados em tempo real
+            updateRealTimeResults(xMeters, yMeters);
+            
+            // Continuar animação
+            animationId = requestAnimationFrame(animate);
+        }
+        
+        function updateRealTimeResults(xMeters, yMeters) {
+            // Atualizar altura máxima se necessário
+            const currentHeight = yMeters;
+            if (currentHeight > results.maxHeight) {
+                results.maxHeight = currentHeight;
+            }
+            
+            // Atualizar alcance
+            results.range = xMeters;
+            
+            // Atualizar tempo de voo
+            results.flightTime = projectile.t;
+            
+            // Atualizar displays
+            updateResultDisplays();
+        }
+        
+        function drawScene() {
+            // Limpar canvas
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            
+            // Desenhar fundo (céu e chão)
+            drawBackground();
+            
+            // Desenhar trilha do projétil
+            if (showTrace && projectile.trail.length > 0) {
+                drawTrail();
+            }
+            
+            // Desenhar projétil
+            if (projectile.launched || !isRunning) {
+                drawProjectile();
+            }
+            
+            // Desenhar informações na tela
+            drawInfo();
+        }
+        
+        function drawBackground() {
+            // Céu
+            const skyGradient = ctx.createLinearGradient(0, 0, 0, canvas.height * 0.7);
+            skyGradient.addColorStop(0, '#87CEEB');
+            skyGradient.addColorStop(1, '#E0F7FF');
+            
+            ctx.fillStyle = skyGradient;
+            ctx.fillRect(0, 0, canvas.width, canvas.height * 0.7);
+            
+            // Chão
+            const groundGradient = ctx.createLinearGradient(0, canvas.height * 0.7, 0, canvas.height);
+            groundGradient.addColorStop(0, '#8BC34A');
+            groundGradient.addColorStop(1, '#689F38');
+            
+            ctx.fillStyle = groundGradient;
+            ctx.fillRect(0, canvas.height * 0.7, canvas.width, canvas.height * 0.3);
+            
+            // Linha do horizonte
+            ctx.beginPath();
+            ctx.moveTo(0, canvas.height * 0.7);
+            ctx.lineTo(canvas.width, canvas.height * 0.7);
+            ctx.strokeStyle = '#555';
+            ctx.lineWidth = 2;
+            ctx.stroke();
+            
+            // Linhas de grade
+            drawGrid();
+        }
+        
+        function drawGrid() {
+            ctx.strokeStyle = 'rgba(0, 0, 0, 0.1)';
+            ctx.lineWidth = 1;
+            
+            // Linhas verticais (a cada 50 pixels)
+            for (let x = 0; x < canvas.width; x += 50) {
+                ctx.beginPath();
+                ctx.moveTo(x, 0);
+                ctx.lineTo(x, canvas.height);
+                ctx.stroke();
+            }
+            
+            // Linhas horizontais (a cada 50 pixels)
+            for (let y = 0; y < canvas.height; y += 50) {
+                ctx.beginPath();
+                ctx.moveTo(0, y);
+                ctx.lineTo(canvas.width, y);
+                ctx.stroke();
+            }
+        }
+        
+        function drawTrail() {
+            if (projectile.trail.length < 2) return;
+            
+            ctx.beginPath();
+            ctx.moveTo(projectile.trail[0].x, projectile.trail[0].y);
+            
+            // Desenhar linha da trilha com gradiente
+            for (let i = 1; i < projectile.trail.length; i++) {
+                // A trilha fica mais clara conforme envelhece
+                const alpha = i / projectile.trail.length;
+                ctx.strokeStyle = `rgba(231, 76, 60, ${alpha * 0.7})`;
+                ctx.lineWidth = 2;
+                
+                ctx.lineTo(projectile.trail[i].x, projectile.trail[i].y);
+                ctx.stroke();
+                
+                // Reiniciar o caminho para o próximo segmento
+                ctx.beginPath();
+                ctx.moveTo(projectile.trail[i].x, projectile.trail[i].y);
+            }
+        }
+        
+        function drawProjectile() {
+            // Desenhar projétil
+            ctx.beginPath();
+            ctx.arc(projectile.x, projectile.y, 8, 0, Math.PI * 2);
+            
+            // Gradiente para o projétil
+            const gradient = ctx.createRadialGradient(
+                projectile.x, projectile.y, 0,
+                projectile.x, projectile.y, 8
+            );
+            gradient.addColorStop(0, '#FF5722');
+            gradient.addColorStop(1, '#D84315');
+            
+            ctx.fillStyle = gradient;
+            ctx.fill();
+            
+            // Borda do projétil
+            ctx.lineWidth = 2;
+            ctx.strokeStyle = '#BF360C';
+            ctx.stroke();
+            
+            // Se estiver em movimento, desenhar vetor velocidade
+            if (isRunning && projectile.t > 0) {
+                drawVelocityVector();
+            }
+        }
+        
+        function drawVelocityVector() {
+            // Calcular componentes da velocidade
+            const vx = params.v0 * Math.cos(params.angle * Math.PI / 180);
+            const vy = params.v0 * Math.sin(params.angle * Math.PI / 180) - params.g * projectile.t;
+            
+            // Escalar o vetor para visualização
+            const scale = 0.5;
+            const arrowLength = Math.sqrt(vx * vx + vy * vy) * scale;
+            
+            // Ângulo do vetor
+            const vectorAngle = Math.atan2(-vy, vx); // Inverter vy porque o eixo Y cresce para baixo
+            
+            // Ponto final do vetor
+            const endX = projectile.x + arrowLength * Math.cos(vectorAngle);
+            const endY = projectile.y + arrowLength * Math.sin(vectorAngle);
+            
+            // Desenhar linha do vetor
+            ctx.beginPath();
+            ctx.moveTo(projectile.x, projectile.y);
+            ctx.lineTo(endX, endY);
+            ctx.strokeStyle = '#3498db';
+            ctx.lineWidth = 3;
+            ctx.stroke();
+            
+            // Desenhar ponta da seta
+            drawArrowHead(projectile.x, projectile.y, endX, endY, 10);
+            
+            // Desenhar componentes do vetor (opcional)
+            drawVectorComponents(endX, endY, vectorAngle, arrowLength);
+        }
+        
+        function drawArrowHead(fromX, fromY, toX, toY, size) {
+            const angle = Math.atan2(toY - fromY, toX - fromX);
+            
+            ctx.beginPath();
+            ctx.moveTo(toX, toY);
+            ctx.lineTo(
+                toX - size * Math.cos(angle - Math.PI / 6),
+                toY - size * Math.sin(angle - Math.PI / 6)
+            );
+            ctx.lineTo(
+                toX - size * Math.cos(angle + Math.PI / 6),
+                toY - size * Math.sin(angle + Math.PI / 6)
+            );
+            ctx.closePath();
+            ctx.fillStyle = '#3498db';
+            ctx.fill();
+        }
+        
+        function drawVectorComponents(endX, endY, angle, length) {
+            // Componente horizontal
+            ctx.beginPath();
+            ctx.moveTo(projectile.x, projectile.y);
+            ctx.lineTo(endX, projectile.y);
+            ctx.strokeStyle = '#2ecc71';
+            ctx.lineWidth = 2;
+            ctx.setLineDash([5, 5]);
+            ctx.stroke();
+            
+            // Componente vertical
+            ctx.beginPath();
+            ctx.moveTo(endX, projectile.y);
+            ctx.lineTo(endX, endY);
+            ctx.strokeStyle = '#e74c3c';
+            ctx.stroke();
+            
+            // Resetar linha tracejada
+            ctx.setLineDash([]);
+        }
+        
+        function drawInfo() {
+            // Configurações de texto
+            ctx.fillStyle = '#2c3e50';
+            ctx.font = 'bold 16px Arial';
+            ctx.textAlign = 'left';
+            
+            // Informações no canto superior esquerdo
+            const infoLines = [
+                `Velocidade inicial: ${params.v0} m/s`,
+                `Ângulo: ${params.angle}°`,
+                `Gravidade: ${params.g.toFixed(1)} m/s²`,
+                `Escala: 1 m = ${params.scale} px`
+            ];
+            
+            let y = 30;
+            infoLines.forEach(line => {
+                ctx.fillText(line, 20, y);
+                y += 25;
+            });
+            
+            // Estado da simulação
+            ctx.font = 'bold 18px Arial';
+            if (isRunning) {
+                ctx.fillStyle = '#27ae60';
+                ctx.fillText('SIMULAÇÃO EM EXECUÇÃO', canvas.width - 250, 30);
+                ctx.font = '16px Arial';
+                ctx.fillText(`Tempo: ${projectile.t.toFixed(2)} s`, canvas.width - 250, 60);
+            } else if (projectile.launched) {
+                ctx.fillStyle = '#e74c3c';
+                ctx.fillText('SIMULAÇÃO FINALIZADA', canvas.width - 250, 30);
+            } else {
+                ctx.fillStyle = '#f39c12';
+                ctx.fillText('PRONTO PARA LANÇAR', canvas.width - 250, 30);
+            }
+            
+            // Instruções
+            ctx.font = '14px Arial';
+            ctx.fillStyle = '#7f8c8d';
+            ctx.fillText('Use os controles para ajustar os parâmetros', 20, canvas.height - 40);
+            ctx.fillText('Clique em "Lançar Projétil" para iniciar', 20, canvas.height - 20);
+        }
+    </script>
+</body>
+</html>

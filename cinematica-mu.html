@@ -1,0 +1,870 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Movimento Retilíneo Uniforme (MRU) - Guia Completo</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Movimento Retilíneo Uniforme: movimento em linha reta com velocidade constante">
+<style>
+    :root {
+        --primary-dark: #0b3d2e;
+        --primary-medium: #0f2f23;
+        --primary-light: #1a4d3e;
+        --accent-green: #0b3d2e;
+        --accent-blue: #1e6b8a;
+        --accent-orange: #d35400;
+        --accent-purple: #6c3483;
+        --box-bg: #ffffff;
+        --text-dark: #333333;
+        --text-medium: #555555;
+        --text-light: #666666;
+        --text-on-dark: #eaffea;
+        --border-radius: 12px;
+        --box-shadow-soft: 0 5px 15px rgba(0, 0, 0, 0.08);
+        --box-shadow-medium: 0 8px 25px rgba(0, 0, 0, 0.12);
+        --box-shadow-strong: 0 12px 30px rgba(0, 0, 0, 0.15);
+        --border-shadow: 0 0 0 1px rgba(11, 61, 46, 0.1), 0 0 20px rgba(11, 61, 46, 0.08);
+    }
+    
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+    
+    body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary-medium) 100%);
+        color: var(--text-on-dark);
+        line-height: 1.6;
+        padding: 0;
+        min-height: 100vh;
+    }
+    
+    .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 20px;
+    }
+    
+    header {
+        text-align: center;
+        padding: 40px 20px;
+        background: rgba(11, 61, 46, 0.9);
+        border-radius: var(--border-radius);
+        margin-bottom: 30px;
+        box-shadow: var(--box-shadow-strong);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        position: relative;
+        overflow: hidden;
+    }
+    
+    header::before {
+        content: '';
+        position: absolute;
+        top: -50%;
+        left: -50%;
+        width: 200%;
+        height: 200%;
+        background: radial-gradient(circle, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+        background-size: 30px 30px;
+        opacity: 0.3;
+        z-index: 0;
+    }
+    
+    h1 {
+        color: #ffffff;
+        font-size: 2.8rem;
+        margin-bottom: 15px;
+        text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+        position: relative;
+        z-index: 1;
+    }
+    
+    .subtitle {
+        color: #d0e0d0;
+        font-size: 1.2rem;
+        max-width: 800px;
+        margin: 0 auto;
+        position: relative;
+        z-index: 1;
+    }
+    
+    .tutor-note {
+        background: var(--box-bg);
+        border-left: 5px solid var(--accent-green);
+        padding: 25px;
+        margin: 30px 0;
+        border-radius: 0 var(--border-radius) var(--border-radius) 0;
+        color: var(--text-dark);
+        box-shadow: var(--border-shadow), var(--box-shadow-soft);
+        position: relative;
+        overflow: hidden;
+    }
+    
+    .tutor-note::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 4px;
+        background: linear-gradient(90deg, var(--accent-green), var(--accent-blue));
+    }
+    
+    .tutor-note h3 {
+        color: var(--accent-green);
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 15px;
+        font-size: 1.5rem;
+    }
+    
+    .box {
+        background: var(--box-bg);
+        padding: 30px;
+        border-radius: var(--border-radius);
+        margin-bottom: 35px;
+        box-shadow: var(--border-shadow), var(--box-shadow-medium);
+        border: 1px solid rgba(11, 61, 46, 0.12);
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        color: var(--text-dark);
+        position: relative;
+    }
+    
+    .box::after {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 4px;
+        background: linear-gradient(90deg, var(--accent-green), var(--accent-blue));
+        border-radius: var(--border-radius) var(--border-radius) 0 0;
+    }
+    
+    .box:hover {
+        transform: translateY(-8px);
+        box-shadow: var(--border-shadow), var(--box-shadow-strong);
+    }
+    
+    h2 {
+        color: var(--accent-green);
+        font-size: 1.9rem;
+        margin-bottom: 20px;
+        padding-bottom: 12px;
+        border-bottom: 2px solid rgba(11, 61, 46, 0.2);
+        position: relative;
+    }
+    
+    h2::after {
+        content: '';
+        position: absolute;
+        bottom: -2px;
+        left: 0;
+        width: 80px;
+        height: 2px;
+        background: var(--accent-blue);
+    }
+    
+    h3 {
+        color: var(--accent-green);
+        font-size: 1.5rem;
+        margin: 25px 0 15px 0;
+        padding-left: 10px;
+        border-left: 3px solid var(--accent-orange);
+    }
+    
+    p {
+        margin-bottom: 15px;
+        color: var(--text-medium);
+    }
+    
+    ul, ol {
+        margin-left: 25px;
+        margin-bottom: 20px;
+        color: var(--text-medium);
+    }
+    
+    li {
+        margin-bottom: 10px;
+        padding-left: 5px;
+        position: relative;
+    }
+    
+    li::before {
+        content: '•';
+        color: var(--accent-blue);
+        font-weight: bold;
+        display: inline-block;
+        width: 1em;
+        margin-left: -1em;
+        position: absolute;
+        left: 0;
+    }
+    
+    .emphasis-blue {
+        color: var(--accent-blue);
+        font-weight: 600;
+        background-color: rgba(30, 107, 138, 0.08);
+        padding: 2px 6px;
+        border-radius: 3px;
+    }
+    
+    .emphasis-orange {
+        color: var(--accent-orange);
+        font-weight: 600;
+        background-color: rgba(211, 84, 0, 0.08);
+        padding: 2px 6px;
+        border-radius: 3px;
+    }
+    
+    .emphasis-purple {
+        color: var(--accent-purple);
+        font-weight: 600;
+        background-color: rgba(108, 52, 131, 0.08);
+        padding: 2px 6px;
+        border-radius: 3px;
+    }
+    
+    strong {
+        color: var(--accent-blue);
+        font-weight: 700;
+    }
+    
+    .formula-box {
+        background: rgba(11, 61, 46, 0.08);
+        padding: 20px;
+        border-radius: 8px;
+        margin: 15px 0;
+        font-family: 'Courier New', monospace;
+        font-size: 1.5rem;
+        text-align: center;
+        border-left: 4px solid var(--accent-orange);
+        font-weight: bold;
+    }
+    
+    .mru-calculator {
+        background: var(--box-bg);
+        padding: 25px;
+        border-radius: 10px;
+        margin: 25px 0;
+        border: 2px solid var(--accent-green);
+        box-shadow: 0 4px 12px rgba(11, 61, 46, 0.1);
+    }
+    
+    .input-group {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 15px;
+        margin-bottom: 20px;
+    }
+    
+    .input-field {
+        display: flex;
+        flex-direction: column;
+    }
+    
+    .input-field label {
+        margin-bottom: 5px;
+        color: var(--accent-green);
+        font-weight: 600;
+    }
+    
+    .input-field input {
+        padding: 10px;
+        border: 2px solid var(--accent-blue);
+        border-radius: 6px;
+        font-size: 1rem;
+    }
+    
+    .calculate-btn {
+        background: linear-gradient(to right, var(--accent-green), var(--accent-blue));
+        color: white;
+        border: none;
+        padding: 12px 24px;
+        border-radius: 6px;
+        font-size: 1rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s;
+        margin-top: 10px;
+        width: 100%;
+    }
+    
+    .calculate-btn:hover {
+        background: linear-gradient(to right, var(--accent-blue), var(--accent-green));
+        transform: translateY(-2px);
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    }
+    
+    .result-box {
+        background: rgba(11, 61, 46, 0.08);
+        padding: 15px;
+        border-radius: 6px;
+        margin-top: 15px;
+        border-left: 4px solid var(--accent-orange);
+        font-size: 1.2rem;
+        font-weight: bold;
+        color: var(--accent-green);
+        text-align: center;
+    }
+    
+    .graph-container {
+        background: var(--box-bg);
+        padding: 20px;
+        border-radius: 10px;
+        margin: 25px 0;
+        border: 1px solid rgba(30, 107, 138, 0.15);
+        box-shadow: 0 4px 12px rgba(30, 107, 138, 0.05);
+        text-align: center;
+    }
+    
+    .graph-canvas {
+        width: 100%;
+        height: 300px;
+        background: rgba(11, 61, 46, 0.03);
+        border: 2px dashed var(--accent-blue);
+        border-radius: 8px;
+        margin: 15px 0;
+        position: relative;
+        overflow: hidden;
+    }
+    
+    .graph-controls {
+        display: flex;
+        gap: 10px;
+        justify-content: center;
+        margin-top: 15px;
+        flex-wrap: wrap;
+    }
+    
+    .graph-btn {
+        padding: 8px 15px;
+        background: var(--accent-blue);
+        color: white;
+        border: none;
+        border-radius: 4px;
+        cursor: pointer;
+        transition: all 0.3s;
+    }
+    
+    .graph-btn:hover {
+        background: var(--accent-orange);
+        transform: translateY(-2px);
+    }
+    
+    .example-box {
+        background: var(--box-bg);
+        padding: 20px;
+        border-radius: 10px;
+        margin: 25px 0;
+        border-left: 4px solid var(--accent-orange);
+        border: 1px solid rgba(211, 84, 0, 0.15);
+        box-shadow: 0 4px 12px rgba(211, 84, 0, 0.05);
+        color: var(--text-dark);
+        position: relative;
+        overflow: hidden;
+    }
+    
+    .example-box::before {
+        content: '📌';
+        position: absolute;
+        top: 10px;
+        right: 10px;
+        font-size: 1.5rem;
+        opacity: 0.2;
+    }
+    
+    .step-by-step {
+        background: rgba(11, 61, 46, 0.05);
+        padding: 15px;
+        border-radius: 8px;
+        margin: 15px 0;
+        border-left: 3px solid var(--accent-blue);
+    }
+    
+    footer {
+        text-align: center;
+        padding: 40px;
+        margin-top: 60px;
+        color: var(--text-on-dark);
+        border-top: 1px solid rgba(255, 255, 255, 0.15);
+        font-size: 0.9rem;
+        background: rgba(11, 61, 46, 0.7);
+        border-radius: var(--border-radius);
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    }
+    
+    @media (max-width: 768px) {
+        .container {
+            padding: 15px;
+        }
+        
+        h1 {
+            font-size: 2.2rem;
+        }
+        
+        .input-group {
+            grid-template-columns: 1fr;
+        }
+        
+        .box {
+            padding: 20px;
+        }
+    }
+</style>
+</head>
+<body>
+<div class="container">
+    <header>
+        <h1>🚗 Movimento Retilíneo Uniforme (MRU)</h1>
+        <p class="subtitle">O movimento mais simples: em linha reta com velocidade constante</p>
+    </header>
+    
+    <section class="tutor-note">
+        <h3>👨‍🔬 Do Conceito à Prática</h3>
+        <p>Agora que você entende os conceitos básicos da cinemática, vamos aplicar esse conhecimento ao movimento mais simples possível: o <span class="emphasis-blue">Movimento Retilíneo Uniforme (MRU)</span>. Este é o alicerce sobre o qual construiremos todo o resto!</p>
+    </section>
+    
+    <section class="box">
+        <h2>1. Definição do MRU</h2>
+        
+        <div class="formula-box">
+            MRU = Movimento Retilíneo Uniforme
+        </div>
+        
+        <h3>Características do MRU:</h3>
+        <ul>
+            <li><span class="emphasis-blue">Retilíneo:</span> Trajetória em linha reta</li>
+            <li><span class="emphasis-blue">Uniforme:</span> Velocidade constante (não muda)</li>
+            <li><span class="emphasis-blue">Aceleração nula:</span> a = 0 m/s² (velocidade não varia)</li>
+            <li><span class="emphasis-blue">Movimento previsível:</span> Podemos calcular exatamente onde estará em qualquer instante</li>
+        </ul>
+        
+        <div class="example-box">
+            <h3>📌 Exemplos de MRU no Cotidiano</h3>
+            <p><strong>1. Carro em rodovia reta com cruise control:</strong></p>
+            <p>• Trajetória: reta (rodovia reta)</p>
+            <p>• Velocidade: constante (cruise control mantém 100 km/h)</p>
+            <p>• Aceleração: zero (velocidade não muda)</p>
+            
+            <p><strong>2. Esteira rolante no aeroporto:</strong></p>
+            <p>• Trajetória: reta (esteira é reta)</p>
+            <p>• Velocidade: constante (esteira mantém velocidade fixa)</p>
+            <p>• Aceleração: zero (para quem está na esteira)</p>
+            
+            <p><strong>3. Trem em trecho reto entre estações:</strong></p>
+            <p>• Trajetória: reta (trilhos retos)</p>
+            <p>• Velocidade: constante (após acelerar, mantém velocidade)</p>
+            <p>• Aceleração: zero (velocidade constante)</p>
+        </div>
+    </section>
+    
+    <section class="box">
+        <h2>2. A Equação Fundamental do MRU</h2>
+        
+        <div class="formula-box">
+            S = S₀ + v · t
+        </div>
+        
+        <h3>O que cada símbolo significa:</h3>
+        <ul>
+            <li><span class="emphasis-blue">S:</span> Posição final (m)</li>
+            <li><span class="emphasis-blue">S₀:</span> Posição inicial (m) - onde o movimento começou</li>
+            <li><span class="emphasis-blue">v:</span> Velocidade (m/s) - deve ser constante</li>
+            <li><span class="emphasis-blue">t:</span> Tempo (s) - duração do movimento</li>
+        </ul>
+        
+        <div class="mru-calculator">
+            <h3>🧮 Calculadora de MRU</h3>
+            <p>Use esta ferramenta para resolver problemas de MRU:</p>
+            
+            <div class="input-group">
+                <div class="input-field">
+                    <label for="initialPosition">Posição Inicial (S₀) em metros:</label>
+                    <input type="number" id="initialPosition" value="0" step="1">
+                </div>
+                <div class="input-field">
+                    <label for="velocity">Velocidade (v) em m/s:</label>
+                    <input type="number" id="velocity" value="10" step="0.1">
+                </div>
+                <div class="input-field">
+                    <label for="time">Tempo (t) em segundos:</label>
+                    <input type="number" id="time" value="5" step="0.1">
+                </div>
+            </div>
+            
+            <button class="calculate-btn" onclick="calculateMRU()">Calcular Posição Final</button>
+            
+            <div id="mruResult" class="result-box">
+                Resultado aparecerá aqui
+            </div>
+        </div>
+        
+        <div class="step-by-step">
+            <h3>🔍 Passo a Passo: Como usar a fórmula</h3>
+            <p><strong>Problema:</strong> Um carro parte do km 10 de uma rodovia (S₀ = 10 km) a 80 km/h (v = 80 km/h). Onde estará após 0,5 horas (t = 0,5 h)?</p>
+            
+            <p><strong>Passo 1:</strong> Identifique os valores conhecidos</p>
+            <p>S₀ = 10 km, v = 80 km/h, t = 0,5 h</p>
+            
+            <p><strong>Passo 2:</strong> Aplique a fórmula S = S₀ + v·t</p>
+            <p>S = 10 + 80 × 0,5</p>
+            
+            <p><strong>Passo 3:</strong> Calcule</p>
+            <p>S = 10 + 40 = 50 km</p>
+            
+            <p><strong>Resposta:</strong> O carro estará no km 50 da rodovia.</p>
+        </div>
+    </section>
+    
+    <section class="box">
+        <h2>3. Gráficos do MRU</h2>
+        
+        <div class="graph-container">
+            <h3>📈 Gráfico Posição × Tempo (S × t)</h3>
+            <div class="graph-canvas" id="positionGraph">
+                <!-- Gráfico será desenhado aqui -->
+                <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); color: var(--accent-blue);">
+                    Clique em "Gerar Gráfico" para visualizar
+                </div>
+            </div>
+            <div class="graph-controls">
+                <button class="graph-btn" onclick="generatePositionGraph()">Gerar Gráfico</button>
+                <button class="graph-btn" onclick="clearGraph('positionGraph')">Limpar</button>
+            </div>
+            <p><span class="emphasis-blue">Característica:</span> Uma RETA INCLINADA</p>
+            <p><span class="emphasis-orange">Inclinação da reta = Velocidade (v)</span></p>
+            <p>• Inclinação positiva: movimento progressivo (v > 0)</p>
+            <p>• Inclinação negativa: movimento retrógrado (v < 0)</p>
+            <p>• Inclinação zero: objeto parado (v = 0)</p>
+        </div>
+        
+        <div class="graph-container">
+            <h3>📊 Gráfico Velocidade × Tempo (v × t)</h3>
+            <div class="graph-canvas" id="velocityGraph">
+                <!-- Gráfico será desenhado aqui -->
+                <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); color: var(--accent-blue);">
+                    Clique em "Gerar Gráfico" para visualizar
+                </div>
+            </div>
+            <div class="graph-controls">
+                <button class="graph-btn" onclick="generateVelocityGraph()">Gerar Gráfico</button>
+                <button class="graph-btn" onclick="clearGraph('velocityGraph')">Limpar</button>
+            </div>
+            <p><span class="emphasis-blue">Característica:</span> Uma RETA HORIZONTAL</p>
+            <p><span class="emphasis-orange">Área sob a reta = Deslocamento (ΔS)</span></p>
+            <p>• Área positiva: deslocamento positivo</p>
+            <p>• Área negativa: deslocamento negativo</p>
+            <p>• Altura da reta = valor da velocidade constante</p>
+        </div>
+    </section>
+    
+    <section class="box">
+        <h2>4. Exercícios Resolvidos</h2>
+        
+        <div class="example-box">
+            <h3>📌 Exercício 1: Encontro de Dois Móveis</h3>
+            <p><strong>Problema:</strong> Dois carros estão na mesma rodovia. Carro A está no km 0 e vai para o km 100 a 60 km/h. Carro B está no km 100 e vai para o km 0 a 40 km/h. Em que ponto da rodovia eles se encontram?</p>
+            
+            <p><strong>Solução:</strong></p>
+            <p><span class="emphasis-blue">Passo 1:</span> Defina as equações para cada carro</p>
+            <p>Carro A: Sₐ = 0 + 60·t</p>
+            <p>Carro B: Sᵦ = 100 - 40·t (velocidade negativa pois vai em sentido contrário)</p>
+            
+            <p><span class="emphasis-blue">Passo 2:</span> No encontro, Sₐ = Sᵦ</p>
+            <p>60·t = 100 - 40·t</p>
+            
+            <p><span class="emphasis-blue">Passo 3:</span> Resolva para t</p>
+            <p>60t + 40t = 100 → 100t = 100 → t = 1 hora</p>
+            
+            <p><span class="emphasis-blue">Passo 4:</span> Calcule a posição do encontro</p>
+            <p>S = 0 + 60·1 = 60 km</p>
+            
+            <p><strong>Resposta:</strong> Os carros se encontram no km 60, após 1 hora.</p>
+        </div>
+        
+        <div class="example-box">
+            <h3>📌 Exercício 2: Tempo de Viagem</h3>
+            <p><strong>Problema:</strong> Uma cidade A está a 240 km de uma cidade B. Se um carro viaja de A para B a 80 km/h, quanto tempo levará a viagem?</p>
+            
+            <p><strong>Solução:</strong></p>
+            <p><span class="emphasis-blue">Passo 1:</span> Use a fórmula S = S₀ + v·t</p>
+            <p>240 = 0 + 80·t</p>
+            
+            <p><span class="emphasis-blue">Passo 2:</span> Isole t</p>
+            <p>t = 240 / 80 = 3 horas</p>
+            
+            <p><strong>Resposta:</strong> A viagem levará 3 horas.</p>
+            
+            <p><span class="emphasis-orange">Verificação:</span> Em 3 horas a 80 km/h, o carro percorre 3 × 80 = 240 km ✓</p>
+        </div>
+    </section>
+    
+    <section class="box">
+        <h2>5. Aplicações Práticas do MRU</h2>
+        
+        <div class="example-box">
+            <h3>🚀 Aplicação 1: Navegação Aérea</h3>
+            <p>Um avião voa de São Paulo a Brasília (≈ 1000 km) a 500 km/h.</p>
+            <p><strong>Pergunta:</strong> Quanto tempo dura o voo?</p>
+            <p><strong>Cálculo:</strong> t = distância / velocidade = 1000 / 500 = 2 horas</p>
+            <p><strong>Aplicação real:</strong> Companhias aéreas usam este cálculo para horários de voo.</p>
+        </div>
+        
+        <div class="example-box">
+            <h3>🚂 Aplicação 2: Logística de Transporte</h3>
+            <p>Um caminhão parte de um centro de distribuição (km 0) às 8h e deve chegar a um cliente a 300 km às 12h.</p>
+            <p><strong>Pergunta:</strong> Qual velocidade média deve manter?</p>
+            <p><strong>Cálculo:</strong> Tempo disponível = 4 horas (8h às 12h)</p>
+            <p>v = ΔS / Δt = 300 / 4 = 75 km/h</p>
+            <p><strong>Aplicação real:</strong> Empresas de logística planejam rotas com base nesses cálculos.</p>
+        </div>
+        
+        <div class="example-box">
+            <h3>🏃 Aplicação 3: Esportes</h3>
+            <p>Um maratonista mantém ritmo constante de 5 m/s.</p>
+            <p><strong>Pergunta:</strong> Quanto tempo levará para completar 42 km (maratona)?</p>
+            <p><strong>Cálculo:</strong> 42 km = 42.000 m</p>
+            <p>t = distância / velocidade = 42.000 / 5 = 8.400 segundos</p>
+            <p>8.400 s ÷ 3.600 = 2,33 horas ≈ 2 horas e 20 minutos</p>
+            <p><strong>Aplicação real:</strong> Atletas planejam ritmo de corrida com base nesses cálculos.</p>
+        </div>
+    </section>
+    
+    <section class="box">
+        <h2>6. Desafios de MRU</h2>
+        
+        <div class="mru-calculator">
+            <h3>🧠 Desafio Interativo</h3>
+            
+            <div id="challenge1" style="margin-bottom: 20px;">
+                <p><strong>Desafio 1:</strong> Dois trens estão na mesma linha férrea, separados por 200 km. O trem A vai a 60 km/h em direção ao trem B, que vai a 40 km/h em direção ao trem A. Quanto tempo até a colisão?</p>
+                <div class="input-group">
+                    <div class="input-field">
+                        <label for="ch1Distance">Distância (km):</label>
+                        <input type="number" id="ch1Distance" value="200">
+                    </div>
+                    <div class="input-field">
+                        <label for="ch1Va">Velocidade A (km/h):</label>
+                        <input type="number" id="ch1Va" value="60">
+                    </div>
+                    <div class="input-field">
+                        <label for="ch1Vb">Velocidade B (km/h):</label>
+                        <input type="number" id="ch1Vb" value="40">
+                    </div>
+                </div>
+                <button class="calculate-btn" onclick="solveChallenge1()">Resolver Desafio 1</button>
+                <div id="challenge1Result" class="result-box" style="margin-top: 10px;"></div>
+            </div>
+            
+            <div id="challenge2">
+                <p><strong>Desafio 2:</strong> Um carro está 100 km atrás de um caminhão. O carro viaja a 100 km/h e o caminhão a 80 km/h. Quanto tempo leva para o carro alcançar o caminhão?</p>
+                <div class="input-group">
+                    <div class="input-field">
+                        <label for="ch2Distance">Distância inicial (km):</label>
+                        <input type="number" id="ch2Distance" value="100">
+                    </div>
+                    <div class="input-field">
+                        <label for="ch2Vcarro">Velocidade carro (km/h):</label>
+                        <input type="number" id="ch2Vcarro" value="100">
+                    </div>
+                    <div class="input-field">
+                        <label for="ch2Vcaminhao">Velocidade caminhão (km/h):</label>
+                        <input type="number" id="ch2Vcaminhao" value="80">
+                    </div>
+                </div>
+                <button class="calculate-btn" onclick="solveChallenge2()">Resolver Desafio 2</button>
+                <div id="challenge2Result" class="result-box" style="margin-top: 10px;"></div>
+            </div>
+        </div>
+    </section>
+    
+    <section class="tutor-note">
+        <h3>👨‍🔬 Conclusão do Seu Tutor</h3>
+        <p>Excelente! Você dominou o Movimento Retilíneo Uniforme - o primeiro e mais fundamental tipo de movimento. O MRU é importante porque:</p>
+        <ol>
+            <li><span class="emphasis-blue">É o movimento mais simples:</span> Velocidade constante em linha reta</li>
+            <li><span class="emphasis-blue">É previsível:</span> Podemos calcular exatamente onde estará em qualquer momento</li>
+            <li><span class="emphasis-blue">É a base:</span> Movimentos mais complexos são combinações ou variações do MRU</li>
+        </ol>
+        <p><span class="emphasis-blue">Próximo passo:</span> Agora vamos complicar um pouco - no Movimento Retilíneo Uniformemente Variado (MRUV), a velocidade não é mais constante! 🚀</p>
+    </section>
+    
+    <footer>
+        <p>© 2026 Movimento Retilíneo Uniforme (MRU) - Guia Completo</p>
+        <p>Conteúdo educacional para fins de aprendizado em física e ciências</p>
+        <p style="margin-top: 15px; font-size: 0.8rem; color: #a0c0a0;">Parte do Portal Educacional de Física – IEMA | Anterior: Introdução à Cinemática | Próximo: Movimento Retilíneo Uniformemente Variado (MRUV)</p>
+    </footer>
+</div>
+
+<script>
+// Calculadora de MRU
+function calculateMRU() {
+    const s0 = parseFloat(document.getElementById('initialPosition').value);
+    const v = parseFloat(document.getElementById('velocity').value);
+    const t = parseFloat(document.getElementById('time').value);
+    
+    if (isNaN(s0) || isNaN(v) || isNaN(t)) {
+        document.getElementById('mruResult').innerHTML = 
+            '<span style="color: var(--accent-orange);">Por favor, preencha todos os campos com valores numéricos</span>';
+        return;
+    }
+    
+    const s = s0 + v * t;
+    
+    document.getElementById('mruResult').innerHTML = `
+        <p>Fórmula: S = S₀ + v·t</p>
+        <p>S = ${s0} + ${v} × ${t}</p>
+        <p>S = <strong>${s.toFixed(2)} metros</strong></p>
+        <p style="margin-top: 10px; font-size: 1rem;">Interpretação: Após ${t} segundos a ${v} m/s, partindo da posição ${s0} m, o objeto estará em ${s.toFixed(2)} m</p>
+    `;
+}
+
+// Funções para gráficos
+function generatePositionGraph() {
+    const canvas = document.getElementById('positionGraph');
+    canvas.innerHTML = '';
+    
+    // Simulação simples de gráfico
+    const graphHTML = `
+        <div style="position: absolute; bottom: 20px; left: 40px; width: 80%; height: 80%; border-left: 2px solid var(--accent-blue); border-bottom: 2px solid var(--accent-blue);">
+            <!-- Eixos -->
+            <div style="position: absolute; top: 0; left: 0; width: 100%; height: 100%;">
+                <!-- Linha do gráfico -->
+                <div style="position: absolute; bottom: 0; left: 0; width: 100%; height: 70%; border-bottom: 3px solid var(--accent-orange); transform-origin: bottom left; transform: rotate(30deg);"></div>
+                
+                <!-- Pontos -->
+                <div style="position: absolute; bottom: 0; left: 0; width: 10px; height: 10px; background: var(--accent-green); border-radius: 50%; transform: translate(-5px, 5px);"></div>
+                <div style="position: absolute; bottom: 70%; left: 100%; width: 10px; height: 10px; background: var(--accent-green); border-radius: 50%; transform: translate(-5px, 5px);"></div>
+                
+                <!-- Rótulos -->
+                <div style="position: absolute; bottom: -25px; left: 0; transform: translateX(-50%);">0</div>
+                <div style="position: absolute; bottom: -25px; left: 100%; transform: translateX(-50%);">t</div>
+                <div style="position: absolute; bottom: 70%; right: -40px; transform: translateY(50%);">S</div>
+                <div style="position: absolute; top: -25px; left: 0;">S₀</div>
+            </div>
+        </div>
+        <div style="position: absolute; top: 10px; left: 10px; font-weight: bold; color: var(--accent-blue);">S × t</div>
+        <div style="position: absolute; bottom: 10px; right: 10px; color: var(--accent-orange);">Inclinação = v</div>
+    `;
+    
+    canvas.innerHTML = graphHTML;
+}
+
+function generateVelocityGraph() {
+    const canvas = document.getElementById('velocityGraph');
+    canvas.innerHTML = '';
+    
+    // Simulação simples de gráfico
+    const graphHTML = `
+        <div style="position: absolute; bottom: 20px; left: 40px; width: 80%; height: 80%; border-left: 2px solid var(--accent-blue); border-bottom: 2px solid var(--accent-blue);">
+            <div style="position: absolute; top: 0; left: 0; width: 100%; height: 100%;">
+                <!-- Linha horizontal da velocidade -->
+                <div style="position: absolute; bottom: 40%; left: 0; width: 100%; height: 3px; background: var(--accent-orange);"></div>
+                
+                <!-- Área sob a curva -->
+                <div style="position: absolute; bottom: 0; left: 0; width: 100%; height: 40%; background: rgba(30, 107, 138, 0.2);"></div>
+                
+                <!-- Rótulos -->
+                <div style="position: absolute; bottom: -25px; left: 0; transform: translateX(-50%);">0</div>
+                <div style="position: absolute; bottom: -25px; left: 100%; transform: translateX(-50%);">t</div>
+                <div style="position: absolute; bottom: 40%; right: -40px; transform: translateY(50%);">v</div>
+                <div style="position: absolute; bottom: 40%; left: -30px; transform: translateY(50%);">v = constante</div>
+            </div>
+        </div>
+        <div style="position: absolute; top: 10px; left: 10px; font-weight: bold; color: var(--accent-blue);">v × t</div>
+        <div style="position: absolute; bottom: 10px; right: 10px; color: var(--accent-orange);">Área = ΔS</div>
+    `;
+    
+    canvas.innerHTML = graphHTML;
+}
+
+function clearGraph(graphId) {
+    document.getElementById(graphId).innerHTML = `
+        <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); color: var(--accent-blue);">
+            Clique em "Gerar Gráfico" para visualizar
+        </div>
+    `;
+}
+
+// Resolução dos desafios
+function solveChallenge1() {
+    const distance = parseFloat(document.getElementById('ch1Distance').value);
+    const va = parseFloat(document.getElementById('ch1Va').value);
+    const vb = parseFloat(document.getElementById('ch1Vb').value);
+    
+    if (isNaN(distance) || isNaN(va) || isNaN(vb)) {
+        document.getElementById('challenge1Result').innerHTML = 
+            '<span style="color: var(--accent-orange);">Preencha todos os campos com números</span>';
+        return;
+    }
+    
+    // Velocidade relativa de aproximação
+    const vRelativa = va + vb;
+    const tempo = distance / vRelativa;
+    
+    document.getElementById('challenge1Result').innerHTML = `
+        <p><strong>Solução:</strong></p>
+        <p>Velocidade relativa = ${va} + ${vb} = ${vRelativa} km/h</p>
+        <p>Tempo = Distância / Velocidade relativa = ${distance} / ${vRelativa}</p>
+        <p>Tempo = <strong>${tempo.toFixed(2)} horas</strong> (${(tempo*60).toFixed(0)} minutos)</p>
+    `;
+}
+
+function solveChallenge2() {
+    const distance = parseFloat(document.getElementById('ch2Distance').value);
+    const vCarro = parseFloat(document.getElementById('ch2Vcarro').value);
+    const vCaminhao = parseFloat(document.getElementById('ch2Vcaminhao').value);
+    
+    if (isNaN(distance) || isNaN(vCarro) || isNaN(vCaminhao)) {
+        document.getElementById('challenge2Result').innerHTML = 
+            '<span style="color: var(--accent-orange);">Preencha todos os campos com números</span>';
+        return;
+    }
+    
+    // Diferença de velocidade
+    const vDiferenca = vCarro - vCaminhao;
+    
+    if (vDiferenca <= 0) {
+        document.getElementById('challenge2Result').innerHTML = 
+            '<span style="color: var(--accent-orange);">O carro não alcança o caminhão se não for mais rápido!</span>';
+        return;
+    }
+    
+    const tempo = distance / vDiferenca;
+    
+    document.getElementById('challenge2Result').innerHTML = `
+        <p><strong>Solução:</strong></p>
+        <p>O carro se aproxima a ${vCarro} - ${vCaminhao} = ${vDiferenca} km/h</p>
+        <p>Tempo = Distância / Velocidade de aproximação = ${distance} / ${vDiferenca}</p>
+        <p>Tempo = <strong>${tempo.toFixed(2)} horas</strong> (${(tempo*60).toFixed(0)} minutos)</p>
+    `;
+}
+
+// Inicialização
+document.addEventListener('DOMContentLoaded', function() {
+    // Calcula MRU automaticamente quando os campos mudam
+    document.getElementById('initialPosition').addEventListener('input', calculateMRU);
+    document.getElementById('velocity').addEventListener('input', calculateMRU);
+    document.getElementById('time').addEventListener('input', calculateMRU);
+    
+    // Calcula inicial
+    calculateMRU();
+    
+    // Adiciona efeito de clique nas caixas
+    const boxes = document.querySelectorAll('.box');
+    boxes.forEach(box => {
+        box.addEventListener('click', function() {
+            this.style.transform = 'translateY(-5px)';
+            setTimeout(() => {
+                this.style.transform = '';
+            }, 150);
+        });
+    });
+});
+</script>
+</body>
+</html>

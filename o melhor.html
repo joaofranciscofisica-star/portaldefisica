@@ -1,0 +1,1946 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Portal de Física – Prof. João P. Lopes</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0b3d2e">
+
+<link href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@400;700&family=Roboto+Mono:wght@300;400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Segoe UI, Arial, sans-serif;
+}
+
+:root {
+    --verde-escuro: #0b3d2e;
+    --verde-medio: #1f7a4d;
+    --verde-destaque: #89F336;
+    --vermelho-detalhe: #c62828;
+    --texto: #eaffea;
+    --bg: #081c15;
+    --card: #0f2f23;
+}
+
+/* TEMA ORIGINAL (padrão) - não precisa de classe */
+
+/* TEMA CLARO */
+body.tema-claro {
+    --verde-escuro: #1f7a4d;
+    --verde-medio: #2ecc71;
+    --verde-destaque: #0b3d2e;
+    --vermelho-detalhe: #e74c3c;
+    --texto: #081c15;
+    --bg: #f0f7f4;
+    --card: #ffffff;
+}
+
+/* TEMA CLARO + ALTO CONTRASTE */
+body.tema-claro.alto-contraste {
+    --verde-escuro: #000000;
+    --verde-medio: #333333;
+    --verde-destaque: #000000;
+    --vermelho-detalhe: #ff0000;
+    --texto: #000000;
+    --bg: #ffffff;
+    --card: #ffffff;
+}
+
+body.tema-claro.alto-contraste * {
+    border-color: #000000 !important;
+    border-width: 2px !important;
+}
+
+body.tema-claro.alto-contraste .card {
+    border: 3px solid #000000;
+}
+
+body.tema-claro.alto-contraste header {
+    border-bottom: 4px solid #000000;
+}
+
+body.tema-claro.alto-contraste footer {
+    border-top: 4px solid #000000;
+}
+
+header, nav h3, .card h3 {
+    font-family: 'Ubuntu', sans-serif;
+}
+
+body {
+    background: var(--bg);
+    color: var(--texto);
+    transition: background 0.5s, color 0.5s;
+}
+
+/* HEADER - Design profissional */
+header {
+    background: var(--verde-escuro);
+    padding: 30px 8%;
+    border-bottom: 4px solid var(--vermelho-detalhe);
+    text-align: center;
+    position: relative;
+}
+
+header h1 {
+    font-size: 38px;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 8px;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+}
+
+header h2 {
+    font-size: 20px;
+    font-weight: 400;
+    color: #eaffea;
+    margin-bottom: 15px;
+}
+
+/* Linha divisória */
+.divider {
+    height: 2px;
+    background: #89F336;
+    width: 80%;
+    margin: 0 auto;
+    border: none;
+}
+
+/* Botão de tema - único */
+.tema-btn {
+    position: absolute;
+    top: 20px;
+    right: 8%;
+    background: rgba(255, 255, 255, 0.15);
+    border: none;
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    cursor: pointer;
+    color: #fff;
+    font-size: 22px;
+    transition: all 0.3s;
+    backdrop-filter: blur(5px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+
+.tema-btn:hover {
+    background: rgba(255, 255, 255, 0.25);
+    transform: rotate(15deg) scale(1.1);
+}
+
+/* NAV - Menu principal */
+nav {
+    background: #072018;
+    padding: 18px 8%;
+    border-bottom: 1px solid rgba(137, 243, 54, .3);
+}
+
+.menu {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+.menu button {
+    background: none;
+    border: none;
+    font-weight: 600;
+    cursor: pointer;
+    color: var(--texto);
+    transition: .3s;
+    padding: 12px 24px;
+    font-size: 17px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.menu button.active {
+    color: var(--verde-destaque);
+    background: rgba(137, 243, 54, 0.1);
+    position: relative;
+}
+
+.menu button.active::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60%;
+    height: 3px;
+    background: var(--vermelho-detalhe);
+    border-radius: 2px;
+}
+
+.menu button:hover {
+    color: #fff;
+    background: rgba(137, 243, 54, 0.1);
+}
+
+.menu button i {
+    font-size: 16px;
+}
+
+/* MAIN */
+main {
+    padding: 40px 8%;
+}
+
+.tab {
+    display: none;
+    animation: fadeIn 0.5s ease;
+}
+
+.tab.active {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* CARDS - ESTILO PADRÃO (para Home) */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    margin-top: 20px;
+}
+
+.card {
+    background: linear-gradient(135deg, var(--card), #1a3d2e);
+    padding: 30px;
+    border-radius: 16px;
+    border-left: 5px solid var(--vermelho-detalhe);
+    transition: .3s;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 25px rgba(198, 40, 40, .25);
+}
+
+.card h3 {
+    color: var(--verde-destaque);
+    font-size: 22px;
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding-right: 50px;
+}
+
+.card p {
+    margin-bottom: 15px;
+    line-height: 1.6;
+    flex-grow: 1;
+    font-size: 16px;
+}
+
+.card ul {
+    margin: 15px 0 20px 20px;
+    flex-grow: 1;
+}
+
+.card li {
+    margin-bottom: 10px;
+    padding: 5px 0;
+    border-left: 2px solid rgba(137, 243, 54, 0.5);
+    padding-left: 15px;
+    font-size: 16px;
+}
+
+.card a {
+    color: #ffffff;
+    text-decoration: none;
+    transition: .2s;
+    display: block;
+    font-size: 16px;
+}
+
+.card a:hover {
+    color: var(--vermelho-detalhe);
+    padding-left: 5px;
+}
+
+.card button {
+    margin-top: 15px;
+    background: linear-gradient(135deg, var(--verde-medio), var(--verde-escuro));
+    color: #fff;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: .3s;
+    font-weight: 600;
+    font-size: 16px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    align-self: flex-start;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.card button:hover {
+    background: var(--vermelho-detalhe);
+    transform: translateY(-3px);
+    box-shadow: 0 6px 15px rgba(198, 40, 40, 0.3);
+}
+
+/* ===== CARDS OTIMIZADOS PARA APROVEITAMENTO DE ESPAÇO ===== */
+#conteudos .grid,
+#videos .grid,
+#podcasts .grid,
+#jogos .grid,
+#simulacoes .grid,
+#slides .grid,
+#mapas-mentais .grid {
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 25px;
+}
+
+#conteudos .card,
+#videos .card,
+#podcasts .card,
+#jogos .card,
+#simulacoes .card,
+#slides .card,
+#mapas-mentais .card {
+    padding: 25px;
+    border-radius: 14px;
+    border-left-width: 4px;
+    transform: scale(0.8);
+    transform-origin: center;
+}
+
+/* Aumenta um pouco a fonte em relação ao anterior para melhor legibilidade */
+#conteudos .card p,
+#videos .card p,
+#podcasts .card p,
+#jogos .card p,
+#simulacoes .card p,
+#slides .card p,
+#mapas-mentais .card p,
+#conteudos .card li,
+#videos .card li,
+#podcasts .card li,
+#jogos .card li,
+#simulacoes .card li,
+#slides .card li,
+#mapas-mentais .card li {
+    font-size: 15px;
+}
+
+/* Ajusta o título para ficar proporcional */
+#conteudos .card h3,
+#videos .card h3,
+#podcasts .card h3,
+#jogos .card h3,
+#simulacoes .card h3,
+#slides .card h3,
+#mapas-mentais .card h3 {
+    font-size: 19px;
+    margin-bottom: 12px;
+    padding-right: 40px;
+}
+
+/* Ajusta botões nos cards otimizados */
+#conteudos .card button,
+#videos .card button,
+#podcasts .card button,
+#jogos .card button,
+#simulacoes .card button,
+#slides .card button,
+#mapas-mentais .card button {
+    padding: 10px 20px;
+    font-size: 15px;
+    border-radius: 18px;
+}
+
+/* ===== SOLUÇÃO PROFISSIONAL PARA ÍCONES DECORATIVOS ===== */
+.video-card,
+.podcast-card,
+.slide-card,
+.mapa-card {
+    position: relative;
+}
+
+.video-card h3,
+.podcast-card h3,
+.slide-card h3,
+.mapa-card h3 {
+    position: relative;
+    padding-right: 35px;
+}
+
+/* Ícone de vídeo */
+.video-card h3::after {
+    content: '▶';
+    position: absolute;
+    top: 0;
+    right: -5px;
+    background: rgba(198, 40, 40, 0.9);
+    color: white;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    z-index: 2;
+}
+
+/* Ícone de podcast */
+.podcast-card h3::after {
+    content: '🎙️';
+    position: absolute;
+    top: 0;
+    right: -8px;
+    font-size: 18px;
+    width: 30px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2;
+}
+
+/* Ícone de slides */
+.slide-card h3::after {
+    content: '📊';
+    position: absolute;
+    top: 0;
+    right: -8px;
+    font-size: 18px;
+    width: 30px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2;
+}
+
+/* Ícone de mapa mental */
+.mapa-card h3::after {
+    content: '🧠';
+    position: absolute;
+    top: 0;
+    right: -8px;
+    font-size: 18px;
+    width: 30px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2;
+}
+
+/* Cards otimizados - ícones ainda mais próximos */
+#conteudos .video-card h3::after,
+#videos .video-card h3::after,
+#podcasts .video-card h3::after,
+#jogos .video-card h3::after,
+#simulacoes .video-card h3::after,
+#slides .video-card h3::after,
+#mapas-mentais .video-card h3::after {
+    right: -3px;
+    width: 26px;
+    height: 26px;
+    font-size: 12px;
+}
+
+#conteudos .podcast-card h3::after,
+#videos .podcast-card h3::after,
+#podcasts .podcast-card h3::after,
+#jogos .podcast-card h3::after,
+#simulacoes .podcast-card h3::after,
+#slides .podcast-card h3::after,
+#mapas-mentais .podcast-card h3::after {
+    right: -5px;
+    width: 26px;
+    height: 26px;
+    font-size: 16px;
+}
+
+#conteudos .slide-card h3::after,
+#videos .slide-card h3::after,
+#podcasts .slide-card h3::after,
+#jogos .slide-card h3::after,
+#simulacoes .slide-card h3::after,
+#slides .slide-card h3::after,
+#mapas-mentais .slide-card h3::after {
+    right: -5px;
+    width: 26px;
+    height: 26px;
+    font-size: 16px;
+}
+
+#conteudos .mapa-card h3::after,
+#videos .mapa-card h3::after,
+#podcasts .mapa-card h3::after,
+#jogos .mapa-card h3::after,
+#simulacoes .mapa-card h3::after,
+#slides .mapa-card h3::after,
+#mapas-mentais .mapa-card h3::after {
+    right: -5px;
+    width: 26px;
+    height: 26px;
+    font-size: 16px;
+}
+
+/* Ícone vermelho do YouTube */
+.youtube-card h3::after {
+    content: '▶';
+    position: absolute;
+    top: 0;
+    right: -5px;
+    background: #FF0000; /* Vermelho do YouTube */
+    color: white;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    z-index: 2;
+}
+
+/* Cards otimizados - ícones do YouTube ainda mais próximos */
+#videos .youtube-card h3::after {
+    right: -3px;
+    width: 26px;
+    height: 26px;
+    font-size: 12px;
+}
+
+/* Card da Home especial - NÃO é otimizado */
+#home .card {
+    max-width: 800px;
+    margin: 0 auto;
+    text-align: center;
+    padding: 40px;
+}
+
+#home .card h3 {
+    justify-content: center;
+    font-size: 28px;
+    padding-right: 0;
+}
+
+#home .card h3::after {
+    display: none;
+}
+
+#home .card p {
+    font-size: 20px;
+    line-height: 1.6;
+}
+
+/* VIEWER */
+#viewer {
+    display: none;
+    margin-top: 40px;
+    background: var(--card);
+    border-radius: 24px;
+    padding: 25px;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.3);
+    scroll-margin-top: 150px;
+}
+
+#viewer.active {
+    display: block;
+    animation: slideIn 0.5s ease;
+}
+
+@keyframes slideIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.viewer-controls {
+    margin-bottom: 15px;
+    display: flex;
+    gap: 15px;
+}
+
+.viewer-controls button {
+    background: linear-gradient(135deg, var(--verde-medio), var(--verde-escuro));
+    color: #fff;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 16px;
+    cursor: pointer;
+    transition: .3s;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.viewer-controls button:hover {
+    background: var(--vermelho-detalhe);
+    transform: translateY(-2px);
+}
+
+#viewer iframe {
+    width: 100%;
+    height: calc(100vh - 300px);
+    min-height: 400px;
+    border: none;
+    border-radius: 12px;
+    background: #000;
+    box-shadow: inset 0 0 15px rgba(0,0,0,0.5);
+}
+
+/* CALCULADORA FLUTUANTE */
+.calculator-toggle {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    background: var(--verde-medio);
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 60px;
+    height: 60px;
+    font-size: 24px;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+    transition: all 0.3s;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.calculator-toggle:hover {
+    background: var(--vermelho-detalhe);
+    transform: scale(1.1);
+    box-shadow: 0 6px 20px rgba(198, 40, 40, 0.4);
+}
+
+.calculator-toggle.active {
+    background: var(--vermelho-detalhe);
+    transform: rotate(45deg);
+}
+
+.calculator-modal {
+    display: none;
+    position: fixed;
+    bottom: 100px;
+    right: 30px;
+    width: 320px;
+    background: var(--card);
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+    z-index: 99;
+    border: 2px solid var(--verde-medio);
+}
+
+.calculator-modal.active {
+    display: block;
+    animation: slideUp 0.3s ease;
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.calculator-header {
+    background: var(--verde-medio);
+    color: white;
+    padding: 15px;
+    border-radius: 10px 10px 0 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.calculator-header h3 {
+    font-family: 'Ubuntu', sans-serif;
+    margin: 0;
+    font-size: 1.2rem;
+}
+
+.calculator-close {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 20px;
+    cursor: pointer;
+    padding: 0;
+    width: 30px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+}
+
+.calculator-close:hover {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.calculator-body {
+    padding: 20px;
+}
+
+.calc-display {
+    width: 100%;
+    padding: 15px;
+    font-size: 1.5rem;
+    font-family: 'Roboto Mono', monospace;
+    border: 2px solid var(--verde-medio);
+    border-radius: 8px;
+    background: var(--bg);
+    color: var(--texto);
+    text-align: right;
+    margin-bottom: 15px;
+    box-sizing: border-box;
+}
+
+.calc-buttons {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+}
+
+.calc-btn {
+    padding: 15px;
+    font-size: 1.1rem;
+    border: none;
+    border-radius: 8px;
+    background: var(--verde-medio);
+    color: white;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: 'Roboto Mono', monospace;
+}
+
+.calc-btn:hover {
+    background: var(--vermelho-detalhe);
+    transform: translateY(-2px);
+}
+
+.calc-btn.operator {
+    background: var(--verde-escuro);
+}
+
+.calc-btn.equals {
+    background: var(--vermelho-detalhe);
+    grid-column: span 2;
+}
+
+/* FOOTER */
+footer {
+    margin-top: 50px;
+    background: #05100c;
+    text-align: center;
+    padding: 30px 16px;
+    border-top: 3px solid var(--vermelho-detalhe);
+    border-radius: 10px 10px 0 0;
+}
+
+footer p {
+    margin: 8px 0;
+    font-size: 16px;
+}
+
+footer p:first-child {
+    font-weight: bold;
+    color: var(--verde-destaque);
+    font-size: 18px;
+}
+
+footer p:last-child::before {
+    content: "⚛️⚛️⚛️";
+    margin-right: 8px;
+}
+
+/* ===== ESTILOS PARA A SEÇÃO SOBRE O AUTOR ===== */
+#sobre .card h4 {
+    color: var(--verde-destaque);
+    font-size: 20px;
+    margin-bottom: 15px;
+}
+
+#sobre .card ul li {
+    padding-left: 0;
+    border-left: none;
+    padding: 8px 0;
+}
+
+#sobre .card a {
+    text-decoration: none;
+}
+
+#sobre .card a:hover {
+    background: var(--vermelho-detalhe);
+    transform: translateY(-3px);
+    box-shadow: 0 6px 15px rgba(198, 40, 40, 0.3);
+    padding-left: 25px;
+    padding-right: 25px;
+}
+
+/* ===== SCROLL SUAVE PARA O VIEWER ===== */
+html {
+    scroll-behavior: smooth;
+}
+
+/* RESPONSIVIDADE */
+@media (max-width: 768px) {
+    header {
+        padding: 25px 5%;
+    }
+    
+    header h1 {
+        font-size: 30px;
+    }
+    
+    header h2 {
+        font-size: 18px;
+    }
+    
+    .tema-btn {
+        top: 15px;
+        right: 5%;
+        width: 45px;
+        height: 45px;
+        font-size: 20px;
+    }
+    
+    .menu {
+        gap: 15px;
+    }
+    
+    .menu button {
+        padding: 10px 18px;
+        font-size: 15px;
+    }
+    
+    main {
+        padding: 30px 5%;
+    }
+    
+    .grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+    
+    /* Grid otimizado responsivo */
+    #conteudos .grid,
+    #videos .grid,
+    #podcasts .grid,
+    #jogos .grid,
+    #simulacoes .grid,
+    #slides .grid,
+    #mapas-mentais .grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+    
+    /* Remove o scale em mobile para melhor aproveitamento */
+    #conteudos .card,
+    #videos .card,
+    #podcasts .card,
+    #jogos .card,
+    #simulacoes .card,
+    #slides .card,
+    #mapas-mentais .card {
+        transform: none;
+        padding: 22px;
+    }
+    
+    /* Ajusta ícones para mobile - mais próximos da borda */
+    .video-card h3::after {
+        right: -3px;
+        width: 26px;
+        height: 26px;
+        font-size: 11px;
+    }
+    
+    .podcast-card h3::after {
+        right: -5px;
+        width: 26px;
+        height: 26px;
+        font-size: 16px;
+    }
+    
+    .slide-card h3::after {
+        right: -5px;
+        width: 26px;
+        height: 26px;
+        font-size: 16px;
+    }
+    
+    .mapa-card h3::after {
+        right: -5px;
+        width: 26px;
+        height: 26px;
+        font-size: 16px;
+    }
+    
+    /* Ícone do YouTube em mobile */
+    .youtube-card h3::after {
+        right: -3px;
+        width: 26px;
+        height: 26px;
+        font-size: 11px;
+    }
+    
+    #home .card {
+        padding: 25px;
+    }
+    
+    #home .card h3 {
+        font-size: 24px;
+    }
+    
+    #home .card p {
+        font-size: 18px;
+    }
+    
+    /* Ajustes para a seção Sobre */
+    #sobre .card {
+        padding: 20px;
+    }
+    
+    #sobre .card h3 {
+        font-size: 24px;
+    }
+    
+    #sobre .card h4 {
+        font-size: 20px;
+    }
+    
+    #viewer iframe {
+        height: calc(100vh - 250px);
+        min-height: 300px;
+    }
+    
+    .calculator-modal {
+        width: 90%;
+        right: 5%;
+        bottom: 100px;
+    }
+    
+    .calculator-toggle {
+        bottom: 20px;
+        right: 20px;
+        width: 50px;
+        height: 50px;
+        font-size: 20px;
+    }
+    
+    #viewer {
+        scroll-margin-top: 100px;
+    }
+}
+
+@media (max-width: 480px) {
+    .menu {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .menu button {
+        width: 200px;
+        justify-content: center;
+    }
+    
+    .card {
+        padding: 20px;
+    }
+    
+    .card h3 {
+        font-size: 20px;
+    }
+    
+    /* Ajusta fontes dos cards otimizados em telas muito pequenas */
+    #conteudos .card p,
+    #videos .card p,
+    #podcasts .card p,
+    #jogos .card p,
+    #simulacoes .card p,
+    #slides .card p,
+    #mapas-mentais .card p,
+    #conteudos .card li,
+    #videos .card li,
+    #podcasts .card li,
+    #jogos .card li,
+    #simulacoes .card li,
+    #slides .card li,
+    #mapas-mentais .card li {
+        font-size: 14.5px;
+    }
+    
+    #conteudos .card h3,
+    #videos .card h3,
+    #podcasts .card h3,
+    #jogos .card h3,
+    #simulacoes .card h3,
+    #slides .card h3,
+    #mapas-mentais .card h3 {
+        font-size: 18px;
+        padding-right: 35px;
+    }
+    
+    /* Ícones menores e mais próximos da borda em telas muito pequenas */
+    .video-card h3::after {
+        right: -2px;
+        width: 22px;
+        height: 22px;
+        font-size: 9px;
+    }
+    
+    .podcast-card h3::after {
+        right: -4px;
+        width: 22px;
+        height: 22px;
+        font-size: 14px;
+    }
+    
+    .slide-card h3::after {
+        right: -4px;
+        width: 22px;
+        height: 22px;
+        font-size: 14px;
+    }
+    
+    .mapa-card h3::after {
+        right: -4px;
+        width: 22px;
+        height: 22px;
+        font-size: 14px;
+    }
+    
+    /* Ícone do YouTube em telas muito pequenas */
+    .youtube-card h3::after {
+        right: -2px;
+        width: 22px;
+        height: 22px;
+        font-size: 9px;
+    }
+    
+    /* Ajustes para a seção Sobre em telas muito pequenas */
+    #sobre .card h3 {
+        font-size: 22px;
+    }
+    
+    #sobre .card h4 {
+        font-size: 18px;
+    }
+    
+    #sobre .card .flex-container {
+        flex-direction: column;
+        gap: 20px;
+    }
+    
+    #sobre .card .flex-container > div {
+        min-width: 100%;
+    }
+    
+    .calculator-modal {
+        width: 95%;
+        right: 2.5%;
+    }
+    
+    #viewer {
+        scroll-margin-top: 80px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>Portal de Física</h1>
+    <h2>Prof. João P. Lopes</h2>
+    <div class="divider"></div>
+    
+    <button class="tema-btn" onclick="alternarTema()" title="Alternar tema">
+        <span id="tema-icon">🌙</span>
+    </button>
+</header>
+
+<nav>
+    <div class="menu">
+        <button class="active" onclick="abrirAba('home', this)">
+            <i class="fas fa-home"></i> Home
+        </button>
+        <button onclick="abrirAba('conteudos', this)">
+            <i class="fas fa-book"></i> Conteúdos
+        </button>
+        <button onclick="abrirAba('videos', this)">
+            <i class="fas fa-video"></i> Vídeos
+        </button>
+        <button onclick="abrirAba('podcasts', this)">
+            <i class="fas fa-podcast"></i> Podcasts
+        </button>
+        <button onclick="abrirAba('jogos', this)">
+            <i class="fas fa-gamepad"></i> Jogos
+        </button>
+        <button onclick="abrirAba('simulacoes', this)">
+            <i class="fas fa-chart-line"></i> Simulações
+        </button>
+        <button onclick="abrirAba('slides', this)">
+            <i class="fas fa-images"></i> Slides
+        </button>
+        <button onclick="abrirAba('mapas-mentais', this)">
+            <i class="fas fa-project-diagram"></i> Mapas Mentais
+        </button>
+        <button onclick="abrirAba('sobre', this)">
+            <i class="fas fa-user-circle"></i> Sobre o Autor
+        </button>
+    </div>
+</nav>
+
+<main>
+    <section id="home" class="tab active">
+        <div class="card">
+            <div style="width: 160px; height: 150px; border-radius: 50%; background: var(--verde-medio); display: flex; align-items: center; justify-content: center; margin: 0 auto; overflow: hidden; border: 4px solid var(--vermelho-detalhe);">
+                <img src="joao-lopes.jpg" alt="Prof. Me. João Lopes" style="width: 100%; height: 100%; object-fit: cover;">
+            </div>
+            <h3>📘 Dica do Dia</h3>
+            <p>Antes de usar fórmulas, entenda o fenômeno físico envolvido. A compreensão conceitual é o primeiro passo para resolver qualquer problema de física.</p>
+        </div>
+    </section>
+
+    <section id="conteudos" class="tab">
+        <div class="grid">
+            <div class="card">
+                <h3><i class="fas fa-ruler-combined"></i> Introdução</h3>
+                <ul>
+                    <li><a href="#" onclick="abrirViewer('./si-unidades-si.html')">Sistema Internacional de Unidades</a></li>
+                    <li><a href="#" onclick="abrirViewer('./Conversão-de-Unidades.html')">Conversão de Unidades</a></li>
+                    <li><a href="#" onclick="abrirViewer('./notacao-cientifica.html')">Notação Científica</a></li>
+                </ul>
+                <button onclick="abrirViewer('./si-unidades-si.html')">
+                    <i class="fas fa-external-link-alt"></i> Ver Conteúdo
+                </button>
+            </div>
+
+            <div class="card">
+                <h3><i class="fas fa-running"></i> Cinemática</h3>
+                <ul>
+                    <li><a href="#" onclick="abrirViewer('./cinematica-introducao.html')">Introdução à Cinemática</a></li>
+                    <li><a href="#" onclick="abrirViewer('./cinematica-mu.html')">Movimento Uniforme (MU)</a></li>
+                    <li><a href="#" onclick="abrirViewer('./cinematica-muv.html')">Movimento Uniformemente Variado (MUV)</a></li>
+                    <li><a href="#" onclick="abrirViewer('./cinematica-queda-livre.html')">Queda Livre</a></li>  
+                </ul>
+                <button onclick="abrirViewer('./notacao-cientifica-notacao.html')">
+                    <i class="fas fa-external-link-alt"></i> Ver Conteúdo
+                </button>
+            </div>
+
+            <div class="card">
+                <h3><i class="fas fa-calculator"></i>Leis de Newton</h3>
+                <ul>
+                    <li><a href="#" onclick="abrirViewer('./operacoes-notacao.html')">Exercícios de notação científica</a></li>
+                </ul>
+                <button onclick="abrirViewer('./cinematica-mu.html')">
+                    <i class="fas fa-external-link-alt"></i> Ver Conteúdo
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- SEÇÃO DE VÍDEOS COM YOUTUBE - FUNCIONANDO PERFEITAMENTE -->
+    <section id="videos" class="tab">
+        <div class="grid">
+            <div class="card youtube-card">
+                <h3><i class="fab fa-youtube"></i> Sistema Internacional de Unidades SI</h3>
+                <p>Entenda o Sistema Internacional de Unidades (SI) e os prefixos do SI de forma prática.</p>
+                <p style="font-size: 14px; color: #FF0000; margin: 10px 0;">
+                    <i class="fab fa-youtube"></i> YouTube
+                </p>
+                <button onclick="abrirYouTube('https://www.youtube.com/watch?v=1CKQe2A9ULI')">
+                    <i class="fas fa-play"></i> Assistir Agora
+                </button>
+            </div>
+            
+            <div class="card youtube-card">
+                <h3><i class="fab fa-youtube"></i> Leis de Newton - Explicação Completa</h3>
+                <p>As três leis de Newton explicadas de forma clara e com exemplos do dia a dia.</p>
+                <p style="font-size: 14px; color: #FF0000; margin: 10px 0;">
+                    <i class="fab fa-youtube"></i> YouTube
+                </p>
+                <button onclick="abrirYouTube('https://www.youtube.com/watch?v=YwQ9oxLtVn4')">
+                    <i class="fas fa-play"></i> Assistir Agora
+                </button>
+            </div>
+            
+            <div class="card youtube-card">
+                <h3><i class="fab fa-youtube"></i> Energia e Trabalho</h3>
+                <p>Conceitos de energia, trabalho e potência com aplicações práticas.</p>
+                <p style="font-size: 14px; color: #FF0000; margin: 10px 0;">
+                    <i class="fab fa-youtube"></i> YouTube
+                </p>
+                <button onclick="abrirYouTube('https://www.youtube.com/watch?v=d--_NfnGag4')">
+                    <i class="fas fa-play"></i> Assistir Agora
+                </button>
+            </div>
+            
+            <div class="card youtube-card">
+                <h3><i class="fab fa-youtube"></i> Movimento Uniforme</h3>
+                <p>Explicação detalhada sobre movimento uniforme com exemplos práticos.</p>
+                <p style="font-size: 14px; color: #FF0000; margin: 10px 0;">
+                    <i class="fab fa-youtube"></i> YouTube
+                </p>
+                <button onclick="abrirYouTube('https://www.youtube.com/watch?v=Cn4vA5HxLz0')">
+                    <i class="fas fa-play"></i> Assistir Agora
+                </button>
+            </div>
+            
+            <!-- MODELO PARA ADICIONAR MAIS VÍDEOS -->
+            <div class="card youtube-card">
+                <h3><i class="fab fa-youtube"></i> Termodinâmica Básica</h3>
+                <p>Introdução aos conceitos fundamentais da termodinâmica.</p>
+                <p style="font-size: 14px; color: #FF0000; margin: 10px 0;">
+                    <i class="fab fa-youtube"></i> YouTube
+                </p>
+                <button onclick="abrirYouTube('https://www.youtube.com/watch?v=GQHcO1hQJzE')">
+                    <i class="fas fa-play"></i> Assistir Agora
+                </button>
+            </div>
+            
+            <div class="card youtube-card">
+                <h3><i class="fab fa-youtube"></i> Eletromagnetismo</h3>
+                <p>Conceitos básicos de eletricidade e magnetismo explicados de forma simples.</p>
+                <p style="font-size: 14px; color: #FF0000; margin: 10px 0;">
+                    <i class="fab fa-youtube"></i> YouTube
+                </p>
+                <button onclick="abrirYouTube('https://www.youtube.com/watch?v=kkfQdQ9cb7w')">
+                    <i class="fas fa-play"></i> Assistir Agora
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <section id="podcasts" class="tab">
+        <div class="grid">
+            <div class="card podcast-card">
+                <h3><i class="fas fa-podcast"></i> Física no Cotidiano</h3>
+                <p>Como os princípios da física se aplicam no nosso dia a dia. Episódio 1: Movimento.</p>
+                <button onclick="abrirViewer('./podcasts/fisica-cotidiano.html')">
+                    <i class="fas fa-headphones"></i> Ouvir Podcast
+                </button>
+            </div>
+            
+            <div class="card podcast-card">
+                <h3><i class="fas fa-podcast"></i> Grandes Cientistas</h3>
+                <p>Histórias e contribuições de grandes físicos da história. Episódio: Isaac Newton.</p>
+                <button onclick="abrirViewer('./podcasts/grandes-cientistas.html')">
+                    <i class="fas fa-headphones"></i> Ouvir Podcast
+                </button>
+            </div>
+            
+            <div class="card podcast-card">
+                <h3><i class="fas fa-podcast"></i> Física Moderna</h3>
+                <p>Discussão sobre os avanços da física no século XX e XXI.</p>
+                <button onclick="abrirViewer('./podcasts/fisica-moderna.html')">
+                    <i class="fas fa-headphones"></i> Ouvir Podcast
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <section id="jogos" class="tab">
+        <div class="grid">
+            <div class="card">
+                <h3><i class="fas fa-brain"></i> Jogo da Memória</h3>
+                <p>Teste sua memória enquanto aprende conceitos de física.</p>
+                <button onclick="abrirViewer('./jogos/jogo-memoria.html')">
+                    <i class="fas fa-play-circle"></i> Abrir Jogo
+                </button>
+            </div>
+            
+            <div class="card">
+                <h3><i class="fas fa-rocket"></i> Notação Científica</h3>
+                <p>Aprenda notação científica de forma divertida e interativa.</p>
+                <button onclick="abrirViewer('./jogos/notacao-cientifica.html')">
+                    <i class="fas fa-play-circle"></i> Abrir Jogo
+                </button>
+            </div>
+            
+            <div class="card">
+                <h3><i class="fas fa-atom"></i> Quiz de Física</h3>
+                <p>Teste seus conhecimentos em física com perguntas de múltipla escolha.</p>
+                <button onclick="abrirViewer('./jogos/quiz-fisica.html')">
+                    <i class="fas fa-play-circle"></i> Abrir Jogo
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <section id="simulacoes" class="tab">
+        <div class="grid">
+            <div class="card">
+                <h3><i class="fas fa-chart-line"></i> Simulação MU</h3>
+                <p>Simulação interativa do Movimento Uniforme.</p>
+                <button onclick="abrirViewer('./simulacoes/simulacao-mu.html')">
+                    <i class="fas fa-play-circle"></i> Abrir Simulação
+                </button>
+            </div>
+            
+            <div class="card">
+                <h3><i class="fas fa-chart-area"></i> Simulação MUV</h3>
+                <p>Simulação do Movimento Uniformemente Variado.</p>
+                <button onclick="abrirViewer('./simulacoes/simulacao-muv.html')">
+                    <i class="fas fa-play-circle"></i> Abrir Simulação
+                </button>
+            </div>
+            
+            <div class="card">
+                <h3><i class="fas fa-balance-scale"></i> Leis de Newton</h3>
+                <p>Simulação interativa das Leis de Newton.</p>
+                <button onclick="abrirViewer('./simulacoes/leis-newton.html')">
+                    <i class="fas fa-play-circle"></i> Abrir Simulação
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <section id="slides" class="tab">
+        <div class="grid">
+            <div class="card slide-card">
+                <h3><i class="fas fa-images"></i> Cinemática - Slides</h3>
+                <p>Apresentação completa sobre cinemática: MU, MUV, gráficos e exercícios resolvidos.</p>
+                <button onclick="abrirViewer('./slides/cinematica.html')">
+                    <i class="fas fa-external-link-alt"></i> Ver Slides
+                </button>
+            </div>
+            
+            <div class="card slide-card">
+                <h3><i class="fas fa-images"></i> Leis de Newton - Slides</h3>
+                <p>Slides detalhados sobre as três leis de Newton com exemplos práticos.</p>
+                <button onclick="abrirViewer('./slides/leis-newton.html')">
+                    <i class="fas fa-external-link-alt"></i> Ver Slides
+                </button>
+            </div>
+            
+            <div class="card slide-card">
+                <h3><i class="fas fa-images"></i> Energia - Slides</h3>
+                <p>Conceitos de energia, trabalho e potência em uma apresentação dinâmica.</p>
+                <button onclick="abrirViewer('./slides/energia.html')">
+                    <i class="fas fa-external-link-alt"></i> Ver Slides
+                </button>
+            </div>
+            
+            <div class="card slide-card">
+                <h3><i class="fas fa-images"></i> Termodinâmica - Slides</h3>
+                <p>Princípios da termodinâmica com exemplos do cotidiano.</p>
+                <button onclick="abrirViewer('./slides/termodinamica.html')">
+                    <i class="fas fa-external-link-alt"></i> Ver Slides
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <section id="mapas-mentais" class="tab">
+        <div class="grid">
+            <div class="card mapa-card">
+                <h3><i class="fas fa-project-diagram"></i> Mapa Mental - Cinemática</h3>
+                <p>Mapa mental completo sobre cinemática: conceitos, fórmulas e exemplos.</p>
+                <button onclick="abrirViewer('./mapas/cinematica.html')">
+                    <i class="fas fa-external-link-alt"></i> Ver Mapa Mental
+                </button>
+            </div>
+            
+            <div class="card mapa-card">
+                <h3><i class="fas fa-project-diagram"></i> Mapa Mental - Leis de Newton</h3>
+                <p>Mapa mental interativo sobre as leis de Newton e suas aplicações.</p>
+                <button onclick="abrirViewer('./mapas/leis-newton.html')">
+                    <i class="fas fa-external-link-alt"></i> Ver Mapa Mental
+                </button>
+            </div>
+            
+            <div class="card mapa-card">
+                <h3><i class="fas fa-project-diagram"></i> Mapa Mental - Energia</h3>
+                <p>Mapa mental sobre formas de energia, transformações e conservação.</p>
+                <button onclick="abrirViewer('./mapas/energia.html')">
+                    <i class="fas fa-external-link-alt"></i> Ver Mapa Mental
+                </button>
+            </div>
+            
+            <div class="card mapa-card">
+                <h3><i class="fas fa-project-diagram"></i> Mapa Mental - Eletricidade</h3>
+                <p>Conceitos de eletricidade, circuitos e leis em formato de mapa mental.</p>
+                <button onclick="abrirViewer('./mapas/eletricidade.html')">
+                    <i class="fas fa-external-link-alt"></i> Ver Mapa Mental
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- SEÇÃO SOBRE O AUTOR COM FOTO -->
+    <section id="sobre" class="tab">
+        <div class="card" style="max-width: 800px; margin: 0 auto;">
+            <h3><i class="fas fa-user-circle"></i> Sobre o Autor</h3>
+            
+            <div style="display: flex; flex-wrap: wrap; gap: 30px; align-items: center; margin-bottom: 30px;">
+                <div style="flex: 1; min-width: 200px;">
+                    <div style="width: 200px; height: 200px; border-radius: 50%; background: var(--verde-medio); display: flex; align-items: center; justify-content: center; margin: 0 auto; overflow: hidden; border: 4px solid var(--vermelho-detalhe);">
+                        <img src="joao-lopes.jpg" 
+                             alt="Prof. Me João P. Lopes - Professor de Física" 
+                             style="width: 100%; height: 100%; object-fit: cover;"
+                             title="Prof. Me João P. Lopes">
+                    </div>
+                </div>
+                
+                <div style="flex: 2; min-width: 300px;">
+                    <h4 style="color: var(--verde-destaque); font-size: 24px; margin-bottom: 10px;">Prof. Me João P. Lopes</h4>
+                    <p style="font-size: 18px; margin-bottom: 15px; color: var(--texto);">
+                        <i class="fas fa-graduation-cap"></i> Mestre em Ensino de Física<br>
+                        <i class="fas fa-university"></i> Professor do IEMA<br>
+                        <i class="fas fa-map-marker-alt"></i> Pindaré Mirim - MA
+                    </p>
+                    
+                    <div style="margin-top: 20px;">
+                        <a href="http://lattes.cnpq.br/6873969695290946" target="_blank" style="display: inline-flex; align-items: center; gap: 10px; background: linear-gradient(135deg, var(--verde-medio), var(--verde-escuro)); color: white; padding: 12px 25px; border-radius: 25px; text-decoration: none; font-weight: 600; transition: 0.3s;">
+                            <i class="fas fa-external-link-alt"></i>
+                            Currículo Lattes
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div style="background: rgba(137, 243, 54, 0.1); padding: 25px; border-radius: 15px; margin-bottom: 30px;">
+                <h4 style="color: var(--verde-destaque); margin-bottom: 15px; display: flex; align-items: center; gap: 10px;">
+                    <i class="fas fa-briefcase"></i> Dados Profissionais
+                </h4>
+                <ul style="list-style: none; padding-left: 0;">
+                    <li style="padding: 10px 0; border-bottom: 1px solid rgba(137, 243, 54, 0.3);">
+                        <strong>Formação:</strong> Mestrado em Ensino de Física (MNPEF - Polo 63)
+                    </li>
+                    <li style="padding: 10px 0; border-bottom: 1px solid rgba(137, 243, 54, 0.3);">
+                        <strong>Instituição:</strong> Instituto Federal de Educação, Ciência e Tecnologia do Maranhão (IFMA - São Luis: Monte Castelo)
+                    </li>
+                    <li style="padding: 10px 0; border-bottom: 1px solid rgba(137, 243, 54, 0.3);">
+                        <strong>Áreas de Atuação:</strong> Processos de Ensino Aprendizagem e TICs no ensino de Física
+                    </li>
+                </ul>
+            </div>
+            
+            <div style="background: rgba(198, 40, 40, 0.1); padding: 25px; border-radius: 15px;">
+                <h4 style="color: var(--verde-destaque); margin-bottom: 15px; display: flex; align-items: center; gap: 10px;">
+                    <i class="fas fa-graduation-cap"></i> Produção Acadêmica
+                </h4>
+                <ul style="list-style: none; padding-left: 0;">
+                    <li style="padding: 10px 0; border-bottom: 1px solid rgba(198, 40, 40, 0.3);">
+                        <i class="fas fa-chalkboard-teacher"></i> Desenvolvimento de materiais didáticos digitais
+                    </li>
+                    <li style="padding: 10px 0; border-bottom: 1px solid rgba(198, 40, 40, 0.3);">
+                        <i class="fas fa-laptop-code"></i> Criação de plataformas educacionais interativas
+                    </li>
+                    <li style="padding: 10px 0;">
+                        <i class="fas fa-users"></i> Orientação de projetos científicos de estudantes
+                    </li>
+                </ul>
+                
+                <div style="margin-top: 25px; text-align: center;">
+                    <p style="font-style: italic; color: var(--texto);">
+                        "A física não é apenas uma ciência, é uma forma de ver o mundo. 
+                        Meu objetivo é tornar esse mundo compreensível e fascinante para todos os estudantes."
+                    </p>
+                    <p style="margin-top: 10px; font-weight: bold; color: var(--verde-destaque);">
+                        — Prof. Me João P. Lopes
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- VIEWER PARA VÍDEOS DO YOUTUBE E CONTEÚDOS -->
+    <div id="viewer">
+        <div class="viewer-controls">
+            <button onclick="fecharViewer()">
+                <i class="fas fa-times"></i> Fechar
+            </button>
+            <button onclick="telaCheia()">
+                <i class="fas fa-expand"></i> Tela cheia
+            </button>
+        </div>
+        <iframe 
+            id="iframe" 
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+            allowfullscreen
+            frameborder="0"
+            title="Visualizador de conteúdo"
+        ></iframe>
+    </div>
+</main>
+
+<!-- Botão e Modal da Calculadora -->
+<button class="calculator-toggle" onclick="toggleCalculator()">
+    🧮
+</button>
+
+<div class="calculator-modal" id="calculatorModal">
+    <div class="calculator-header">
+        <h3>Calculadora Científica</h3>
+        <button class="calculator-close" onclick="toggleCalculator()">×</button>
+    </div>
+    <div class="calculator-body">
+        <input type="text" class="calc-display" id="calcDisplay" value="0" readonly>
+        <div class="calc-buttons">
+            <button class="calc-btn" onclick="calcClear()">C</button>
+            <button class="calc-btn" onclick="calcBack()">⌫</button>
+            <button class="calc-btn operator" onclick="calcInput('%')">%</button>
+            <button class="calc-btn operator" onclick="calcInput('/')">÷</button>
+            
+            <button class="calc-btn" onclick="calcInput('7')">7</button>
+            <button class="calc-btn" onclick="calcInput('8')">8</button>
+            <button class="calc-btn" onclick="calcInput('9')">9</button>
+            <button class="calc-btn operator" onclick="calcInput('*')">×</button>
+            
+            <button class="calc-btn" onclick="calcInput('4')">4</button>
+            <button class="calc-btn" onclick="calcInput('5')">5</button>
+            <button class="calc-btn" onclick="calcInput('6')">6</button>
+            <button class="calc-btn operator" onclick="calcInput('-')">−</button>
+            
+            <button class="calc-btn" onclick="calcInput('1')">1</button>
+            <button class="calc-btn" onclick="calcInput('2')">2</button>
+            <button class="calc-btn" onclick="calcInput('3')">3</button>
+            <button class="calc-btn operator" onclick="calcInput('+')">+</button>
+            
+            <button class="calc-btn" onclick="calcInput('0')">0</button>
+            <button class="calc-btn" onclick="calcInput('.')">.</button>
+            <button class="calc-btn operator" onclick="calcInput('(')">(</button>
+            <button class="calc-btn operator" onclick="calcInput(')')">)</button>
+            
+            <button class="calc-btn equals" onclick="calcCalculate()">=</button>
+            <button class="calc-btn operator" onclick="calcInput('Math.sqrt(')">√</button>
+            <button class="calc-btn operator" onclick="calcInput('Math.PI')">π</button>
+            <button class="calc-btn operator" onclick="calcInput('**2')">x²</button>
+        </div>
+    </div>
+</div>
+
+<footer>
+    <p>© Portal Educacional de Física – IEMA</p>
+    <p>Desenvolvido pelo Prof. Me João P. Lopes para o aprendizado significativo de física</p>
+    <p style="margin-top: 15px; font-size: 14px; opacity: 0.8;">
+        <i class="fas fa-code"></i> Desenvolvido com HTML5, CSS3 e JavaScript
+    </p>
+</footer>
+
+<script>
+// ===== SISTEMA DE ABAS =====
+function abrirAba(id, btn) {
+    // Fecha o viewer se estiver aberto
+    fecharViewer();
+    
+    // Fecha a calculadora se estiver aberta
+    if (document.getElementById('calculatorModal').classList.contains('active')) {
+        toggleCalculator();
+    }
+    
+    // Troca de abas
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.menu button').forEach(b => b.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    btn.classList.add('active');
+    
+    // Salva a aba ativa no localStorage
+    localStorage.setItem('abaAtiva', id);
+}
+
+// ===== CONTROLE DE SCROLL OTIMIZADO =====
+function scrollToViewer() {
+    const viewer = document.getElementById('viewer');
+    const header = document.querySelector('header');
+    const nav = document.querySelector('nav');
+    
+    if (!viewer || !viewer.classList.contains('active')) return;
+    
+    // Calcula posições
+    const viewerTop = viewer.getBoundingClientRect().top + window.pageYOffset;
+    const headerBottom = header.offsetHeight + nav.offsetHeight;
+    
+    // Nova posição: viewerTop menos 1/3 da altura da janela para que o viewer apareça mais abaixo
+   let scrollPosition = viewerTop - 100;
+    
+    // Garante que a posição de scroll não seja negativa
+    scrollPosition = Math.max(0, scrollPosition);
+    
+    // Rolagem suave
+    window.scrollTo({
+        top: scrollPosition,
+        behavior: 'smooth'
+    });
+    
+    // Animações visuais de destaque
+    viewer.style.boxShadow = '0 0 0 4px rgba(137, 243, 54, 0.5)';
+    viewer.style.transition = 'box-shadow 0.5s ease';
+    
+    setTimeout(() => {
+        viewer.style.boxShadow = '0 8px 30px rgba(0,0,0,0.3)';
+    }, 1000);
+}
+
+// ===== SISTEMA DE VIEWER PARA CONTEÚDOS LOCAIS =====
+function abrirViewer(src) {
+    // Fecha a calculadora se estiver aberta
+    if (document.getElementById('calculatorModal').classList.contains('active')) {
+        toggleCalculator();
+    }
+    
+    // Mostra o viewer
+    const viewer = document.getElementById('viewer');
+    viewer.classList.add('active');
+    
+    // Adiciona ./ se não tiver já
+    if (!src.startsWith('./') && !src.startsWith('http')) {
+        src = './' + src;
+    }
+    
+    document.getElementById('iframe').src = src;
+    
+    // Scroll suave após o conteúdo carregar
+    document.getElementById('iframe').onload = function() {
+        setTimeout(scrollToViewer, 300);
+    };
+    
+    // Fallback caso o iframe já esteja carregado
+    setTimeout(scrollToViewer, 500);
+}
+
+// ===== FUNÇÃO CORRIGIDA PARA VÍDEOS DO YOUTUBE =====
+function abrirYouTube(url) {
+    console.log("Processando URL do YouTube:", url);
+    
+    // Método robusto para extrair o ID do vídeo
+    let videoId = '';
+    
+    // Verifica se é uma URL do YouTube
+    if (url.includes('youtube.com/watch') || url.includes('youtu.be/')) {
+        // Usa expressão regular para extrair o ID do vídeo
+        const regex = /(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/embed\/)([^&\n?#]+)/;
+        const match = url.match(regex);
+        
+        if (match && match[1]) {
+            videoId = match[1];
+            // Remove parâmetros extras se houver
+            if (videoId.includes('?')) videoId = videoId.split('?')[0];
+            if (videoId.includes('&')) videoId = videoId.split('&')[0];
+        }
+    }
+    
+    // Se não conseguir extrair o ID, abre em nova aba
+    if (!videoId) {
+        console.error("Não foi possível extrair o ID do vídeo");
+        window.open(url, '_blank');
+        return;
+    }
+    
+    console.log("ID do vídeo extraído:", videoId);
+    
+    // Fecha a calculadora se estiver aberta
+    if (document.getElementById('calculatorModal').classList.contains('active')) {
+        toggleCalculator();
+    }
+    
+    // Mostra o viewer
+    const viewer = document.getElementById('viewer');
+    const iframe = document.getElementById('iframe');
+    
+    // Cria o URL de embed do YouTube
+    const embedUrl = `https://www.youtube.com/embed/${videoId}?rel=0&modestbranding=1&autoplay=1`;
+    
+    console.log("URL de embed gerado:", embedUrl);
+    
+    // Define o src do iframe
+    iframe.src = embedUrl;
+    viewer.classList.add('active');
+    
+    // Scroll suave para o viewer
+    setTimeout(scrollToViewer, 500);
+}
+
+function fecharViewer() {
+    const viewer = document.getElementById('viewer');
+    const iframe = document.getElementById('iframe');
+    
+    // Para o vídeo do YouTube se estiver rodando
+    if (iframe.src.includes('youtube.com/embed')) {
+        // Para o vídeo do YouTube
+        iframe.src = '';
+    }
+    
+    viewer.classList.remove('active');
+    
+    // Scroll de volta para o topo da aba atual
+    const tabAtiva = document.querySelector('.tab.active');
+    if (tabAtiva) {
+        setTimeout(() => {
+            tabAtiva.scrollIntoView({
+                behavior: 'smooth',
+                block: 'start'
+            });
+        }, 300);
+    }
+}
+
+function telaCheia() {
+    const iframe = document.getElementById('iframe');
+    if (iframe.requestFullscreen) {
+        iframe.requestFullscreen();
+    } else if (iframe.webkitRequestFullscreen) {
+        iframe.webkitRequestFullscreen();
+    } else if (iframe.msRequestFullscreen) {
+        iframe.msRequestFullscreen();
+    }
+}
+
+// ===== SISTEMA DE TEMAS (3 estados) =====
+let temaAtual = 0;
+
+function alternarTema() {
+    const body = document.body;
+    const icon = document.getElementById('tema-icon');
+    
+    // Remove todas as classes de tema
+    body.classList.remove('tema-claro', 'alto-contraste');
+    
+    // Avança para o próximo tema
+    temaAtual = (temaAtual + 1) % 3;
+    
+    // Aplica o tema correspondente
+    switch(temaAtual) {
+        case 0:
+            icon.textContent = '🌙';
+            break;
+        case 1:
+            body.classList.add('tema-claro');
+            icon.textContent = '☀️';
+            break;
+        case 2:
+            body.classList.add('tema-claro', 'alto-contraste');
+            icon.textContent = '👁️';
+            break;
+    }
+    
+    // Salva a preferência
+    localStorage.setItem('temaPreferido', temaAtual);
+}
+
+// ===== CALCULADORA CIENTÍFICA =====
+let calcExpression = '0';
+let isCalculatorOpen = false;
+
+function toggleCalculator() {
+    const calculator = document.getElementById('calculatorModal');
+    const toggleBtn = document.querySelector('.calculator-toggle');
+    
+    isCalculatorOpen = !isCalculatorOpen;
+    
+    if (isCalculatorOpen) {
+        calculator.classList.add('active');
+        toggleBtn.classList.add('active');
+        document.getElementById('calcDisplay').focus();
+    } else {
+        calculator.classList.remove('active');
+        toggleBtn.classList.remove('active');
+    }
+}
+
+function calcInput(value) {
+    // Se a expressão for apenas "0", substitui
+    if (calcExpression === '0' && !'+-*/'.includes(value)) {
+        calcExpression = value;
+    } else {
+        calcExpression += value;
+    }
+    document.getElementById('calcDisplay').value = calcExpression;
+}
+
+function calcClear() {
+    calcExpression = '0';
+    document.getElementById('calcDisplay').value = calcExpression;
+}
+
+function calcBack() {
+    if (calcExpression.length > 1) {
+        calcExpression = calcExpression.slice(0, -1);
+    } else {
+        calcExpression = '0';
+    }
+    document.getElementById('calcDisplay').value = calcExpression;
+}
+
+function calcCalculate() {
+    try {
+        // Substitui símbolos matemáticos
+        let expression = calcExpression
+            .replace(/÷/g, '/')
+            .replace(/×/g, '*')
+            .replace(/\^2/g, '**2')
+            .replace(/π/g, Math.PI);
+        
+        // Avalia a expressão
+        const result = eval(expression);
+        calcExpression = result.toString();
+        document.getElementById('calcDisplay').value = result;
+    } catch (error) {
+        calcExpression = '0';
+        document.getElementById('calcDisplay').value = 'Erro';
+        setTimeout(() => {
+            document.getElementById('calcDisplay').value = calcExpression;
+        }, 1000);
+    }
+}
+
+// ===== INICIALIZAÇÃO =====
+document.addEventListener('DOMContentLoaded', function() {
+    // Carrega tema salvo
+    const temaSalvo = localStorage.getItem('temaPreferido');
+    if (temaSalvo !== null) {
+        temaAtual = parseInt(temaSalvo);
+        const body = document.body;
+        const icon = document.getElementById('tema-icon');
+        
+        body.classList.remove('tema-claro', 'alto-contraste');
+        
+        switch(temaAtual) {
+            case 0:
+                icon.textContent = '🌙';
+                break;
+            case 1:
+                body.classList.add('tema-claro');
+                icon.textContent = '☀️';
+                break;
+            case 2:
+                body.classList.add('tema-claro', 'alto-contraste');
+                icon.textContent = '👁️';
+                break;
+        }
+    }
+    
+    // Carrega aba ativa
+    const abaSalva = localStorage.getItem('abaAtiva');
+    if (abaSalva && abaSalva !== 'home') {
+        const btn = document.querySelector(`button[onclick*="${abaSalva}"]`);
+        if (btn) abrirAba(abaSalva, btn);
+    }
+    
+    console.log('✅ Portal de Física carregado com sucesso!');
+    console.log('✅ Player de YouTube configurado e funcionando!');
+    console.log('📹 Teste seu vídeo: https://www.youtube.com/watch?v=1CKQe2A9ULI');
+});
+
+// Service Worker para PWA
+if ('serviceWorker' in navigator) {
+    fetch('sw.js')
+        .then(response => {
+            if (response.ok) {
+                navigator.serviceWorker.register('sw.js')
+                    .then(registration => {
+                        console.log('Service Worker registrado:', registration.scope);
+                    })
+                    .catch(error => {
+                        console.log('Falha ao registrar Service Worker:', error);
+                    });
+            }
+        })
+        .catch(() => {
+            console.log('Arquivo sw.js não encontrado.');
+        });
+}
+
+// ===== GUIA RÁPIDO: COMO ADICIONAR MAIS VÍDEOS =====
+/*
+PARA ADICIONAR UM NOVO VÍDEO:
+
+1. Encontre um vídeo no YouTube
+2. Copie a URL (exemplo: https://www.youtube.com/watch?v=ABCDE12345)
+3. No código, vá para a seção "videos" (procure por: <!-- SEÇÃO DE VÍDEOS COM YOUTUBE -->)
+4. Cole este modelo ANTES do </div> final:
+
+<div class="card youtube-card">
+    <h3><i class="fab fa-youtube"></i> TÍTULO DO VÍDEO</h3>
+    <p>DESCRIÇÃO DO VÍDEO AQUI.</p>
+    <p style="font-size: 14px; color: #FF0000; margin: 10px 0;">
+        <i class="fab fa-youtube"></i> YouTube
+    </p>
+    <button onclick="abrirYouTube('COLE_A_URL_AQUI')">
+        <i class="fas fa-play"></i> Assistir Agora
+    </button>
+</div>
+
+5. Substitua "TÍTULO DO VÍDEO", "DESCRIÇÃO DO VÍDEO" e "COLE_A_URL_AQUI"
+6. Salve e teste!
+
+FORMATOS DE URL SUPORTADOS:
+- https://www.youtube.com/watch?v=ABCDE12345
+- https://youtu.be/ABCDE12345
+- https://www.youtube.com/embed/ABCDE12345
+*/
+// ===== FUNÇÃO PARA ABRIR VÍDEOS DO YOUTUBE NO VIEWER =====
+function abrirYouTube(url) {
+    const viewer = document.getElementById('viewer');
+    const iframe = document.getElementById('iframe');
+
+    if (!viewer || !iframe) {
+        console.error('Viewer ou iframe não encontrado');
+        return;
+    }
+
+    // Extrai o ID do vídeo do YouTube
+    let videoId = '';
+    const match = url.match(/(?:v=|youtu\.be\/)([^&]+)/);
+
+    if (match && match[1]) {
+        videoId = match[1];
+    } else {
+        // fallback: abre em nova aba se algo der errado
+        window.open(url, '_blank');
+        return;
+    }
+
+    // Monta URL correta para iframe
+    const embedUrl = `https://www.youtube.com/embed/${videoId}?autoplay=1&rel=0`;
+
+    iframe.src = embedUrl;
+    viewer.classList.add('active');
+
+    // Rolagem suave até o player
+    setTimeout(() => {
+        viewer.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 200);
+}
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<title>Portal do Prof. João P. Lopes — Cinemática 1D (Melhorado)</title> 
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<style>
+  :root{
+    --bg:#0e1325;
+    --panel:#0b1028;
+    --accent:#2a5cff;
+    --muted:#9aa6d1;
+    --win:#ffffff;
+    --ghost-bg:#21306a;
+    --ghost-border:#2f4aa0;
+    --yellow:#ffd84d;
+    --danger:#ff4444;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:Inter,system-ui,Arial,sans-serif;background:var(--bg);color:var(--win)}
+  header{background:#11183a;padding:12px 20px;font-weight:700;display:flex;justify-content:space-between;align-items:center}
+  .version{font-size:11px;color:var(--muted);font-weight:400}
+  main{display:grid;grid-template-columns:1.6fr 1fr;gap:12px;padding:14px;height:calc(100vh - 64px)}
+  
+  /* Simulation area */
+  .sim-card{background:#f7fbff;border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:10px}
+  #simCanvas{background:linear-gradient(#9ecbff,#eaf4ff);border-radius:8px;display:block;width:100%;height:320px}
+  .controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+  .ctrl{background:var(--panel);padding:8px;border-radius:8px;min-width:160px}
+  label{display:block;font-size:13px;color:var(--yellow);margin-bottom:6px}
+  .val{color:var(--win);font-size:13px;margin-top:6px;font-weight:700}
+  input[type=range]{width:100%}
+  button{padding:8px 12px;border-radius:8px;border:none;background:var(--accent);color:white;cursor:pointer;transition:all 0.2s}
+  button:hover{filter:brightness(1.1);transform:translateY(-1px)}
+  .btn-ghost{
+    background: var(--ghost-bg);
+    color: white;
+    border: 1px solid var(--ghost-border);
+    box-shadow: 0 6px 18px rgba(33,48,106,0.12);
+  }
+  .btn-ghost:hover{ filter:brightness(1.06); transform:translateY(-2px); }
+  .readout{background:#0f1830;padding:10px;border-radius:8px;font-family:monospace;font-size:13px}
+  .warning{background:#ff4444;color:white;padding:6px 10px;border-radius:6px;font-size:12px;animation:pulse 1.5s infinite}
+  @keyframes pulse{0%,100%{opacity:1} 50%{opacity:0.7}}
+  
+  /* Graphs area */
+  .graph-card{background:#f7fbff;border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:10px}
+  .tabs{display:flex;gap:6px}
+  .tab{padding:8px 10px;border-radius:6px;background:#e8efff;color:#0b1330;cursor:pointer;font-weight:600;transition:all 0.2s}
+  .tab:hover{background:#d0deff}
+  .tab.active{background:var(--accent);color:white;box-shadow:0 6px 18px rgba(42,92,255,0.18)}
+  
+  /* Legend */
+  .legend{
+    display:flex;
+    gap:18px;
+    align-items:center;
+    font-size:13px;
+    color:#0b1330;
+    padding-left:6px;
+  }
+  .legend .item{
+    display:flex;
+    gap:8px;
+    align-items:center;
+  }
+  .legend .swatch{width:14px;height:14px;border-radius:3px;flex:0 0 auto}
+  .legend .label{display:flex;flex-direction:column;line-height:1}
+  .legend .label .name{font-weight:700;color:#0b1330}
+  .legend .label .unit{font-size:12px;color:#3f4a6a}
+  canvas.graph{background:white;border-radius:8px;width:100%;height:300px;display:block}
+  .bottom-row{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+  .export-btn{background:#1f6be6;color:white;padding:8px 12px;border-radius:8px;border:none;cursor:pointer;transition:all 0.2s}
+  .export-btn:hover{background:#1557c7;transform:translateY(-1px)}
+  .small{font-size:12px;color:#5b6c8f}
+  .sound-toggle{background:#2e344d;color:white;padding:8px;border-radius:8px;border:1px solid #3a4270;cursor:pointer;transition:all 0.2s}
+  .sound-toggle:hover{background:#3a4270}
+  
+  /* Speed label badge */
+  .speed-badge{
+    display:inline-block;
+    padding:2px 8px;
+    border-radius:4px;
+    font-size:11px;
+    font-weight:600;
+    background:#2a5cff;
+    color:white;
+    margin-left:6px;
+  }
+  
+  @media (max-width:900px){
+    main{grid-template-columns:1fr;height:auto}
+    #simCanvas{height:240px}
+    canvas.graph{height:240px}
+    header{flex-direction:column;gap:6px;align-items:flex-start}
+  }
+</style>
+</head>
+<body>
+<header>
+  <div>🧑‍🏫 Portal do Prof. João P. Lopes — Cinemática MRU e MRUV</div>
+  <div class="version">v1.0 </div>
+</header>
+
+<main>
+  <!-- LEFT: simulation + controls -->
+  <section class="sim-card">
+    <canvas id="simCanvas" width="820" height="320"></canvas>
+
+    <div class="controls">
+      <div class="ctrl">
+        <label>v₀ (velocidade inicial)</label>
+        <input id="v0" type="range" min="-50" max="50" step="1" value="10">
+        <div class="val">v₀ = <span id="v0Val">10</span> m/s</div>
+      </div>
+
+      <div class="ctrl">
+        <label>a (aceleração)</label>
+        <input id="a" type="range" min="-10" max="10" step="1" value="0">
+        <div class="val">a = <span id="aVal">0</span> m/s²</div>
+      </div>
+
+      <div class="ctrl">
+        <label>Velocidade da simulação</label>
+        <input id="timeScale" type="range" min="0.1" max="1.6" step="0.1" value="0.5">
+        <div class="val">
+          × <span id="timeScaleVal">0.5</span>
+          <span class="speed-badge" id="speedLabel">Normal</span>
+        </div>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:6px">
+        <button id="startBtn">▶ Iniciar</button>
+        <button id="pauseBtn" class="btn-ghost">⏸ Pausar</button>
+        <button id="resetBtn" class="btn-ghost">↺ Resetar</button>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:6px;align-items:flex-end">
+        <button id="soundBtn" class="sound-toggle">🔊 Som: On</button>
+      </div>
+
+      <div style="flex:1"></div>
+
+      <div style="min-width:220px;display:flex;flex-direction:column;gap:6px">
+        <div class="readout" id="readout">
+          t = 0.00 s<br>x = 0.00 m<br>v = 10 m/s<br>a = 0 m/s²
+        </div>
+        <div class="warning" id="limitWarning" style="display:none">
+          ⚠️ Limite alcançado!
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RIGHT: graphs + tabs + legend + export -->
+  <section class="graph-card">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
+      <div class="tabs" role="tablist">
+        <div class="tab active" data-tab="x">x(t)</div>
+        <div class="tab" data-tab="v">v(t)</div>
+        <div class="tab" data-tab="a">a(t)</div>
+        <div class="tab" data-tab="all">Todos</div>
+      </div>
+
+      <div class="legend" id="legend"></div>
+    </div>
+
+    <canvas id="xCanvas" class="graph" width="600" height="300" style="display:block"></canvas>
+    <canvas id="vCanvas" class="graph" width="600" height="300" style="display:none"></canvas>
+    <canvas id="aCanvas" class="graph" width="600" height="300" style="display:none"></canvas>
+    <canvas id="allCanvas" class="graph" width="600" height="300" style="display:none"></canvas>
+
+    <div class="bottom-row">
+      <div class="small">Gráfico: <span id="activeLabel">x(t)</span></div>
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+        <button class="export-btn" id="exportBtn">📷 Exportar PNG</button>
+        <div class="small" style="color:#98a6d6">Janela: 0 → <span id="TMAXLabel">10</span> s</div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+/* ============== Config ============== */
+const TMAX = 10;
+const MARGIN = 60;
+const WIDTH = 600;
+const HEIGHT = 300;
+const X_LIMIT = 100; // 100m range
+
+/* ============== Audio ============== */
+let audioCtx = null;
+let soundEnabled = true;
+function ensureAudio(){
+  if(!audioCtx){
+    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  }
+}
+function playBeep(freq = 440, duration = 0.08, type = 'sine', volume = 0.02){
+  if(!soundEnabled) return;
+  ensureAudio();
+  const o = audioCtx.createOscillator();
+  const g = audioCtx.createGain();
+  o.type = type;
+  o.frequency.value = freq;
+  g.gain.value = volume;
+  o.connect(g);
+  g.connect(audioCtx.destination);
+  o.start();
+  g.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + duration);
+  setTimeout(()=>{ try{ o.stop(); }catch(e){} }, duration*1000 + 20);
+}
+
+/* ============== DOM ============== */
+const simCanvas = document.getElementById('simCanvas'), simCtx = simCanvas.getContext('2d');
+const xCanvas = document.getElementById('xCanvas'), xCtx = xCanvas.getContext('2d');
+const vCanvas = document.getElementById('vCanvas'), vCtx = vCanvas.getContext('2d');
+const aCanvas = document.getElementById('aCanvas'), aCtx = aCanvas.getContext('2d');
+const allCanvas = document.getElementById('allCanvas'), allCtx = allCanvas.getContext('2d');
+
+const v0Range = document.getElementById('v0'), aRange = document.getElementById('a'), timeScaleRange = document.getElementById('timeScale');
+const v0Val = document.getElementById('v0Val'), aVal = document.getElementById('aVal'), timeScaleVal = document.getElementById('timeScaleVal');
+const speedLabel = document.getElementById('speedLabel');
+
+const startBtn = document.getElementById('startBtn'), pauseBtn = document.getElementById('pauseBtn'), resetBtn = document.getElementById('resetBtn');
+const soundBtn = document.getElementById('soundBtn');
+const readout = document.getElementById('readout'), tabButtons = document.querySelectorAll('.tab'), legendDiv = document.getElementById('legend');
+const activeLabel = document.getElementById('activeLabel'), exportBtn = document.getElementById('exportBtn');
+const limitWarning = document.getElementById('limitWarning');
+document.getElementById('TMAXLabel').textContent = TMAX;
+
+/* ============== State ============== */
+let estado = { t:0, x:0, v:10, a:0 };
+const baseDt = 0.02;
+let running = false;
+let hist = { t:[], x:[], v:[], a:[] };
+const series = {
+  x:{color:'#2a5cff',label:'x(t)', unit:'posição (m)'},
+  v:{color:'#ff8844',label:'v(t)', unit:'velocidade (m/s)'},
+  a:{color:'#22aa66',label:'a(t)', unit:'aceleração (m/s²)'}
+};
+let activeTab = 'x';
+
+/* ============== Speed label helper ============== */
+function updateSpeedLabel(val){
+  if(val <= 0.3) speedLabel.textContent = 'Muito Lenta';
+  else if(val <= 0.6) speedLabel.textContent = 'Lenta';
+  else if(val <= 0.9) speedLabel.textContent = 'Normal';
+  else if(val <= 1.2) speedLabel.textContent = 'Rápida';
+  else speedLabel.textContent = 'Muito Rápida';
+}
+
+/* ============== Legend render ============== */
+function renderLegend(tab){
+  legendDiv.innerHTML = '';
+  const order = (tab === 'all') ? ['x','v','a'] : [tab];
+  for(const k of order){
+    if(!series[k]) continue;
+    const item = document.createElement('div');
+    item.className = 'item';
+    const sw = document.createElement('div');
+    sw.className = 'swatch';
+    sw.style.background = series[k].color;
+    const lbl = document.createElement('div');
+    lbl.className = 'label';
+    const name = document.createElement('div'); name.className='name'; name.textContent = series[k].label;
+    const unit = document.createElement('div'); unit.className='unit'; unit.textContent = series[k].unit;
+    lbl.appendChild(name); lbl.appendChild(unit);
+    item.appendChild(sw); item.appendChild(lbl);
+    legendDiv.appendChild(item);
+  }
+}
+renderLegend(activeTab);
+
+/* ============== Handlers ============== */
+v0Val.textContent = Number(v0Range.value).toFixed(0);
+aVal.textContent = Number(aRange.value).toFixed(0);
+timeScaleVal.textContent = Number(timeScaleRange.value).toFixed(1);
+updateSpeedLabel(Number(timeScaleRange.value));
+
+v0Range.addEventListener('input', ()=> { 
+  v0Val.textContent = Number(v0Range.value).toFixed(0); 
+  playBeep(600,0.04, 'sine', 0.01); 
+});
+
+aRange.addEventListener('input', ()=> { 
+  aVal.textContent = Number(aRange.value).toFixed(0); 
+  playBeep(900,0.03, 'sine', 0.01); 
+});
+
+timeScaleRange.addEventListener('input', ()=> { 
+  const val = Number(timeScaleRange.value);
+  timeScaleVal.textContent = val.toFixed(1); 
+  updateSpeedLabel(val);
+});
+
+startBtn.addEventListener('click', ()=>{
+  if(!running && estado.t===0 && hist.t.length===0) estado.v = Number(v0Range.value);
+  running = true;
+  playBeep(440,0.08,'sine',0.02);
+});
+
+pauseBtn.addEventListener('click', ()=> {
+  running = !running;
+  pauseBtn.textContent = running ? '⏸ Pausar' : '▶ Retomar';
+  playBeep(running?660:330,0.06,'sine',0.02);
+});
+
+resetBtn.addEventListener('click', ()=> {
+  estado = { t:0, x:0, v:Number(v0Range.value), a:0 };
+  hist = { t:[], x:[], v:[], a:[] };
+  running = false;
+  pauseBtn.textContent = '⏸ Pausar';
+  limitWarning.style.display = 'none';
+  readout.innerHTML = `t = 0.00 s<br>x = 0.00 m<br>v = ${estado.v.toFixed(0)} m/s<br>a = 0 m/s²`;
+  playBeep(300,0.08,'sine',0.02);
+});
+
+soundBtn.addEventListener('click', ()=>{
+  soundEnabled = !soundEnabled;
+  soundBtn.textContent = soundEnabled ? '🔊 Som: On' : '🔈 Som: Off';
+  if(soundEnabled) playBeep(800,0.04,'triangle',0.01);
+});
+
+/* tabs */
+tabButtons.forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    tabButtons.forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    activeTab = btn.dataset.tab;
+    activeLabel.textContent = activeTab === 'all' ? 'Todos' : (activeTab + '(t)');
+    renderLegend(activeTab);
+    xCanvas.style.display = (activeTab==='x') ? 'block' : 'none';
+    vCanvas.style.display = (activeTab==='v') ? 'block' : 'none';
+    aCanvas.style.display = (activeTab==='a') ? 'block' : 'none';
+    allCanvas.style.display = (activeTab==='all') ? 'block' : 'none';
+  });
+});
+
+/* export */
+exportBtn.addEventListener('click', ()=>{
+  let canvasToExport = xCanvas;
+  if(activeTab==='v') canvasToExport = vCanvas;
+  if(activeTab==='a') canvasToExport = aCanvas;
+  if(activeTab==='all') canvasToExport = allCanvas;
+  const link = document.createElement('a');
+  link.download = `grafico_${activeTab}_${(new Date()).toISOString().slice(0,19)}.png`;
+  link.href = canvasToExport.toDataURL('image/png');
+  link.click();
+});
+
+/* ============== Graph helpers (symmetric scales) ============== */
+function niceStep(range){
+  const raw = range/5;
+  const pow = Math.pow(10, Math.floor(Math.log10(Math.max(raw,1))));
+  const mant = raw / pow;
+  let niceMant = 1;
+  if(mant <= 1.5) niceMant = 1;
+  else if(mant <= 3.5) niceMant = 2;
+  else if(mant <= 7.5) niceMant = 5;
+  else niceMant = 10;
+  return niceMant * pow;
+}
+
+function drawAxesSymmetric(ctx, yScale, yMax, yMin){
+  ctx.clearRect(0,0,WIDTH,HEIGHT);
+
+  const x0 = MARGIN;
+  const y0 = HEIGHT / 2;
+  const range = yMax - yMin;
+
+  // Axes
+  ctx.strokeStyle = '#222';
+  ctx.lineWidth = 1.5;
+  ctx.beginPath();
+  ctx.moveTo(x0, 20);
+  ctx.lineTo(x0, HEIGHT-20);
+  ctx.lineTo(WIDTH-20, HEIGHT-20);
+  ctx.stroke();
+
+  // Zero line (horizontal)
+  ctx.strokeStyle = '#666';
+  ctx.lineWidth = 1;
+  ctx.setLineDash([4,4]);
+  ctx.beginPath();
+  ctx.moveTo(x0, y0);
+  ctx.lineTo(WIDTH-20, y0);
+  ctx.stroke();
+  ctx.setLineDash([]);
+
+  ctx.font = '12px Arial';
+  ctx.fillStyle = '#222';
+
+  // Time axis (x)
+  for(let i=0;i<=TMAX;i++){
+    const x = x0 + i*((WIDTH-20-x0)/TMAX);
+    ctx.strokeStyle = '#222';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(x,HEIGHT-20);
+    ctx.lineTo(x,HEIGHT-14);
+    ctx.stroke();
+    ctx.fillText(i+' s', x-10, HEIGHT-4);
+    
+    // Vertical grid
+    if(i > 0){
+      ctx.strokeStyle = '#eee';
+      ctx.beginPath();
+      ctx.moveTo(x, 20);
+      ctx.lineTo(x, HEIGHT-20);
+      ctx.stroke();
+    }
+  }
+
+  // Y axis ticks and horizontal grid
+  ctx.strokeStyle = '#eee';
+  const step = niceStep(range);
+  
+  // Positive values
+  for(let val = step; val <= yMax; val += step){
+    const y = y0 - (val * yScale);
+    ctx.beginPath();
+    ctx.moveTo(x0, y);
+    ctx.lineTo(WIDTH-20, y);
+    ctx.stroke();
+    ctx.fillStyle = '#222';
+    ctx.fillText(val.toFixed(0), 10, y+4);
+  }
+  
+  // Negative values
+  for(let val = -step; val >= yMin; val -= step){
+    const y = y0 - (val * yScale);
+    ctx.beginPath();
+    ctx.moveTo(x0, y);
+    ctx.lineTo(WIDTH-20, y);
+    ctx.stroke();
+    ctx.fillStyle = '#222';
+    ctx.fillText(val.toFixed(0), 10, y+4);
+  }
+  
+  // Zero label
+  ctx.fillStyle = '#222';
+  ctx.fillText('0', 10, y0+4);
+}
+
+/* t -> x pixel */
+function tToX(t){ return MARGIN + (t/TMAX) * ( (WIDTH-20) - MARGIN ); }
+
+/* plot series with symmetric scale */
+function plotSymmetric(ctx, arrT, arrY, color, yScale){
+  const y0 = HEIGHT / 2;
+  ctx.strokeStyle = color; 
+  ctx.lineWidth = 2; 
+  ctx.beginPath();
+  let started=false;
+  for(let i=0;i<arrT.length;i++){
+    const t = arrT[i];
+    if(t < 0 || t > TMAX) continue;
+    const x = tToX(t);
+    const y = y0 - arrY[i] * yScale;
+    if(!started){ ctx.moveTo(x,y); started=true; } else ctx.lineTo(x,y);
+  }
+  ctx.stroke();
+}
+
+function drawMarkerSymmetric(ctx, tNow, valueNow, color, yScale){
+  if(tNow < 0 || tNow > TMAX) return;
+  const x = tToX(tNow);
+  const y0 = HEIGHT / 2;
+  const y = y0 - valueNow * yScale;
+  ctx.fillStyle = color; 
+  ctx.beginPath(); 
+  ctx.arc(x,y,5,0,Math.PI*2); 
+  ctx.fill();
+  ctx.strokeStyle = '#fff'; 
+  ctx.lineWidth = 2; 
+  ctx.stroke();
+}
+
+/* Calculate dynamic scales based on actual data */
+function getScaleParams(arr, defaultMax = 100){
+  if(arr.length === 0) return {min: -defaultMax, max: defaultMax};
+  const minVal = Math.min(...arr);
+  const maxVal = Math.max(...arr);
+  const absMax = Math.max(Math.abs(minVal), Math.abs(maxVal), defaultMax/2);
+  return {min: -absMax, max: absMax};
+}
+
+/* renderers with dynamic scaling */
+function renderX(){ 
+  const {min, max} = getScaleParams(hist.x, X_LIMIT);
+  const range = max - min;
+  const yScale = (HEIGHT - 40) / range;
+  drawAxesSymmetric(xCtx, yScale, max, min);
+  plotSymmetric(xCtx, hist.t, hist.x, series.x.color, yScale);
+  drawMarkerSymmetric(xCtx, estado.t, estado.x, series.x.color, yScale);
+}
+
+function renderV(){ 
+  const {min, max} = getScaleParams(hist.v, 100);
+  const range = max - min;
+  const yScale = (HEIGHT - 40) / range;
+  drawAxesSymmetric(vCtx, yScale, max, min);
+  plotSymmetric(vCtx, hist.t, hist.v, series.v.color, yScale);
+  drawMarkerSymmetric(vCtx, estado.t, estado.v, series.v.color, yScale);
+}
+
+function renderA(){ 
+  const {min, max} = getScaleParams(hist.a, 20);
+  const range = max - min;
+  const yScale = (HEIGHT - 40) / range;
+  drawAxesSymmetric(aCtx, yScale, max, min);
+  plotSymmetric(aCtx, hist.t, hist.a, series.a.color, yScale);
+  drawMarkerSymmetric(aCtx, estado.t, estado.a, series.a.color, yScale);
+}
+
+function renderAll(){
+  // Use position scale for combined view
+  const {min, max} = getScaleParams([...hist.x, ...hist.v, ...hist.a], X_LIMIT);
+  const range = max - min;
+  const yScale = (HEIGHT - 40) / range;
+  drawAxesSymmetric(allCtx, yScale, max, min);
+  plotSymmetric(allCtx, hist.t, hist.x, series.x.color, yScale);
+  plotSymmetric(allCtx, hist.t, hist.v, series.v.color, yScale);
+  plotSymmetric(allCtx, hist.t, hist.a, series.a.color, yScale);
+  drawMarkerSymmetric(allCtx, estado.t, estado.x, series.x.color, yScale);
+  drawMarkerSymmetric(allCtx, estado.t, estado.v, series.v.color, yScale);
+  drawMarkerSymmetric(allCtx, estado.t, estado.a, series.a.color, yScale);
+}
+
+/* ============== Simulation drawing (100m range) ============== */
+function drawSimCanvas(){
+  const C = simCtx;
+  C.clearRect(0,0,simCanvas.width,simCanvas.height);
+  
+  // Sky and ground
+  C.fillStyle = '#9ecbff'; 
+  C.fillRect(0,0,simCanvas.width,200);
+  C.fillStyle = '#4f7c5b'; 
+  C.fillRect(0,200,simCanvas.width,simCanvas.height-200);
+  
+  // Distance markers (0 to 100m)
+  C.fillStyle = '#333'; 
+  C.font = '12px Arial';
+  for(let i=0;i<=10;i++){ 
+    const dist = i * 10;
+    C.fillText(dist + ' m', 80 + i * 68, 220); 
+  }
+
+  // Rocket position (clamped to visible range)
+  const clampedX = Math.max(-5, Math.min(X_LIMIT + 5, estado.x));
+  const px = 120 + clampedX * 6.8; // Scale to fit 100m in canvas
+  const py = 180;
+
+  // Shadow
+  C.fillStyle = 'rgba(0,0,0,0.28)';
+  C.beginPath(); 
+  C.ellipse(px, py+28, 36, 10, 0, 0, Math.PI*2); 
+  C.fill();
+
+  // Rotation based on velocity
+  const maxAngle = 15;
+  const angleDeg = Math.max(-maxAngle, Math.min(maxAngle, estado.v * (maxAngle/50)));
+  const angleRad = angleDeg * Math.PI / 180;
+
+  // Flame intensity based on acceleration
+  const flameLen = 10 + Math.min(50, Math.abs(estado.a) * 4);
+  const flameAlpha = Math.min(1, 0.4 + Math.abs(estado.a)/15);
+
+  C.save();
+  C.translate(px, py);
+  C.rotate(angleRad);
+
+  // Flame
+  const grad = C.createLinearGradient(0, 0, 0, flameLen);
+  grad.addColorStop(0, 'rgba(255,220,100,'+flameAlpha+')');
+  grad.addColorStop(0.6, 'rgba(255,120,40,'+Math.min(1,flameAlpha+0.2)+')');
+  grad.addColorStop(1, 'rgba(220,30,30,0.9)');
+  C.fillStyle = grad;
+  C.beginPath();
+  C.moveTo(0, 25);
+  C.quadraticCurveTo(-8, flameLen*0.6, 0, flameLen);
+  C.quadraticCurveTo(8, flameLen*0.6, 0, 25);
+  C.fill();
+
+  // Rocket body
+  C.fillStyle = '#ffffff';
+  C.strokeStyle = '#cfd8ff';
+  C.lineWidth = 2;
+  C.beginPath();
+  C.moveTo(0,-30);
+  C.quadraticCurveTo(25,-20,28,6);
+  C.quadraticCurveTo(28,20,0,30);
+  C.quadraticCurveTo(-28,20,-28,6);
+  C.quadraticCurveTo(-25,-20,0,-30);
+  C.closePath();
+  C.fill(); 
+  C.stroke();
+
+  // Window
+  C.fillStyle = '#4aa3ff';
+  C.beginPath(); 
+  C.arc(0,-6,8,0,Math.PI*2); 
+  C.fill(); 
+  C.stroke();
+
+  // Fins
+  C.fillStyle = '#ff7a30';
+  C.beginPath(); 
+  C.moveTo(-26,6); 
+  C.lineTo(-48,18); 
+  C.lineTo(-16,18); 
+  C.closePath(); 
+  C.fill();
+  C.beginPath(); 
+  C.moveTo(26,6); 
+  C.lineTo(48,18); 
+  C.lineTo(16,18); 
+  C.closePath(); 
+  C.fill();
+
+  C.restore();
+
+  // Draw position indicator line
+  if(estado.x > 0 && estado.x <= X_LIMIT){
+    C.strokeStyle = 'rgba(42,92,255,0.4)';
+    C.lineWidth = 2;
+    C.setLineDash([5,5]);
+    C.beginPath();
+    C.moveTo(px, py - 40);
+    C.lineTo(px, 220);
+    C.stroke();
+    C.setLineDash([]);
+  }
+}
+
+/* ============== Main loop ============== */
+function step(){
+  if(running){
+    // Check if we've reached TMAX or X_LIMIT
+    if(estado.t >= TMAX){
+      running = false;
+      pauseBtn.textContent = '⏸ Pausar';
+      playBeep(800, 0.12, 'sine', 0.025);
+      readout.innerHTML = `t = ${TMAX.toFixed(2)} s (FIM - TEMPO)<br>x = ${estado.x.toFixed(2)} m<br>v = ${estado.v.toFixed(1)} m/s<br>a = ${estado.a.toFixed(1)} m/s²`;
+    } else if(estado.x >= X_LIMIT){
+      running = false;
+      pauseBtn.textContent = '⏸ Pausar';
+      playBeep(900, 0.12, 'sine', 0.025);
+      readout.innerHTML = `t = ${estado.t.toFixed(2)} s (FIM - DISTÂNCIA)<br>x = ${X_LIMIT.toFixed(2)} m<br>v = ${estado.v.toFixed(1)} m/s<br>a = ${estado.a.toFixed(1)} m/s²`;
+      // Clamp position to exactly X_LIMIT
+      estado.x = X_LIMIT;
+    } else {
+      const dtLocal = baseDt * Number(timeScaleRange.value);
+      estado.a = Number(aRange.value);
+      estado.v += estado.a * dtLocal;
+      estado.x += estado.v * dtLocal;
+      estado.t += dtLocal;
+
+      // Clamp time to TMAX to avoid overshooting
+      if(estado.t > TMAX){
+        // Adjust the last step to land exactly at TMAX
+        const overshoot = estado.t - TMAX;
+        estado.v -= estado.a * overshoot;
+        estado.x -= estado.v * overshoot;
+        estado.t = TMAX;
+      }
+
+      // Clamp position to X_LIMIT to avoid overshooting
+      if(estado.x > X_LIMIT){
+        estado.x = X_LIMIT;
+      }
+
+      // Check spatial limits
+      if(estado.x < -10 || estado.x > X_LIMIT + 10){
+        limitWarning.style.display = 'block';
+      } else {
+        limitWarning.style.display = 'none';
+      }
+
+      // Record history
+      hist.t.push(Number(estado.t.toFixed(4)));
+      hist.x.push(estado.x);
+      hist.v.push(estado.v);
+      hist.a.push(estado.a);
+      
+      if(hist.t.length > 5000){ 
+        hist.t.shift(); 
+        hist.x.shift(); 
+        hist.v.shift(); 
+        hist.a.shift(); 
+      }
+
+      readout.innerHTML = `t = ${estado.t.toFixed(2)} s<br>x = ${estado.x.toFixed(2)} m<br>v = ${estado.v.toFixed(1)} m/s<br>a = ${estado.a.toFixed(1)} m/s²`;
+    }
+  }
+
+  drawSimCanvas();
+  renderX(); 
+  renderV(); 
+  renderA(); 
+  renderAll();
+
+  xCanvas.style.display = (activeTab === 'x') ? 'block' : 'none';
+  vCanvas.style.display = (activeTab === 'v') ? 'block' : 'none';
+  aCanvas.style.display = (activeTab === 'a') ? 'block' : 'none';
+  allCanvas.style.display = (activeTab === 'all') ? 'block' : 'none';
+
+  requestAnimationFrame(step);
+}
+
+/* ============== Init ============== */
+(function init(){
+  estado = { t:0, x:0, v:Number(v0Range.value), a:0 };
+  hist = { t:[], x:[], v:[], a:[] };
+  running = false;
+  renderLegend(activeTab);
+  requestAnimationFrame(step);
+})();
+
+</script>
+</body>
+</html>
